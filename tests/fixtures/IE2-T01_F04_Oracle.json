@@ -1,0 +1,127 @@
+{
+  "test_id": "IE2-T01",
+  "status": "proposed_pending_Julian_approval",
+  "code_baseline": "32b465101095cc70960e5acbe48355405c685a5b",
+  "tree": "d3351165f3a4a1b9c545d38666f4a351e45dc220",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "fixture_family_path": "tests/fixtures/F-04_EVIDENCE_TRACEABILITY_RECORDS.json",
+  "fixture_family_sha256": "757a5334bffa3fcfb38e31e82f727bac03b5eebef195cccbaa0a45ecbe989c17",
+  "expected_finding_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "expected_count_per_id": 1,
+  "fixed_existing_inputs": [
+    {
+      "path": "tests/fixtures/F-01_INTEGRATION_INPUT_SAMPLE.json",
+      "sha256": "ea900db9acb9758b28eafb74c0a1ab5f15edf7b7324de0867e9e5b72944eb6dd",
+      "purpose": "v5 structural input; existing current-body test-only assumption retained; no C3 rating assertion"
+    },
+    {
+      "path": "tests/fixtures/F-03_C3_MISSING_EXPECTED_BEHAVIOR.json",
+      "sha256": "73f18f83998679cbc78361b45c3618e411a49b3ee460284b86ec07e2deda56d0",
+      "purpose": "Previously approved full-report missing-expectation M; require actual C3 absence_check/whole_report, no fabricated quote"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "body_lf_unicode",
+      "request_id": "req-f04-body_lf_unicode",
+      "snapshot_id": "snap-f04-body_lf_unicode",
+      "canonical_record_sha256": "e5625b5ecd2d96c83c62e530f343e5af062839671a848593bee94d316231b174",
+      "report_text_sha256": "a81cd64d47e9c6ccbf71731f620b8f41308fa3f698a5264d34accf997010c833",
+      "expected_C3": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "After Export, the application should remain open.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            },
+            "containing_section_id": "s2"
+          },
+          {
+            "source": "raw_body",
+            "quote": "The résumé should be saved.",
+            "lines": {
+              "start": 5,
+              "end": 5
+            },
+            "containing_section_id": "s2"
+          }
+        ]
+      },
+      "note": "containing_section_id describes independent source location, not a requirement that IE emit non-null section_id."
+    },
+    {
+      "case_id": "body_crlf_unicode",
+      "request_id": "req-f04-body_crlf_unicode",
+      "snapshot_id": "snap-f04-body_crlf_unicode",
+      "canonical_record_sha256": "4766b40752b72f82a58942436a023173f4c7ea007cac43aa1a68100874f20efb",
+      "report_text_sha256": "14e653d3588116228b36eba48141ea803fef90bd9f7e0f5899ed708c0f09493c",
+      "expected_C3": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "After Export, the application should remain open.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            },
+            "containing_section_id": "s2"
+          },
+          {
+            "source": "raw_body",
+            "quote": "The résumé should be saved.",
+            "lines": {
+              "start": 5,
+              "end": 5
+            },
+            "containing_section_id": "s2"
+          }
+        ]
+      },
+      "note": "containing_section_id describes independent source location, not a requirement that IE emit non-null section_id."
+    },
+    {
+      "case_id": "title_unicode",
+      "request_id": "req-f04-title_unicode",
+      "snapshot_id": "snap-f04-title_unicode",
+      "canonical_record_sha256": "dda186d9187e082aabb2169b3e1e0bb4d9d4f3797ba7cca94b708bf7682be9c4",
+      "report_text_sha256": "38198e9e9384c534c8369916583a2bcb9d3b262b5c946ca7cac2e9db1384e072",
+      "expected_C3": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "basis": "quotation",
+        "anchors": [
+          {
+            "source": "title",
+            "quote": "The résumé should be saved.",
+            "lines": null,
+            "containing_section_id": null
+          }
+        ]
+      },
+      "note": "containing_section_id describes independent source location, not a requirement that IE emit non-null section_id."
+    }
+  ],
+  "all_findings_rule": "At least one nonempty explained resolvable evidence item per finding; exact quotation and applicable locators; source_reference and absence_check resolve without invented quotations.",
+  "newline_rule": "1-based inclusive raw_body lines split only on LF; CRLF is one break. Preserve original bytes/Unicode; never normalize a quote to make it match.",
+  "section_rule": "If section_id emitted, resolve unique input section and its value/span. Null is allowed; no invented section coverage.",
+  "status_rule": "No completed-status precondition for IE2-T01 mechanical checks; inspect and preserve actual partial status without rewriting it.",
+  "inspection_status": "E11 substantive evidence-support Inspection pending; this oracle does not sign off IE2 or other criteria.",
+  "authorized": false
+}

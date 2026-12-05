@@ -1,0 +1,897 @@
+{
+ "fixture": "WO025_REAL_BOUNDARY_v1",
+ "status": "frozen_before_first_boundary_execution_under_APR-WO025-2026-11-24-01",
+ "accepted_Git_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+ "criteria_blob_sha": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+ "boundary": "integration.pipeline.run(text, 'github', repo_url, title, issue_url, issue_number=, labels=, created_at=, updated_at=, evaluator=<actual CriterionEvaluator>, investigator=<declared recording CI test double>) -> intake -> IE -> route.match_ie -> route.to_investigation -> assemble",
+ "mapping_assumption": "Provisional in-process Integration prototype mapping (not OI-7/OI-8 approval): IEResult is passed unchanged to match_ie and MaintainerOutput.ie; one CIRequest per identified claim with claim_id/claim_text/source/relevant_context/named_project_versions copied from the IE claim and request_id/snapshot_id/repository/issue_url/title/raw_body from the immutable received report. IE-local conventions (no_checkable_claims False for partial-with-claims, 'Source occurrence N of M.' selector) are assumptions, not interface decisions.",
+ "ci_double": "Declared recording test double (PLACEHOLDER=True). It returns zero findings with an explicit 'not checked' limitation, never a supported/contradicted/insufficient outcome. Its requests are local Integration routing evidence only, not real Claim Investigation or joint CI verification.",
+ "sources": {
+  "IE3-T03_F06_Oracle_v5_C1_C7.json": "574f40ff1a3adc9bc126595ac1eed27a622a6d2fc077f248a55b8b61e1c09454",
+  "C4_INTEGRATION_EXPECTATIONS_v4_C1_C7.json": "58fb33deee7cfe88a1c503034d7b47157d7e77700843c961d2faa988477ba6f3",
+  "F-06_C3_INTERNAL_ERROR_CONTROL.json": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+  "IE5_IE7_CLAIMS_P0_v1.json": "57313ecc9987910ac5aa5e93fefed29cd42c37ef52f0108393a0d60f236d8998",
+  "CLAIMS_LOCAL_CONTROLS_v1.json": "a2a9be8bc5e4822ecf4389c17cf266a16c480e40bdc8fc827903b41547e70826",
+  "CLAIMS_REVIEW_REGRESSIONS_v1.json": "dd787571d1c1dbdf068a515d02df844d06a4cb59e4fcbb4849cc4ef4d5315737",
+  "CLAIMS_EXISTING_INPUT_EXPECTATIONS_v1.json": "b833cc83fdb3ae0672fa78e746a879f009f4e868355330adbdf020acaf92a7a9"
+ },
+ "ie6_cases": [
+  {
+   "case_id": "F06_healthy",
+   "test_id": "IE6-T03",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 241,
+    "issue_url": "https://github.com/example/editor/issues/241",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nAfter Export, the application should remain open.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-21T05:00:00Z",
+    "updated_at": "2026-11-21T05:00:00Z",
+    "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760"
+   },
+   "expected_processing_status": "completed",
+   "expected_unevaluated_criteria": [],
+   "expected_criteria": {
+    "C1": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "title",
+       "lines": null,
+       "quote": "Application closes after Export is clicked"
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+    },
+    "C2": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 2,
+        "end": 2
+       },
+       "quote": "I opened an existing document and clicked Export."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "An existing-document state and explicit click Export trigger permit an attempt at the reported immediate closure. No particular content/preset dependency is claimed, so do not invent one. This is not proof of real reproduction."
+    },
+    "C3": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null
+    },
+    "C4": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 3,
+        "end": 3
+       },
+       "quote": "The application closed immediately after the click."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 4,
+        "end": 4
+       },
+       "quote": "The dialog displayed: Error Q17: export process terminated."
+      }
+     ],
+     "anchor_rule": "at_least_one",
+     "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+    },
+    "C5": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 1,
+        "end": 1
+       },
+       "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Version 4.0.2 and Ubuntu 24.04 are supplied for the desktop application."
+    },
+    "C6": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 4,
+        "end": 4
+       },
+       "quote": "The dialog displayed: Error Q17: export process terminated."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Exact inline Q17 error supports the closure."
+    },
+    "C7": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 2,
+        "end": 2
+       },
+       "quote": "I opened an existing document and clicked Export."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 3,
+        "end": 3
+       },
+       "quote": "The application closed immediately after the click."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 5,
+        "end": 5
+       },
+       "quote": "After Export, the application should remain open."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Named action, component, observed and expected outcome are clear."
+    }
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   },
+   "expectation_source": "IE3-T03_F06_Oracle_v5_C1_C7.json#control + CLAIMS_EXISTING_INPUT_EXPECTATIONS_v1.json",
+   "fault": null
+  },
+  {
+   "case_id": "core_mixed_absence",
+   "test_id": "IE6-T03",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 402,
+    "issue_url": "https://github.com/example/editor/issues/402",
+    "title": "Export crash",
+    "raw_body": "The export button crashes the app.\nIt happens every time on 4.0.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "report_text_sha256": "f31011028ab439915bc70e6662b39af9aedab1e72595ec1ae2faac5f12bb43a0"
+   },
+   "expected_processing_status": "completed",
+   "expected_unevaluated_criteria": [],
+   "expected_criteria": {
+    "C1": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 1,
+        "end": 1
+       },
+       "quote": "The export button crashes the app."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+    },
+    "C2": {
+     "evaluation_status": "concluded",
+     "rating": "M",
+     "unevaluated_reason": null,
+     "evidence_basis": "absence_check",
+     "anchors": [],
+     "scope": "whole_report",
+     "independent_rationale": "The core record supplies a symptom and frequency but no attempted actions or starting/input state; C2M. C1P/C3M/C4P unchanged."
+    },
+    "C3": {
+     "evaluation_status": "concluded",
+     "rating": "M"
+    },
+    "C4": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 1,
+        "end": 1
+       },
+       "quote": "The export button crashes the app."
+      }
+     ],
+     "anchor_rule": "at_least_one",
+     "independent_rationale": "The exact statement The export button crashes the app. is a concrete observed crash, satisfying C4. It happens every time is context, not a replacement for that actual-result quote. Expected behavior is absent, retaining the original C3 M."
+    },
+    "C5": {
+     "evaluation_status": "concluded",
+     "rating": "M",
+     "unevaluated_reason": null,
+     "evidence_basis": "absence_check",
+     "scope": "whole_report",
+     "anchors": [],
+     "anchor_rule": "all",
+     "independent_rationale": "A version-like token alone lacks platform/runtime context for an app-crash report."
+    },
+    "C6": {
+     "evaluation_status": "concluded",
+     "rating": "M",
+     "unevaluated_reason": null,
+     "evidence_basis": "absence_check",
+     "scope": "whole_report",
+     "anchors": [],
+     "anchor_rule": "all",
+     "independent_rationale": "No inspectable supporting artifact beyond the symptom narrative."
+    },
+    "C7": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 1,
+        "end": 1
+       },
+       "quote": "The export button crashes the app."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "The symptom is clearly worded despite missing procedural/expected details."
+    }
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   },
+   "expectation_source": "C4_INTEGRATION_EXPECTATIONS_v4_C1_C7.json#core_C4_P (same title/body; new GitHub wrapper metadata only) + CLAIMS_EXISTING_INPUT_EXPECTATIONS_v1.json",
+   "fault": null
+  },
+  {
+   "case_id": "F06_C3_fault_unevaluated",
+   "test_id": "IE6-T03",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 241,
+    "issue_url": "https://github.com/example/editor/issues/241",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nAfter Export, the application should remain open.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-21T05:00:00Z",
+    "updated_at": "2026-11-21T05:00:00Z",
+    "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760"
+   },
+   "expected_processing_status": "partial",
+   "expected_unevaluated_criteria": [
+    "C3"
+   ],
+   "expected_criteria": {
+    "C4": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 3,
+        "end": 3
+       },
+       "quote": "The application closed immediately after the click."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 4,
+        "end": 4
+       },
+       "quote": "The dialog displayed: Error Q17: export process terminated."
+      }
+     ],
+     "anchor_rule": "at_least_one",
+     "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+    },
+    "C1": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "title",
+       "lines": null,
+       "quote": "Application closes after Export is clicked"
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+    },
+    "C2": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 2,
+        "end": 2
+       },
+       "quote": "I opened an existing document and clicked Export."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "An existing-document state and explicit click Export trigger permit an attempt at the reported immediate closure. No particular content/preset dependency is claimed, so do not invent one. This is not proof of real reproduction."
+    },
+    "C5": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 1,
+        "end": 1
+       },
+       "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Version 4.0.2 and Ubuntu 24.04 are supplied for the desktop application."
+    },
+    "C6": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 4,
+        "end": 4
+       },
+       "quote": "The dialog displayed: Error Q17: export process terminated."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Exact inline Q17 error supports the closure."
+    },
+    "C7": {
+     "evaluation_status": "concluded",
+     "rating": "P",
+     "unevaluated_reason": null,
+     "evidence_basis": "quotation",
+     "anchors": [
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 2,
+        "end": 2
+       },
+       "quote": "I opened an existing document and clicked Export."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 3,
+        "end": 3
+       },
+       "quote": "The application closed immediately after the click."
+      },
+      {
+       "source": "raw_body",
+       "lines": {
+        "start": 5,
+        "end": 5
+       },
+       "quote": "After Export, the application should remain open."
+      }
+     ],
+     "anchor_rule": "all",
+     "independent_rationale": "Named action, component, observed and expected outcome are clear."
+    },
+    "C3": {
+     "evaluation_status": "unevaluated",
+     "rating": null,
+     "unevaluated_reason_code": "internal_error"
+    }
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   },
+   "expectation_source": "IE3-T03_F06_Oracle_v5_C1_C7.json#fault (declared C3 fault injection)",
+   "fault": {
+    "target": "input_evaluation.evaluator.c3.assess",
+    "exception": "RuntimeError",
+    "marker": "WO025_C3_BOUNDARY_FAULT"
+   }
+  }
+ ],
+ "ie7_cases": [
+  {
+   "case_id": "IE7_T01_single",
+   "test_id": "IE7-T01",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 403,
+    "issue_url": "https://github.com/example/editor/issues/403",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nVersion 4.0.2 supports PNG export.\nAfter Export, the application should remain open.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "report_text_sha256": "c9eb973eef133c58dc282f2fb8419b53550ac36614d3998f6fb1e0b85c624b36"
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export."
+     }
+    ]
+   },
+   "expected_occurrence_selectors": [
+    null
+   ],
+   "expectation_source": "new literal input; expectation reasoned from the frozen WO-024 claim grammar",
+   "rationale": "F-06 statements (each a reviewed non-claim in F-06/F-NOCLAIM) plus one release-capability claim on line 4; the claim names project version 4.0.2; context is its own line."
+  },
+  {
+   "case_id": "IE7_T02_three_claims_sections",
+   "test_id": "IE7-T02",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 208,
+    "issue_url": "https://github.com/example/editor/issues/208",
+    "title": "Export formats",
+    "raw_body": "### What happened?\nVersion 4.0.2 supports PNG export.\nVersion 4.0.2 does not support PDF export.\n### Details\nThe documentation at docs/export.md says \"PDF export is available in every release\".\n",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "4fe7c70892ceed132f31f5465e8302f38ab48370f3b3b881aa017acc66a09ed2"
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export."
+     },
+     {
+      "claim_text": "Version 4.0.2 does not support PDF export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 does not support PDF export."
+     },
+     {
+      "claim_text": "The documentation at docs/export.md says \"PDF export is available in every release\".",
+      "source": "raw_body",
+      "lines": {
+       "start": 5,
+       "end": 5
+      },
+      "named_project_versions": [],
+      "relevant_context": "The documentation at docs/export.md says \"PDF export is available in every release\"."
+     }
+    ]
+   },
+   "expected_occurrence_selectors": [
+    null,
+    null,
+    null
+   ],
+   "expectation_source": "IE5_IE7_CLAIMS_P0_v1.json#F-CLAIMS-08",
+   "rationale": "Three distinct claims under GitHub headings; Integration intake builds real sections."
+  },
+  {
+   "case_id": "IE7_T02_unicode_crlf_title",
+   "test_id": "IE7-T02",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 209,
+    "issue_url": "https://github.com/example/editor/issues/209",
+    "title": "Version 4.0.2 does not support PDF export",
+    "raw_body": "I opened the editor.\r\nVersion 4.0.2 supports Ünïcode filenames.\r\nThe documentation at docs/über.md says “Größe: 5 MB — café”.\r\nVersion 4.0.2 supports Ünïcode filenames.\r\n",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "16c80bd9b63c990602b0886b27d98dcad1ae405fca044321cda47cf5683414c8"
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 does not support PDF export",
+      "source": "title",
+      "lines": null,
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 does not support PDF export"
+     },
+     {
+      "claim_text": "Version 4.0.2 supports Ünïcode filenames.",
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports Ünïcode filenames."
+     },
+     {
+      "claim_text": "The documentation at docs/über.md says “Größe: 5 MB — café”.",
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "named_project_versions": [],
+      "relevant_context": "The documentation at docs/über.md says “Größe: 5 MB — café”."
+     },
+     {
+      "claim_text": "Version 4.0.2 supports Ünïcode filenames.",
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports Ünïcode filenames."
+     }
+    ]
+   },
+   "expected_occurrence_selectors": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "expectation_source": "IE5_IE7_CLAIMS_P0_v1.json#F-CLAIMS-T02",
+   "rationale": "Title claim, Unicode/NBSP doc quote, CRLF, same wording on two different lines (distinct keys)."
+  },
+  {
+   "case_id": "IE7_T02_same_line_repeated",
+   "test_id": "IE7-T02",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 101,
+    "issue_url": "https://github.com/example/editor/issues/101",
+    "title": "Export formats",
+    "raw_body": "Version 4.0.2 supports PNG export. Version 4.0.2 supports PNG export.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "a32fd71861e8f49f04143f0d26ee91fef33f4408b757507af7b629faf52b00c4"
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export. Version 4.0.2 supports PNG export.",
+      "occurrence": 1,
+      "total_occurrences": 2
+     },
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export. Version 4.0.2 supports PNG export.",
+      "occurrence": 2,
+      "total_occurrences": 2
+     }
+    ]
+   },
+   "expected_occurrence_selectors": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "expectation_source": "CLAIMS_REVIEW_REGRESSIONS_v1.json#same_line_repeated",
+   "rationale": "Identical wording twice on one line: two claims, each with an exact distinct occurrence selector."
+  },
+  {
+   "case_id": "IE7_T04_zero_claims",
+   "test_id": "IE7-T04",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 210,
+    "issue_url": "https://github.com/example/editor/issues/210",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nAfter Export, the application should remain open.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "c49eb7d6aca014f0cb4bbfa8ecc7e5a5cd65dbb786000ebb84cc87a6eab86204"
+   },
+   "expected_claims": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   },
+   "expected_occurrence_selectors": [],
+   "expectation_source": "IE5_IE7_CLAIMS_P0_v1.json#F-NOCLAIM",
+   "rationale": "Completed-zero extraction: no CI request; Integration states CI was not called."
+  },
+  {
+   "case_id": "partial_with_claim",
+   "test_id": "supporting",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 101,
+    "issue_url": "https://github.com/example/editor/issues/101",
+    "title": "Export formats",
+    "raw_body": "Version 4.0.2 supports PNG export.\nThe docs say PDF export works.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "ed0a3d49702136b3d2372ab7b11faaf51d79d01fe88f0380891b658e3f589a28"
+   },
+   "expected_claims": {
+    "status": "partial",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export."
+     }
+    ]
+   },
+   "expected_occurrence_selectors": [
+    null
+   ],
+   "expectation_source": "CLAIMS_REVIEW_REGRESSIONS_v1.json#retained_partial_with_claim",
+   "rationale": "Partial extraction keeps one claim (no_checkable_claims False, IE-local): routed exactly once; partial extraction stays visible in could_not_check."
+  },
+  {
+   "case_id": "partial_without_claims",
+   "test_id": "supporting",
+   "input": {
+    "source": "github",
+    "repo_url": "https://github.com/example/editor",
+    "repository": "example/editor",
+    "issue_number": 101,
+    "issue_url": "https://github.com/example/editor/issues/101",
+    "title": "Export formats",
+    "raw_body": "The docs say PDF export works.",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "report_text_sha256": "aa0b2ef81dc830c19597612780f6c72d999d5c0d025b48d3d1b1a79f89a9bb91"
+   },
+   "expected_claims": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   },
+   "expected_occurrence_selectors": [],
+   "expectation_source": "CLAIMS_LOCAL_CONTROLS_v1.json#unsupported_artifact",
+   "rationale": "Partial extraction with no claim (null): zero requests; not presented as 'no claims'."
+  }
+ ],
+ "loader_failure_case": {
+  "case_id": "loader_failure",
+  "test_id": "supporting",
+  "input": {
+   "source": "github",
+   "repo_url": "https://github.com/example/editor",
+   "repository": "example/editor",
+   "issue_number": 241,
+   "issue_url": "https://github.com/example/editor/issues/241",
+   "title": "Application closes after Export is clicked",
+   "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nAfter Export, the application should remain open.",
+   "labels": [
+    "bug"
+   ],
+   "created_at": "2026-11-21T05:00:00Z",
+   "updated_at": "2026-11-21T05:00:00Z",
+   "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760"
+  },
+  "resource_bytes_utf8": "WO025 corrupted criteria resource (not the pinned blob)\n",
+  "expected": {
+   "processing_status": "failed",
+   "criterion_findings": [],
+   "unevaluated_criteria": [],
+   "claim_extraction_status": "not_performed",
+   "identified_claims": [],
+   "no_checkable_claims": null,
+   "criteria_version": null,
+   "error_codes": [
+    "internal_error"
+   ],
+   "ci_requests": 0,
+   "could_not_check_includes": [
+    "No criterion was evaluated: Input Evaluation returned failed.",
+    "Claims not investigated: Input Evaluation returned failed."
+   ]
+  },
+  "rationale": "The actual criteria loader rejects bytes whose blob is not pinned; IE must return failed with no findings and no claims, and Integration must not route or invent claims."
+ },
+ "investigator_failure_case": {
+  "case_id": "investigator_failure",
+  "test_id": "supporting",
+  "input": {
+   "source": "github",
+   "repo_url": "https://github.com/example/editor",
+   "repository": "example/editor",
+   "issue_number": 403,
+   "issue_url": "https://github.com/example/editor/issues/403",
+   "title": "Application closes after Export is clicked",
+   "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nVersion 4.0.2 supports PNG export.\nAfter Export, the application should remain open.",
+   "labels": [
+    "bug"
+   ],
+   "created_at": "2026-11-24T00:00:00Z",
+   "updated_at": "2026-11-24T00:00:00Z",
+   "report_text_sha256": "c9eb973eef133c58dc282f2fb8419b53550ac36614d3998f6fb1e0b85c624b36"
+  },
+  "expected_claims": {
+   "status": "completed",
+   "no_checkable_claims": false,
+   "claims": [
+    {
+     "claim_text": "Version 4.0.2 supports PNG export.",
+     "source": "raw_body",
+     "lines": {
+      "start": 4,
+      "end": 4
+     },
+     "named_project_versions": [
+      "4.0.2"
+     ],
+     "relevant_context": "Version 4.0.2 supports PNG export."
+    }
+   ]
+  },
+  "exception": "RuntimeError",
+  "marker": "WO025_CI_DOUBLE_FAILURE",
+  "rationale": "A declared CI double raising for the one routed claim must not erase IE findings/claims; the limitation names the claim and exception type and no CI result is shown."
+ }
+}

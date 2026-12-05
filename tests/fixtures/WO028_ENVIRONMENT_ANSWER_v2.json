@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "scope": "GPT-adjudicated WO028 environment-answer control migration; preserves old sublabel intent and unknown-value safety",
+  "cases": [
+    {
+      "case_id": "unknown_os_preserved",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-1",
+        "snapshot_id": "wo028-c3-1",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\n\nThe editor closed immediately after the click.\n\n### What version of Example Core has the issue?\n\ncore-2026.1.2\n\n### What type of installation are you running?\n\nExample OS\n\n### Installed versions\n\nINSTALLED VERSIONS\n------------------",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "required_quotes": []
+      },
+      "rationale": "A free-text unknown OS answer must not be invented as an identified platform."
+    },
+    {
+      "case_id": "known_os_answer_not_sublabel",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-1",
+        "snapshot_id": "wo028-c3-1",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\n\nThe editor closed immediately after the click.\n\n### What version of Example Core has the issue?\n\ncore-2026.1.2\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Installed versions\n\nINSTALLED VERSIONS\n------------------",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "required_quotes": [
+          "core-2026.1.2",
+          "Home Assistant OS"
+        ]
+      },
+      "rationale": "The full known OS answer and affected version are supplied; the installed-versions sublabel must not swallow the preceding answer."
+    }
+  ]
+}

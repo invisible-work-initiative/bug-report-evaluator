@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "request_id": "req-001",
+  "snapshot_id": "snap-123-a",
+  "repository": "example/editor",
+  "issue_number": 123,
+  "issue_url": "https://github.com/example/editor/issues/123",
+  "title": "Save dialog reports Error E42",
+  "raw_body": "### What happened?\nThe Save dialog shows Error E42 after clicking Save.\n### Steps to reproduce\nOpen a new document, type hello, then click Save.\n### Expected behavior\nThe document should be saved.\n### Version\n2.3.1 on Windows 11.\n### Evidence\nError E42: write failed.\n### Additional details\n",
+  "body_source": "current",
+  "labels": [
+    "bug"
+  ],
+  "created_at": "2026-11-01T14:00:00Z",
+  "updated_at": "2026-11-01T14:00:00Z",
+  "sections": [
+    {
+      "section_id": "s1",
+      "field_id": null,
+      "original_label": "What happened?",
+      "required": null,
+      "status": "provided",
+      "value": "The Save dialog shows Error E42 after clicking Save.",
+      "recognition": "recognized",
+      "semantic_concept": "observed_behavior",
+      "source_lines": {
+        "start": 1,
+        "end": 2
+      }
+    },
+    {
+      "section_id": "s2",
+      "field_id": null,
+      "original_label": "Steps to reproduce",
+      "required": null,
+      "status": "provided",
+      "value": "Open a new document, type hello, then click Save.",
+      "recognition": "recognized",
+      "semantic_concept": "steps_to_reproduce",
+      "source_lines": {
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "section_id": "s3",
+      "field_id": null,
+      "original_label": "Expected behavior",
+      "required": null,
+      "status": "provided",
+      "value": "The document should be saved.",
+      "recognition": "recognized",
+      "semantic_concept": "expected_behavior",
+      "source_lines": {
+        "start": 5,
+        "end": 6
+      }
+    },
+    {
+      "section_id": "s4",
+      "field_id": null,
+      "original_label": "Version",
+      "required": null,
+      "status": "provided",
+      "value": "2.3.1 on Windows 11.",
+      "recognition": "recognized",
+      "semantic_concept": "environment_version",
+      "source_lines": {
+        "start": 7,
+        "end": 8
+      }
+    },
+    {
+      "section_id": "s5",
+      "field_id": null,
+      "original_label": "Evidence",
+      "required": null,
+      "status": "provided",
+      "value": "Error E42: write failed.",
+      "recognition": "recognized",
+      "semantic_concept": "supporting_evidence",
+      "source_lines": {
+        "start": 9,
+        "end": 10
+      }
+    },
+    {
+      "section_id": "s6",
+      "field_id": null,
+      "original_label": "Additional details",
+      "required": null,
+      "status": "blank",
+      "value": "",
+      "recognition": "unrecognized",
+      "semantic_concept": null,
+      "source_lines": {
+        "start": 11,
+        "end": 12
+      }
+    }
+  ],
+  "extraction": {
+    "mode": "structured",
+    "template_id": null,
+    "diagnostics": []
+  }
+}

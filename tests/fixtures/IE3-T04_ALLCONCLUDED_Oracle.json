@@ -1,0 +1,205 @@
+{
+  "test_id": "IE3-T04",
+  "fixture_id": "F-ALLCONCLUDED-01",
+  "status": "proposed_pending_Julian_approval",
+  "code_baseline": "cd10c8de0cd2349103b66db85f0d432f3e0bfbbb",
+  "code_tree": "1984b1c41d5ed3a643f8a6089fd0101631fe0ff5",
+  "fixture_path": "tests/fixtures/F-ALLCONCLUDED-01_CONTROL.json",
+  "fixture_sha256": "7ab45f13bdd2357f22c36e33fd65457bdbd0289df901900cc3922738d391822a",
+  "report_text_sha256": "cec074d56f467078483abcd4ca63113c3749d9ac407c408d9aeec967c03ccbf2",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "expected_finding_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "expected_count_per_criterion": 1,
+  "expected_evaluation_status": "concluded",
+  "allowed_concluded_ratings": [
+    "P",
+    "M",
+    "N/A",
+    "U"
+  ],
+  "expected_unevaluated_reason": null,
+  "expected_unevaluated_criteria": [],
+  "all_ratings_P_required": false,
+  "processing_status_assertion": null,
+  "claim_extraction_assertion": null,
+  "expected_correlation": {
+    "request_id": "req-allconcluded-01",
+    "snapshot_id": "snap-allconcluded-01"
+  },
+  "criterion_by_criterion_evaluability": [
+    {
+      "id": "C1",
+      "anchors": [
+        {
+          "source": "title",
+          "lines": null,
+          "quote": "Desktop editor closes after Export is clicked"
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 4,
+            "end": 4
+          },
+          "quote": "The desktop editor closed immediately after the click."
+        }
+      ],
+      "rationale": "The affected desktop editor/Export feature and concrete closing failure are stated. The rubric can be applied to supplied information without external evidence access; no dependency failure is part of this control."
+    },
+    {
+      "id": "C2",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 2,
+            "end": 2
+          },
+          "quote": "I launched the desktop editor with its default configuration and no extensions enabled."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 3,
+            "end": 3
+          },
+          "quote": "I opened a new document, typed hello, and clicked Export."
+        }
+      ],
+      "rationale": "The report states launch/default configuration/no extensions, new-document input hello, and clicking Export in order. These are inspectable reproduction information. If a reviewer finds an essential export input omitted, that is report insufficiency (M), not evaluator unavailability. This case does not certify actual reproducibility or require a P rating."
+    },
+    {
+      "id": "C3",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 6,
+            "end": 6
+          },
+          "quote": "After Export, the desktop editor should remain open."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 4,
+            "end": 4
+          },
+          "quote": "The desktop editor closed immediately after the click."
+        }
+      ],
+      "rationale": "The explicit desired result remain open is distinguished from the observed closure, with a shared Export condition. No external specification/reference or conflicting expectation is required to interpret it."
+    },
+    {
+      "id": "C4",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 4,
+            "end": 4
+          },
+          "quote": "The desktop editor closed immediately after the click."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 5,
+            "end": 5
+          },
+          "quote": "The desktop editor displayed: Error Q17: export process terminated."
+        }
+      ],
+      "rationale": "Immediate closure after the click and literal error text are direct observed behavior, not a vague broken/wrong description. The available content permits a conclusion."
+    },
+    {
+      "id": "C5",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 1,
+            "end": 1
+          },
+          "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 2,
+            "end": 2
+          },
+          "quote": "I launched the desktop editor with its default configuration and no extensions enabled."
+        }
+      ],
+      "rationale": "Software version, Ubuntu version, default configuration and extension state are supplied. Any additional contextual detail a rubric reviewer determines necessary but absent is Missing/Insufficient (M); the control has no contradictory environment statement and requires no runtime lookup. It does not assert all imaginable environment details are present or require P."
+    },
+    {
+      "id": "C6",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 5,
+            "end": 5
+          },
+          "quote": "The desktop editor displayed: Error Q17: export process terminated."
+        }
+      ],
+      "rationale": "Exact inline Error Q17 text is accessible within the immutable report and directly concerns export termination. No inaccessible link/attachment or evidence-access service is involved. Assessing this submitted evidence does not verify the report claim as true."
+    },
+    {
+      "id": "C7",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 2,
+            "end": 2
+          },
+          "quote": "I launched the desktop editor with its default configuration and no extensions enabled."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 3,
+            "end": 3
+          },
+          "quote": "I opened a new document, typed hello, and clicked Export."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 4,
+            "end": 4
+          },
+          "quote": "The desktop editor closed immediately after the click."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 6,
+            "end": 6
+          },
+          "quote": "After Export, the desktop editor should remain open."
+        }
+      ],
+      "rationale": "Named action Export, input hello, configuration, observed closure and expected remain-open outcome can be inspected together. The meaning can be judged from the text; no invented reporter history, external context or unsupported placeholder meaning is needed."
+    }
+  ],
+  "oracle_scope": "Each of the seven criteria can be judged from this literal report. This core case verifies concluded-status coverage and an explicit empty unevaluated summary, not a prescribed all-P vector or semantic accuracy for arbitrary reports.",
+  "nonnormal_exception_caveat": "The oracle does not require a conclusion if a new real runtime/dependency fault is introduced. This work order injects no fault; such a failure is separately reported and cannot substitute for the intended normal-control outcome.",
+  "fixture_origin": "Synthetic controlled initial submission. Example repository/URL/timestamps are fixture metadata, not claims of a fetched or historical issue.",
+  "review_process": "GPT criterion-by-criterion technical rationale; actual Julian scoped approval under D-OWNER-02 required; Claude reasoned static agreement before test authoring. No blind/second-human review is claimed.",
+  "red_authorized": false,
+  "green_authorized": false
+}

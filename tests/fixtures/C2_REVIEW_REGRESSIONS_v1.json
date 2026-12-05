@@ -1,0 +1,397 @@
+{
+  "fixture": "C2_REVIEW_REGRESSIONS_v1",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "origin": {
+    "review": "ai-workspace/reports/WO-022_GPT_REVIEW.md",
+    "diagnostic_sha256": "e2fa3977f1962109e490d9e358097bc27107769ba5676954f3913b563f39d387",
+    "note": "Inputs and independently reasoned in-scope expectations only; no runtime outputs."
+  },
+  "cases": [
+    {
+      "case_id": "empty_click",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-empty_click",
+        "snapshot_id": "gpt-c2-empty_click",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Click.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "60ca689db6ae24d7da4d07716444f284914d844c7f1c6dcbd14b63ffb4f7462c",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "The operation names no click target."
+    },
+    {
+      "case_id": "empty_run",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-empty_run",
+        "snapshot_id": "gpt-c2-empty_run",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Run.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "3a578d9d15507455bc3395043577d3dd6d4efc4371596539a04273d665c6eb9d",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "The operation supplies neither command nor script target."
+    },
+    {
+      "case_id": "unspecified_button",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-unspecified_button",
+        "snapshot_id": "gpt-c2-unspecified_button",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Click an unspecified button.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "be3611736456b1f0ca9c7d5856eefff546d3cd0889478b1b4cdc2fc9ab5582ac",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "An explicitly unspecified target is missing required procedural information."
+    },
+    {
+      "case_id": "unspecified_script",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-unspecified_script",
+        "snapshot_id": "gpt-c2-unspecified_script",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Run an unspecified script.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "c3baeffc3aff6250eb407dbabb019d10b7ebc15620e7f9d6ead9150c00877c73",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "An explicitly unspecified script cannot be selected without asking for its identity."
+    },
+    {
+      "case_id": "vague_embedded",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-vague_embedded",
+        "snapshot_id": "gpt-c2-vague_embedded",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Click Export after doing something to the document.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "fa08aa8ac952ff3172c17055059839c19030a853fa6cf3c1a4d5e55ad9ca67a6",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "A prerequisite action is explicitly vague even though embedded inside a trigger sentence."
+    },
+    {
+      "case_id": "retained_short",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-retained_short",
+        "snapshot_id": "gpt-c2-retained_short",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nClick Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "e14afe971e32626a968db795880b76b9cae2d38c35cefb2bb6a138cc209f2178",
+      "expected": {
+        "status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Open a new empty document."
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "Click Export."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Concrete initial state and named immediate trigger permit an attempt; do not impose blanket extra prerequisites."
+    },
+    {
+      "case_id": "retained_narrative",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-retained_narrative",
+        "snapshot_id": "gpt-c2-retained_narrative",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "I opened a new document and clicked Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "d5096daec4be1ddf0dc41a255f02f697987dc237f5b89aa0ec703638aa04e99b",
+      "expected": {
+        "status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "I opened a new document and clicked Export."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Narrative actions supply document state and a named trigger."
+    },
+    {
+      "case_id": "missing_composite_target",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-missing_composite_target",
+        "snapshot_id": "gpt-c2-missing_composite_target",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Type hello then run.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "6373e38b9f8760123d78b719abf442ccdb3280fe024ffb8bad05d98cfc99895f",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "The run clause has no command target; a preceding concrete input does not fill it."
+    },
+    {
+      "case_id": "quoted_trigger_word",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-quoted_trigger_word",
+        "snapshot_id": "gpt-c2-quoted_trigger_word",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nType exactly \"click\" into the document.\nThe editor closes immediately after clicking Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "da21bae934675c1906fcca80ccdb78d8bccb61ff01ffe2b415c01c699c3ea34a",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Literal input click is data, not a click action; the described Export-click trigger is not supplied as a step."
+    },
+    {
+      "case_id": "quoted_nontrigger_word",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-quoted_nontrigger_word",
+        "snapshot_id": "gpt-c2-quoted_nontrigger_word",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nType exactly \"hello\" into the document.\nThe editor closes immediately after clicking Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "899355426e8830de339423556926b8e6df99af94ca8b99022bb027c1d592bec1",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Same missing trigger as the paired literal-click input; no triggering step is supplied."
+    }
+  ]
+}

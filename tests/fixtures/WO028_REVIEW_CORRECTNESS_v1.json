@@ -1,0 +1,278 @@
+{
+  "scope": "WO028 same-phase correctness correction; synthetic independent controls, not heldout performance evaluation",
+  "status": "Frozen by GPT before corrective implementation; negative M/abstention distinction remains honest, never forced P",
+  "cases": [
+    {
+      "case_id": "missing_step_targets",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-missing_step_targets",
+        "snapshot_id": "wo028-review-missing_step_targets",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n1. Click.\n2. Run.\n## Actual behavior\nThe editor closed after Export.\n## Expected behavior\nThe editor should remain open.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "cfb93e4703dbb50256bf953894a86cac959230320f47c46047407812bd6fc6be",
+      "target_expectations": [
+        {
+          "criterion_id": "C2",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "M"
+            ],
+            [
+              "unevaluated",
+              null
+            ]
+          ],
+          "rationale": "No supplied usable reproduction or reported failure is established by this metadata/placeholder. M requires a valid absence check; unsupported content must honestly abstain. Never invent P/U/N-A."
+        }
+      ]
+    },
+    {
+      "case_id": "comment_only_reproduction",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-comment_only_reproduction",
+        "snapshot_id": "wo028-review-comment_only_reproduction",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n```python\n# add reproduction here\n# fill in details\n# TODO\n```\n## Actual behavior\nThe editor closed after Export.\n## Expected behavior\nThe editor should remain open.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "157b19096397631cd1e59cbdfd3b89bd02d3f44321c1d0f9c97e7de0cd1ceaa7",
+      "target_expectations": [
+        {
+          "criterion_id": "C2",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "M"
+            ],
+            [
+              "unevaluated",
+              null
+            ]
+          ],
+          "rationale": "No supplied usable reproduction or reported failure is established by this metadata/placeholder. M requires a valid absence check; unsupported content must honestly abstain. Never invent P/U/N-A."
+        }
+      ]
+    },
+    {
+      "case_id": "unbordered_pipe_metadata",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-unbordered_pipe_metadata",
+        "snapshot_id": "wo028-review-unbordered_pipe_metadata",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n1. Open a new document.\n2. Click Export.\n## Actual behavior\nItem|Value\n---|---\nProcess Argv|/usr/bin/editor --crash-reporter-id 123",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "4444add71dbc642ee4c536dbec0f60b691e538678d03441251d8cee738e74e53",
+      "target_expectations": [
+        {
+          "criterion_id": "C1",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "M"
+            ],
+            [
+              "unevaluated",
+              null
+            ]
+          ],
+          "rationale": "No supplied usable reproduction or reported failure is established by this metadata/placeholder. M requires a valid absence check; unsupported content must honestly abstain. Never invent P/U/N-A."
+        },
+        {
+          "criterion_id": "C4",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "M"
+            ],
+            [
+              "unevaluated",
+              null
+            ]
+          ],
+          "rationale": "No supplied usable reproduction or reported failure is established by this metadata/placeholder. M requires a valid absence check; unsupported content must honestly abstain. Never invent P/U/N-A."
+        }
+      ]
+    },
+    {
+      "case_id": "valid_steps_and_failure",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-valid_steps_and_failure",
+        "snapshot_id": "wo028-review-valid_steps_and_failure",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n1. Open a new document.\n2. Click Export.\n## Actual behavior\nThe editor closed after Export.\n## Expected behavior\nThe editor should remain open.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "9feadbbe55787fddaff22cafae8a2382ca4b24b8db9986c276dfd045dc36d82c",
+      "target_expectations": [
+        {
+          "criterion_id": "C1",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        },
+        {
+          "criterion_id": "C2",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        },
+        {
+          "criterion_id": "C4",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        }
+      ]
+    },
+    {
+      "case_id": "literal_pipe_output",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-literal_pipe_output",
+        "snapshot_id": "wo028-review-literal_pipe_output",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n1. Open a new document.\n2. Click Export.\n## Actual behavior\nThe exporter printed: \"red|blue\".",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "0c3fa9bdc700c52134d56ca4865dc5cd5b4d40a257a54c454f4fb71e155fa766",
+      "target_expectations": [
+        {
+          "criterion_id": "C4",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        }
+      ]
+    },
+    {
+      "case_id": "literal_error_output",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-review-literal_error_output",
+        "snapshot_id": "wo028-review-literal_error_output",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor issue",
+        "raw_body": "## Steps to reproduce\n1. Open a new document.\n2. Click Export.\n## Actual behavior\nThe dialog displayed: Error Q17: export terminated.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "0a942f1c7e72ce9fb06eae064ae47c1209cc2222c1d470e51abe2e590c49dfce",
+      "target_expectations": [
+        {
+          "criterion_id": "C4",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        },
+        {
+          "criterion_id": "C6",
+          "allowed_status_rating": [
+            [
+              "concluded",
+              "P"
+            ]
+          ],
+          "rationale": "Named actionable inputs or a literal reported failure/output provide direct independent criterion support; keep exact source evidence."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "status": "proposed_pending_Julian_approval",
+  "scope": "WO-021 C1-only migration of existing C4 tests; C3/C4 expectations unchanged",
+  "code_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "cases": [
+    {
+      "case_id": "F06_C4_healthy_P",
+      "input_ref": "tests/fixtures/F-06_C3_INTERNAL_ERROR_CONTROL.json",
+      "input_sha256": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+      "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+      "expected_C4": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 3,
+              "end": 3
+            },
+            "quote": "The application closed immediately after the click."
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 4,
+              "end": 4
+            },
+            "quote": "The dialog displayed: Error Q17: export process terminated."
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+      },
+      "expected_C3": {
+        "evaluation_status": "concluded",
+        "rating": "P"
+      },
+      "expected_unavailable": [
+        "C2",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "expected_C1": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "title",
+            "lines": null,
+            "quote": "Application closes after Export is clicked"
+          }
+        ],
+        "anchor_rule": "all",
+        "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+      }
+    },
+    {
+      "case_id": "core_C4_P",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-core-7",
+        "snapshot_id": "snap-core-7",
+        "repository": null,
+        "issue_number": null,
+        "issue_url": null,
+        "title": "Export crash",
+        "raw_body": "The export button crashes the app.\nIt happens every time on 4.0.",
+        "body_source": "initial",
+        "labels": [],
+        "created_at": null,
+        "updated_at": null,
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "f31011028ab439915bc70e6662b39af9aedab1e72595ec1ae2faac5f12bb43a0",
+      "expected_C4": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "The export button crashes the app."
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "independent_rationale": "The exact statement The export button crashes the app. is a concrete observed crash, satisfying C4. It happens every time is context, not a replacement for that actual-result quote. Expected behavior is absent, retaining the original C3 M."
+      },
+      "expected_C3": {
+        "evaluation_status": "concluded",
+        "rating": "M"
+      },
+      "expected_unavailable": [
+        "C2",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "expected_C1": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "The export button crashes the app."
+          }
+        ],
+        "anchor_rule": "all",
+        "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+      }
+    }
+  ],
+  "C4_fault_expectation": {
+    "target": "input_evaluation.evaluator.c4.assess",
+    "baseline_unavailable": [
+      "C2",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "newly_affected": [
+      "C4"
+    ],
+    "fault_unavailable": [
+      "C2",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_status": "unevaluated",
+    "rating": null,
+    "reason": "internal_error",
+    "evidence": "whole_report source_reference, no quote/line/section",
+    "diagnostics": "Exactly one C4 error/internal_error; include exception type only, never raw exception message.",
+    "preservation": "Healthy C1 and C3 plus all other non-C4 findings/diagnostics equal same-call normal control; recovery restores C4, BaseException propagates."
+  },
+  "diagnostic_policy": "C1/C3/C4 concluded => no own error; unsupported/internal fault => exactly one own error. Four absent engines and claims unchanged. Total errors=unevaluated count+1.",
+  "evidence_count_policy": "C4 at least one inspectable evidence item; U quotes both conflict anchors. No exact-one constraint on C4. Other criteria existing counts/checks unchanged.",
+  "allconcluded_test_expectation": {
+    "test": "tests/test_ie3_t04.py",
+    "unchanged": true,
+    "expected_unavailable": [
+      "C2",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_failure_count": 1,
+    "expected_violations": 13,
+    "arithmetic": "Four unavailable criteria times three violations plus nonempty summary =13; original test/oracle unchanged."
+  },
+  "bounded_support": "Existing 11 fixed C4 controls plus exact F06/core expectations. Unknown statements that may hide outcomes/conflicts cause honest unsupported_content rather than guessed P/M; report instructions remain data. No N/A or general-language claim.",
+  "authority": "Pending actual Julian approval of WO-021; original v1 preserved."
+}

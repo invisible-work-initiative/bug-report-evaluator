@@ -1,0 +1,72 @@
+{
+  "status": "proposed_pending_Julian_approval",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "scope": "WO-008 positive supported-predicate gate; supporting cases, not P0 IDs",
+  "cases": [
+    {
+      "case_id": "vague_appearance",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-positive-gate-1",
+        "snapshot_id": "snap-positive-gate-1",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Application closes after Export is clicked",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nThe application should look nice and clean.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference"
+      },
+      "rationale": "This predicate is not a positively recognized concrete outcome in the deliberately limited supported domain. It must abstain rather than infer P from words absent from a vague-word list. This is an engine-boundary oracle, not a claim that human semantic rating is U or N/A."
+    },
+    {
+      "case_id": "unspecified_previous_state",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-positive-gate-2",
+        "snapshot_id": "snap-positive-gate-2",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Application closes after Export is clicked",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nThe application should be as it was.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference"
+      },
+      "rationale": "This predicate is not a positively recognized concrete outcome in the deliberately limited supported domain. It must abstain rather than infer P from words absent from a vague-word list. This is an engine-boundary oracle, not a claim that human semantic rating is U or N/A."
+    }
+  ],
+  "review_process": "Julian sole human under D-OWNER-02; GPT rationale and reasoned Claude static agreement before tests; disagreement stops."
+}

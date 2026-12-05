@@ -1,0 +1,150 @@
+{
+  "test_id": "IE3-T03",
+  "status": "proposed_pending_Julian_approval",
+  "fixture": "F-06_C3_INTERNAL_ERROR_CONTROL.json",
+  "fixture_sha256": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+  "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+  "code_baseline": "cd10c8de0cd2349103b66db85f0d432f3e0bfbbb",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob_sha": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "expected_finding_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "expected_count_per_criterion": 1,
+  "control": {
+    "C3": {
+      "evaluation_status": "concluded",
+      "rating": "P",
+      "unevaluated_reason": null
+    },
+    "expected_unevaluated_criteria": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_preexisting_reason_code": "dependency_unavailable",
+    "C4": {
+      "evaluation_status": "concluded",
+      "rating": "P",
+      "unevaluated_reason": null,
+      "evidence_basis": "quotation",
+      "anchors": [
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 3,
+            "end": 3
+          },
+          "quote": "The application closed immediately after the click."
+        },
+        {
+          "source": "raw_body",
+          "lines": {
+            "start": 4,
+            "end": 4
+          },
+          "quote": "The dialog displayed: Error Q17: export process terminated."
+        }
+      ],
+      "anchor_rule": "at_least_one",
+      "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+    }
+  },
+  "fault": {
+    "type": "controlled local C3 semantic-engine internal exception",
+    "injection_target": "input_evaluation.evaluator.c3.assess",
+    "exception_type": "RuntimeError",
+    "marker": "WO010_C3_ENGINE_FAULT",
+    "newly_affected_by_injection": [
+      "C3"
+    ],
+    "A_expected_total": [
+      "C1",
+      "C2",
+      "C3",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "C3": {
+      "evaluation_status": "unevaluated",
+      "rating": null,
+      "unevaluated_reason_code": "internal_error",
+      "message_requirement": "Nonempty truthful reason identifying the C3 internal evaluation failure; exact raw exception text not required."
+    },
+    "expected_unchanged_criteria": [
+      "C1",
+      "C2",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_unchanged_reason_code": "dependency_unavailable",
+    "expected_unevaluated_summary": [
+      "C1",
+      "C2",
+      "C3",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_unchanged_unavailable_criteria": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_healthy_criteria": {
+      "C4": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 3,
+              "end": 3
+            },
+            "quote": "The application closed immediately after the click."
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 4,
+              "end": 4
+            },
+            "quote": "The dialog displayed: Error Q17: export process terminated."
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+      }
+    },
+    "healthy_survival_rule": "C4 concluded/P/null reason in control, fault and recovery, with identical explanation/evidence/version, exact approved source anchor, and no C4 error diagnostic. Only C3 changes on injected C3 failure.",
+    "expected_unchanged_reason_code_scope": "Applies only to expected_unchanged_unavailable_criteria, not healthy C4."
+  },
+  "overall_processing_status_assertion": null,
+  "evidence_expectation": "Preserve all prior C3 internal-error source-reference/no-fabrication checks; C4 must retain exact normal quoted observation through the C3 failure.",
+  "limitations": "One healthy C4 finding must survive the isolated C3 fault; five other criteria remain unavailable. Not proof of all-six healthy survival or full IE3. No overall completed/claim assertion.",
+  "review_process": "Julian active human owner under D-OWNER-02; GPT independent literal C4 rationale; required Claude technical agreement before authorized migration. No second-human signature.",
+  "red_authorized": false,
+  "oracle_revision": 2,
+  "migration_from": {
+    "path": "tests/fixtures/IE3-T03_F06_Oracle.json",
+    "sha256": "d1bc1973356d73db81acbb66fffc3778096046f38fdce6ea15069a457e7ffb20",
+    "preserve_original_bytes": true
+  },
+  "authority_record": "ai-workspace/approvals/WO-017_APPROVAL_REQUEST.md"
+}

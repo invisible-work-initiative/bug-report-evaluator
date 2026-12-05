@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>IE local demo</title>
+<style>
+html{color-scheme:light}
+body{font:16px/1.5 system-ui,sans-serif;max-width:44rem;margin:2.5rem auto;padding:0 1.25rem;color:#1c1c1c;background:#f7f6f3}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 .4rem}
+.note{background:#fff;border:1px solid #e6e2d8;border-radius:8px;padding:.7rem .9rem;margin:0 0 1rem}
+.warn{background:#fff8e8;border-color:#f0e2b8}
+label.field{display:block;font-weight:600;margin:.8rem 0 .35rem}
+.hint{font-weight:400;color:#555}
+textarea,input[type=text]{font:15px/1.4 ui-monospace,monospace;width:100%;box-sizing:border-box;padding:.6rem;border:1px solid #ccc;border-radius:8px;background:#fff}
+textarea{height:16rem}
+.samples{display:grid;gap:.5rem;margin:.6rem 0}
+.sample{background:#fff;border:1px solid #e6e2d8;border-radius:8px;padding:.55rem .75rem}
+.sample button{font:14px system-ui,sans-serif;background:#fff;border:1px solid #ccc;border-radius:999px;padding:.25rem .7rem;cursor:pointer}
+.sample p{margin:.25rem 0 0;font-size:.9rem;color:#444}
+button[type=submit]{font:16px system-ui,sans-serif;background:#1c1c1c;color:#fff;border:0;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;margin-top:1rem}
+code{font-size:.9em}
+</style></head>
+<body>
+<h1>Input Evaluation — local demo</h1>
+<p class="note">Runs the <strong>real</strong> Input Evaluation (<code>{{ DEMO.input_evaluation }}</code>, <code>{{ DEMO.input_evaluation_version }}</code>) through the existing Integration pipeline. Reports stay in memory and are not saved. This is a draft: not a quality score, not a finished review.</p>
+<p class="note warn"><strong>Claim Investigation is a placeholder.</strong> Claims are identified, but none are checked. GitHub links are disabled here; paste text or upload a file.</p>
+<form method="post" action="/evaluate" enctype="multipart/form-data">
+<label class="field" for="title">Title <span class="hint">optional</span></label>
+<input type="text" id="title" name="title" placeholder="Issue title">
+<label class="field" for="report-text">The report <span class="hint">Markdown or plain text</span></label>
+<textarea id="report-text" name="text" placeholder="Paste the bug report here"></textarea>
+<label class="field">Or upload a .md / .txt file <span class="hint">up to 200 KB; leave the text box empty</span><input type="file" name="file" accept=".md,.txt"></label>
+<p class="hint">Examples (they illustrate behaviour; they do not show real-world coverage):</p>
+<div class="samples">
+{% for s in samples %}<div class="sample"><button type="button" data-sample="{{ s.name }}" data-title="{{ s.title }}">{{ s.label }}</button>
+<p>{{ s.provenance }}</p><p><em>Expected:</em> {{ s.expect }}</p></div>{% endfor %}
+</div>
+<button type="submit">Evaluate</button>
+</form>
+<script>
+const form = document.querySelector("form");
+document.querySelectorAll("[data-sample]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const response = await fetch("/samples/" + button.dataset.sample);
+    if (!response.ok) return;
+    form.elements.text.value = await response.text();
+    form.elements.title.value = button.dataset.title;
+    form.elements.text.focus();
+  });
+});
+</script>
+</body></html>

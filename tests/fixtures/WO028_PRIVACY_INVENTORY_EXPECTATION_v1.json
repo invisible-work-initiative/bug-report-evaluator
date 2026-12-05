@@ -1,0 +1,22 @@
+{
+ "fixture": "WO028_PRIVACY_INVENTORY_EXPECTATION_v1",
+ "authorization": "APR-WO028-2026-11-26-01",
+ "supersedes_field": "WO026_VALIDATION_PRIVACY_PROVENANCE_v1.json static_inventory_expectation.ie_modules (that fixture's bytes are unchanged)",
+ "change": "adds report_structure.py, the IE-owned WO-028 source-preserving report structure module; every other expectation (allowed imports, allowed I/O-capable calls, no global rebinding, packaged resources) is carried over unchanged",
+ "reassessment": "static AST inventory of report_structure.py (WO-028 commands.log): imports re, dataclasses, typing, integration.models only; no I/O-capable call, no global/nonlocal statement, no module-level mutable state written at runtime; it is a pure function of (title, raw_body). Automated reassessment only: the human privacy Inspection accepted under APR-PRIVACY-2026-11-24-01 covered the WO-026 inventory and is NOT extended to this module.",
+ "ie_modules": [
+  "__init__.py",
+  "c1.py",
+  "c2.py",
+  "c3.py",
+  "c4.py",
+  "c5.py",
+  "c6.py",
+  "c7.py",
+  "claims.py",
+  "criteria.py",
+  "evaluator.py",
+  "placeholder.py",
+  "report_structure.py"
+ ]
+}
