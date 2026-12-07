@@ -58,19 +58,22 @@ def match_ie(raw: RawReport, ie: IEResult) -> None:
             raise bad(f"{where}: the quotation is not found in {ev.source}" + (" at its lines" if ev.lines else ""))
 
 
-def to_investigation(raw: RawReport, ie: IEResult, investigator: ClaimInvestigator
+def to_investigation(raw: RawReport, ie: IEResult, investigator: ClaimInvestigator, bridge_claims=()
                      ) -> tuple[list[CIResult], list[str], list[CIRequest]]:
     """Mechanical routing (IE draft: Integration forwards every claim it receives): one CI call per claim.
-    Skipped, with a stated reason, if IE failed or rejected the input, claim extraction was not performed,
-    or there are no checkable claims. Returns (CI results, notes for could_not_check, the CI requests actually sent)."""
+    IE's claims are skipped, with a stated reason, if IE failed or rejected the input, claim extraction was not
+    performed, or there are no checkable claims. bridge_claims (integration.bridge, decision record 0008) are routed
+    the same way unless IE failed or rejected the input.
+    Returns (CI results, notes for could_not_check, the CI requests actually sent)."""
     if ie.processing_status in ("invalid_input", "failed"):
         return [], [f"Claims not investigated: Input Evaluation returned {ie.processing_status}."], []
+    claims, notes = list(ie.identified_claims), []
     if ie.claim_extraction.status == "not_performed":
-        return [], [f"Claims not investigated: claim extraction was not performed ({ie.claim_extraction.reason})."], []
-    if ie.no_checkable_claims:
+        claims, notes = [], [f"Claims not investigated: claim extraction was not performed ({ie.claim_extraction.reason})."]
+    elif ie.no_checkable_claims and not bridge_claims:
         return [], ["No checkable claim was identified, so Claim Investigation was not called."], []
-    results, notes, sent = [], [], []
-    for claim in ie.identified_claims:
+    results, sent = [], []
+    for claim in [*claims, *bridge_claims]:
         request = CIRequest(request_id=raw.request_id, snapshot_id=raw.snapshot_id, claim_id=claim.claim_id,
                             claim_text=claim.claim_text, source=claim.source, relevant_context=claim.relevant_context,
                             named_project_versions=claim.named_project_versions,

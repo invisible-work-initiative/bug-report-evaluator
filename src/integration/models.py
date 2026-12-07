@@ -240,3 +240,5 @@ class MaintainerOutput(BaseModel):
     ci_requests: list[CIRequest] = Field(default_factory=list)
     ci_results: list[CIResult]
     could_not_check: list[str]
+    # claims found by Integration in CI's checkable form (integration.bridge, decision record 0008); never part of ie
+    integration_claims: list[IEClaim] = Field(default_factory=list)

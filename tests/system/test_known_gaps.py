@@ -6,7 +6,9 @@ removes the marker and the gap is recorded as closed instead of silently forgott
 Gap 1 (found when merging, 2026-12-06): the real IE and real CI share no claim form.
 - IE identifies only "Version|Release <v> supports ..." and "The file at <path> [for version <v>] says ...".
 - CI decides only "The file `<path>` exists|does not exist." at exactly one named version, plus two recorded cases.
-So with both real subsystems every identified claim ends as "unable to assess".
+So with both real subsystems every claim IE identifies ends as "unable to assess". Integration's claim bridge
+(decision record 0008, test_bridge.py) gets a verdict for CI's form stated word for word in the report; these
+tests are about IE's own claims and stay until IE and CI share a form.
 """
 import pytest
 
@@ -35,7 +37,8 @@ def test_some_claim_the_real_ie_identifies_gets_a_definite_answer(real_pair):
               "Version v2.32.3 supports HTTP/2.\n")
     out = pipeline.run(report, "paste", "https://github.com/psf/requests", title="Requests version file",
                        evaluator=evaluator, investigator=investigator)
-    assert any(r.findings[0].outcome != "unable to assess" for r in out.ci_results)
+    ie_ids = {c.claim_id for c in out.ie.identified_claims}
+    assert any(r.findings[0].outcome != "unable to assess" for r in out.ci_results if r.claim_id in ie_ids)
 
 
 def test_gap_1_today_every_real_claim_is_unable_to_assess(real_pair):

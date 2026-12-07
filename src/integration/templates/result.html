@@ -82,7 +82,7 @@ pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55re
 <summary>Counts</summary>
 {% if failed %}<p>No criterion was evaluated; claims were not extracted.</p>{% else %}<ul>
 <li>Criteria: {% for r, label in RATINGS.items() %}{{ label }} {{ ie.criterion_findings | selectattr("rating", "equalto", r) | list | length }}, {% endfor %}not evaluated {{ ie.unevaluated_criteria | length }}</li>
-<li>Claims: {{ ie.identified_claims | length }} identified, {{ output.ci_results | length }} investigated</li>
+<li>Claims: {{ ie.identified_claims | length }} identified{% if output.integration_claims %} by Input Evaluation, {{ output.integration_claims | length }} found by Integration{% endif %}, {{ output.ci_results | length }} investigated</li>
 </ul>{% endif %}
 </details>
 <h2>Input Evaluation</h2>
@@ -104,13 +104,14 @@ pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55re
 {% if ie.diagnostics %}<p>Input Evaluation diagnostics:</p><ul>{% for d in ie.diagnostics %}<li>{{ d.severity }}: {{ d.code }}: {{ d.message }}</li>{% endfor %}</ul>{% endif %}
 <h2>Claims</h2>
 <p class="muted">Names and files mentioned in the report. Each row stays with its own Claim Investigation result.</p>
-{% if failed %}<p>Claims were not extracted.</p>{% elif ie.identified_claims %}
+{% set all_claims = ie.identified_claims + output.integration_claims %}
+{% if failed %}<p>Claims were not extracted.</p>{% elif all_claims %}
 {% set kinds = {"file": "File and line", "call": "Function call", "other": "Other reference"} %}
 <table><tr><th>Claim</th><th>Kind</th><th>Where</th><th>Claim Investigation</th><th>Explanation</th><th>Evidence</th></tr>
-{% for c in ie.identified_claims %}{% set r = ci.get(c.claim_id) %}{% set f = r.findings[0] if r else none %}<tr>
-<td><code>{{ c.claim_text }}</code></td><td>{{ kinds[claim_kind(c.claim_text)] }}</td><td>{{ where(c.source) }}</td>
+{% for c in all_claims %}{% set r = ci.get(c.claim_id) %}{% set f = r.findings[0] if r else none %}<tr>
+<td><code>{{ c.claim_text }}</code>{% if c in output.integration_claims %}<div class="muted">Found by Integration in the form Claim Investigation checks{% if c.named_project_versions %}; version {{ c.named_project_versions | join(", ") }}{% endif %}</div>{% endif %}</td><td>{{ kinds[claim_kind(c.claim_text)] }}</td><td>{{ where(c.source) }}</td>
 {% if f %}<td class="{{ f.outcome.split()[0] }}">{{ f.outcome|capitalize }}{% if r.limitation %}<div class="muted">{{ r.limitation }}</div>{% endif %}</td><td>{{ f.explanation }}</td>
-<td>{% for e in f.evidence %}<div>{{ e.type }}: {{ e.reference }}<div class="muted">{{ e.explanation }}</div></div>{% endfor %}</td>
+<td>{% for e in f.evidence %}<div>{{ e.type }}: {% if e.reference.startswith("https://github.com/") %}<a href="{{ e.reference }}" rel="noopener noreferrer" target="_blank">{{ e.reference }}</a>{% else %}{{ e.reference }}{% endif %}<div class="muted">{{ e.explanation }}</div></div>{% endfor %}</td>
 {% else %}<td colspan="3">Not investigated (see Could not check)</td>{% endif %}</tr>
 {% endfor %}</table>
 {% else %}<p>No claims were identified.</p>{% endif %}

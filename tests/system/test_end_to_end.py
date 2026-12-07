@@ -42,7 +42,7 @@ def test_identifiers_stay_linked_across_both_interfaces(real_pair, name, text, t
     assert (out.ie.request_id, out.ie.snapshot_id) == ids
     assert all((r.request_id, r.snapshot_id) == ids for r in out.ci_requests)
     assert all(r.request_id == out.record.request_id for r in out.ci_results)
-    claims = {c.claim_id for c in out.ie.identified_claims}
+    claims = {c.claim_id for c in [*out.ie.identified_claims, *out.integration_claims]}
     assert {r.claim_id for r in out.ci_requests} == claims
     assert all(r.claim_id in claims and r.findings[0].claim_id == r.claim_id for r in out.ci_results)
 
@@ -64,7 +64,7 @@ def test_no_claim_is_lost_between_ie_and_ci(real_pair, name, text, title, repo):
 def test_claims_reach_ci_verbatim(real_pair, name, text, title, repo):
     """INT-8 across the real pair: CI receives IE's claim text, source and versions unchanged."""
     out = run_real(real_pair, text, title, repo)
-    by_id = {c.claim_id: c for c in out.ie.identified_claims}
+    by_id = {c.claim_id: c for c in [*out.ie.identified_claims, *out.integration_claims]}
     for rq in out.ci_requests:
         c = by_id[rq.claim_id]
         assert (rq.claim_text, rq.source, rq.named_project_versions) == (c.claim_text, c.source, c.named_project_versions)

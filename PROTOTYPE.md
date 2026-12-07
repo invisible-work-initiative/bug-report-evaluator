@@ -96,7 +96,11 @@ The placeholders are the default. Each subsystem is chosen on its own, by enviro
 
 An unknown value stops the server at start. Passing `evaluator=` or `investigator=` to `pipeline.run` always wins. The result page says which subsystems are placeholders.
 
-**Known gap (gate 2):** the real IE identifies claims only as "Version X supports ..." and "The file at P says ...", while the real CI decides only "The file `P` exists." at one named version (plus two recorded cases). With both real subsystems every claim therefore ends as `unable to assess`, with CI's reason. `tests/system/test_known_gaps.py` records this as a strict expected failure; `tests/system/test_ci_outcomes.py` shows all four outcomes reaching the maintainer when the claim is in a form CI decides.
+**Known gap (gate 2):** the real IE identifies claims only as "Version X supports ..." and "The file at P says ...", while the real CI decides only "The file `P` exists." at one named version (plus two recorded cases). With both real subsystems every claim IE identifies therefore ends as `unable to assess`, with CI's reason.
+
+**Claim bridge ([decision 0008](documentation/decisions/0008-integration-claim-bridge.md)):** Integration also routes sentences stated word for word in CI's form (``The file `P` exists.`` / ``does not exist.``) that IE did not identify, with the version from the report's own `Version:` / `Commit:` line. IE's result is not changed; these claims are in `integration_claims` and marked "Found by Integration" on the page.
+
+**Demo (after Software Systems' fabricated-claim test):** start `python -m integration --ie real --ci real`, click **Demo: real file claim (requests)** and **Evaluate**: the claim is **Supported** with a link to the file at commit `0e322af`. Then **Demo: fabricated file claim (requests)**: the fake file name is **Unable to assess** (GitHub HTTP 404), never supported. The real file works offline (CI's recorded metadata); the fabricated one needs internet to reach GitHub. `tests/system/test_known_gaps.py` records this as a strict expected failure; `tests/system/test_ci_outcomes.py` shows all four outcomes reaching the maintainer when the claim is in a form CI decides.
 
 ## System tests
 
@@ -107,6 +111,7 @@ An unknown value stops the server at start. Passing `evaluator=` or `investigato
 | `test_selection.py` | placeholder default, per-subsystem choice by env/CLI, injection, page note |
 | `test_end_to_end.py` | every sample report end to end: complete result, IDs across both interfaces, no claim lost, claims passed verbatim, reproducible, JSON round trip, CI and IE failures contained, web API/page; TensorFlow #129799 matches the CI team's recorded run |
 | `test_ci_outcomes.py` | supported, unsupported, partially supported and unable to assess reach the maintainer (API and page) |
+| `test_bridge.py` | the claim bridge: real file claim supported with commit evidence, fabricated one never supported, IE result unchanged, no rewording, no version guessing, demo buttons |
 | `test_known_gaps.py` | the IE/CI claim-form gap above, as strict expected failures |
 
 ## Plugging in your subsystem

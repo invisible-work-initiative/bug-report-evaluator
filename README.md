@@ -17,6 +17,8 @@ python -m pytest                                      # all tests; python -m pyt
 
 The placeholders stay the default. With the real subsystems, every claim the real IE finds is currently shown as
 *unable to assess*: the IE and CI claim forms do not overlap yet ([known gap](PROTOTYPE.md#choosing-the-subsystems)).
+Integration's claim bridge ([decision 0008](documentation/decisions/0008-integration-claim-bridge.md)) gets a verdict
+for file claims stated in CI's form. Demo: the **Demo: real file claim** and **Demo: fabricated file claim** buttons.
 
 ## Input Evaluation local demo: run it from source
 

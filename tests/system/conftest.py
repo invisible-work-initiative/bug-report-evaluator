@@ -22,7 +22,9 @@ TEAM_SAMPLES = ROOT / "samples"
 
 def all_reports():
     """(name, text, title, repo_url) for every sample report in the repository."""
-    reports = [(p.name, p.read_text(encoding="utf-8"), None, None) for p in sorted(TEAM_SAMPLES.glob("*.md"))]
+    # the fabricated demo report needs GitHub to answer for its fake file; test_bridge.py covers it with a stand-in
+    reports = [(p.name, p.read_text(encoding="utf-8"), None, None) for p in sorted(TEAM_SAMPLES.glob("*.md"))
+               if "fabricated" not in p.name]
     for s in json.loads((IE_SAMPLES / "samples.json").read_text(encoding="utf-8")):
         reports.append((s["name"], (IE_SAMPLES / s["name"]).read_text(encoding="utf-8"), s.get("title") or None, None))
     return reports

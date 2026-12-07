@@ -46,6 +46,8 @@ button[type=submit]{font:16px system-ui,sans-serif;background:#1c1c1c;color:#fff
 <button type="button" data-sample="issue-form-report.md">Issue form</button>
 <button type="button" data-sample="cites-nonexistent-file.md">Cites a file</button>
 <button type="button" data-sample="missing-steps.md">Missing steps</button>
+<button type="button" data-sample="requests-version-file.md" data-repo="https://github.com/psf/requests">Demo: real file claim (requests)</button>
+<button type="button" data-sample="requests-version-file-fabricated.md" data-repo="https://github.com/psf/requests">Demo: fabricated file claim (requests)</button>
 </p>
 </fieldset>
 <fieldset class="panel upload">
@@ -73,6 +75,7 @@ document.querySelectorAll("[data-sample]").forEach(button => {
     if (!response.ok) return;
     document.getElementById("tab-paste").checked = true;
     form.elements.text.value = await response.text();
+    form.elements.repo_url.value = button.dataset.repo || "";
     form.elements.text.focus();
   });
 });

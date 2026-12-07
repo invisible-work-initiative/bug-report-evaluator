@@ -11,3 +11,4 @@ One short file per decision: `0001-short-title.md`, `0002-short-title.md`. Use t
 | [0005](0005-claim-extraction-belongs-to-ie.md) | Claim extraction belongs to IE |
 | [0006](0006-paste-and-upload-input.md) | Paste and upload as extra input |
 | [0007](0007-snapshot-retention.md) | The snapshot is kept for the run and returned in the output |
+| [0008](0008-integration-claim-bridge.md) | Integration routes CI's checkable claim form when IE does not identify it |
