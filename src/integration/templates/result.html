@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid #eee;padding:.55rem .4rem;vertical-align:top;text-align:left}
 th{font-size:.85rem;color:#555;font-weight:600}
 pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55rem;border-radius:6px;font:13px/1.4 ui-monospace,monospace}
-.P,.supported{color:#176b2c}.M,.contradicted{color:#a12020}.U,.insufficient,.NE{color:#8a6100}
+.P,.supported{color:#176b2c}.M,.unsupported{color:#a12020}.U,.partially,.unable,.NE{color:#8a6100}
 .note{background:#fff8e8;border:1px solid #f0e2b8;border-radius:8px;padding:.7rem .9rem}
 .banner{padding:.7rem .9rem;border-radius:8px;background:#f3f1ec;margin:.8rem 0}
 .completed{background:#eef6ef}.partial{background:#fff8e8}.invalid_input,.failed{background:#fdecec}
@@ -57,7 +57,6 @@ pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55re
 {% set RATINGS = {"P": "Present", "M": "Missing or insufficient", "N/A": "Not applicable", "U": "Unclear"} %}
 {% set STATUS = {"completed": "Evaluation completed", "partial": "Partial evaluation: some parts could not be done (see Could not check)",
                  "invalid_input": "Input Evaluation rejected this report", "failed": "Input Evaluation failed"} %}
-{% set OUTCOMES = {"supported": "Supported", "contradicted": "Contradicted", "insufficient evidence": "Insufficient evidence"} %}
 {% macro where(e) %}{% if e.lines %}<a href="#L{{ e.lines.start }}">{% if e.lines.start == e.lines.end %}line {{ e.lines.start }}{% else %}lines {{ e.lines.start }}&ndash;{{ e.lines.end }}{% endif %}</a>{% elif e.source == "title" %}title{% else %}whole report{% endif %}{% endmacro %}
 {% set ie = output.ie %}{% set failed = ie.processing_status in ["invalid_input", "failed"] %}{% set rec = output.record %}
 {% set ci = {} %}{% for r in output.ci_results %}{% set _ = ci.update({r.claim_id: r}) %}{% endfor %}
@@ -110,7 +109,7 @@ pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55re
 <table><tr><th>Claim</th><th>Kind</th><th>Where</th><th>Claim Investigation</th><th>Explanation</th><th>Evidence</th></tr>
 {% for c in ie.identified_claims %}{% set r = ci.get(c.claim_id) %}{% set f = r.findings[0] if r else none %}<tr>
 <td><code>{{ c.claim_text }}</code></td><td>{{ kinds[claim_kind(c.claim_text)] }}</td><td>{{ where(c.source) }}</td>
-{% if f %}<td class="{{ f.outcome.split()[0] }}">{{ OUTCOMES[f.outcome] }}{% if r.limitation %}<div class="muted">{{ r.limitation }}</div>{% endif %}</td><td>{{ f.explanation }}</td>
+{% if f %}<td class="{{ f.outcome.split()[0] }}">{{ f.outcome|capitalize }}{% if r.limitation %}<div class="muted">{{ r.limitation }}</div>{% endif %}</td><td>{{ f.explanation }}</td>
 <td>{% for e in f.evidence %}<div>{{ e.type }}: {{ e.reference }}<div class="muted">{{ e.explanation }}</div></div>{% endfor %}</td>
 {% else %}<td colspan="3">Not investigated (see Could not check)</td>{% endif %}</tr>
 {% endfor %}</table>
@@ -161,7 +160,7 @@ pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55re
 </article>
 <article class="handoff">
 <h3>Claim Investigation → Integration</h3>
-{% for item in output.ci_results %}{% set f = item.findings[0] if item.findings else none %}<div class="ask"><p><strong>{{ item.claim_id }}</strong>{% if f %} <span class="{{ f.outcome.split()[0] }}">{{ OUTCOMES[f.outcome] }}</span>{% endif %}</p>{% if f %}<p>{{ f.explanation }}</p>{% if f.evidence %}<ul>{% for e in f.evidence %}<li>{{ e.type }}: {{ e.reference }} <span class="muted">{{ e.explanation }}</span></li>{% endfor %}</ul>{% endif %}{% else %}<p class="muted">No finding in this response.</p>{% endif %}{% if item.limitation %}<p class="muted">{{ item.limitation }}</p>{% endif %}<details class="json"><summary>Response JSON</summary><pre>{{ item.model_dump_json(indent=2) }}</pre></details></div>{% else %}<p>No Claim Investigation response was received.</p>{% endfor %}
+{% for item in output.ci_results %}{% set f = item.findings[0] if item.findings else none %}<div class="ask"><p><strong>{{ item.claim_id }}</strong>{% if f %} <span class="{{ f.outcome.split()[0] }}">{{ f.outcome|capitalize }}</span>{% endif %}</p>{% if f %}<p>{{ f.explanation }}</p>{% if f.evidence %}<ul>{% for e in f.evidence %}<li>{{ e.type }}: {{ e.reference }} <span class="muted">{{ e.explanation }}</span></li>{% endfor %}</ul>{% endif %}{% else %}<p class="muted">No finding in this response.</p>{% endif %}{% if item.limitation %}<p class="muted">{{ item.limitation }}</p>{% endif %}<details class="json"><summary>Response JSON</summary><pre>{{ item.model_dump_json(indent=2) }}</pre></details></div>{% else %}<p>No Claim Investigation response was received.</p>{% endfor %}
 </article>
 </div>
 <details><summary>Technical details</summary>

@@ -10,10 +10,10 @@ class FakeEvaluator:
 
 class FakeInvestigator:
     def investigate(self, request):
-        return ci_result(request, outcome="contradicted")
+        return ci_result(request, outcome="unsupported")
 
 
 def test_findings_from_both_subsystems(good):
     out = pipeline.run(good, "paste", evaluator=FakeEvaluator(), investigator=FakeInvestigator())
     assert [f.criterion_id for f in out.ie.criterion_findings] == [f"C{i}" for i in range(1, 8)]
-    assert [(r.claim_id, r.findings[0].outcome) for r in out.ci_results] == [("c1", "contradicted")]
+    assert [(r.claim_id, r.findings[0].outcome) for r in out.ci_results] == [("c1", "unsupported")]

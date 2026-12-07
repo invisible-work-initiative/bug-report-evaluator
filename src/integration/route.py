@@ -44,12 +44,16 @@ def match_ie(raw: RawReport, ie: IEResult) -> None:
     # IF-6: every quotation is found exactly in its source, inside its lines (LF-split lines; a CRLF is one break)
     evidence = [(f"{f.criterion_id} evidence", e) for f in ie.criterion_findings for e in f.evidence]
     evidence += [(f"claim {c.claim_id} source", c.source) for c in ie.identified_claims]
+    source_text = {"title": raw.title, "raw_body": raw.raw_body, "whole_report": raw.title + "\n" + raw.raw_body}
+    body_lines = raw.raw_body.split("\n")
     for where, ev in evidence:
         if ev.basis != "quotation":
             continue
-        text = {"title": raw.title, "raw_body": raw.raw_body, "whole_report": raw.title + "\n" + raw.raw_body}[ev.source]
+        text = source_text[ev.source]
         if ev.lines is not None and ev.source == "raw_body":
-            text = "\n".join(raw.raw_body.split("\n")[ev.lines.start - 1:ev.lines.end])
+            if not 1 <= ev.lines.start <= ev.lines.end <= len(body_lines):
+                raise bad(f"{where}: citation line range is outside raw_body")
+            text = "\n".join(body_lines[ev.lines.start - 1:ev.lines.end])
         if not ev.quote or ev.quote not in text:
             raise bad(f"{where}: the quotation is not found in {ev.source}" + (" at its lines" if ev.lines else ""))
 
@@ -77,7 +81,9 @@ def to_investigation(raw: RawReport, ie: IEResult, investigator: ClaimInvestigat
         except Exception as e:  # CI failing must not hide IE's findings (R4): report it and go on
             notes.append(f"Claim '{claim.claim_text}' not investigated: {type(e).__name__}: {str(e)[:200]}")
             continue
-        if answer.claim_id != claim.claim_id or answer.request_id not in (None, request.request_id):
+        if answer.request_id is None:
+            notes.append(f"Claim Investigation omitted request_id; nothing recorded for '{claim.claim_text}'.")
+        elif answer.claim_id != claim.claim_id or answer.request_id != request.request_id:
             notes.append(f"Claim Investigation answered for another claim; nothing recorded for '{claim.claim_text}'.")
         elif len(answer.findings) != 1 or answer.findings[0].claim_id != claim.claim_id:
             notes.append(f"Claim Investigation returned {len(answer.findings)} findings for claim "

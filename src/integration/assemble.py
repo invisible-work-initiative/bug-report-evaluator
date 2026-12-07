@@ -21,7 +21,7 @@ def could_not_check(ie: IEResult, ci_results: list[CIResult], notes: list[str]) 
             if d.severity == "error" and d.message not in reasons]
     text = {c.claim_id: c.claim_text for c in ie.identified_claims}
     for r in ci_results:
-        parts = (["insufficient evidence"] if r.findings[0].outcome == "insufficient evidence" else []) + \
+        parts = ([r.findings[0].outcome] if r.findings[0].outcome in ("unable to assess", "partially supported") else []) + \
                 ([r.limitation] if r.limitation else [])
         if parts:
             out.append(f"Claim '{text.get(r.claim_id, r.claim_id)}': " + "; ".join(parts))

@@ -11,7 +11,7 @@ INT-9: no model has a reporter/author/user field. Do not add one.
 from datetime import datetime
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, PositiveInt, model_validator
 
 
 class Strict(BaseModel):
@@ -198,11 +198,27 @@ class CIEvidence(CIModel):
     explanation: str
 
 
+ClaimOutcome = Literal["supported", "unsupported", "partially supported", "unable to assess"]
+
+
 class CIFinding(CIModel):
     claim_id: str
-    outcome: Literal["supported", "contradicted", "insufficient evidence"]  # provisional spelling
+    outcome: ClaimOutcome
     explanation: str
-    evidence: list[CIEvidence] = Field(default_factory=list)  # may be empty for insufficient evidence
+    evidence: list[CIEvidence] = Field(default_factory=list)
+
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_legacy_outcome(cls, value):
+        if isinstance(value, dict):
+            outcome = value.get("outcome")
+            if outcome == "contradicted":
+                return {**value, "outcome": "unsupported"}
+            if outcome == "insufficient evidence":
+                partial = value.get("model_outcome") == "partially supported"
+                return {**value, "outcome": "partially supported" if partial else "unable to assess"}
+        return value
 
 
 class CIResult(CIModel):

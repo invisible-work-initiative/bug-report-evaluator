@@ -22,6 +22,8 @@ dev = ["pytest", "httpx", "tomli; python_version < '3.11'"]
 where = ["src"]
 
 [tool.setuptools.package-data]
+"claim_investigation" = ["gate2_cases.json"]
+"ie_demo" = ["samples/*.json", "samples/*.md", "templates/*.html"]
 "integration" = ["templates/*.html", "supported_repos.txt"]
 "input_evaluation" = ["data/quality-criteria.md"]
 

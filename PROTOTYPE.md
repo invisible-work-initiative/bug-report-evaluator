@@ -87,7 +87,7 @@ paste / .md,.txt upload / GitHub issue URL                 integration/web.py (+
 4. Make it the default by changing the two defaults in `integration/pipeline.py`.
 5. Run `pytest`. The interface agreements in `documentation/interfaces/` list the tests to re-run against your code.
 
-**Could not check (R4):** IE `unevaluated_criteria` with reasons, `U` ratings, a non-`completed` processing status, an incomplete claim extraction with its reason, IE error diagnostics, CI `insufficient evidence` and limitations, and Integration-level failures (skipped or failed CI calls). The maintainer page shows them in one list.
+**Could not check (R4):** IE `unevaluated_criteria` with reasons, `U` ratings, a non-`completed` processing status, an incomplete claim extraction with its reason, IE error diagnostics, CI `partially supported` and `unable to assess` and limitations, and Integration-level failures (skipped or failed CI calls). The maintainer page shows them in one list.
 
 ## Glossary of design IDs
 

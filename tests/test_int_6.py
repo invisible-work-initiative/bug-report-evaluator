@@ -8,7 +8,7 @@ from conftest import ci_result
 
 class FakeCI:
     def investigate(self, request):
-        return ci_result(request, outcome="insufficient evidence", limitation="file not found")
+        return ci_result(request, outcome="unable to assess", limitation="file not found")
 
 
 def test_output_includes_collected_findings_and_r4(good):
@@ -17,7 +17,7 @@ def test_output_includes_collected_findings_and_r4(good):
     assert out.could_not_check  # R4: always present
     assert out.record.raw_body == good and out.record.sections  # the snapshot (IE 4.3) is in the output
     assert any(c.startswith("C6 not evaluated") for c in out.could_not_check)  # IE limits reach the maintainer (R4)
-    assert any("insufficient evidence; file not found" in c for c in out.could_not_check)
+    assert any("unable to assess; file not found" in c for c in out.could_not_check)
 
 
 def test_placeholders_are_labelled_and_claims_are_listed_as_not_investigated(good):

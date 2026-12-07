@@ -66,13 +66,13 @@ No reporter identity is sent (INT-9).
 
 ### 4.2 Result (CI to Integration)
 
-Per the CI draft: a result tied to its claim, an outcome, evidence, and the reason when the claim could not be fully checked. The field names and values in the prototype are provisional, because their draft leaves them open (section 8):
+Per the CI draft: a result tied to its claim, an outcome, evidence, and the reason when the claim could not be fully checked. The exchanged fields follow team examples 01–04. R4.1 defines the four outcomes.
 
 | Field | Type | Note |
 |---|---|---|
 | `request_id`, `claim_id` | string | Echoed from the request. Their draft asks only for the claim id; Integration also asks for `request_id` because IE's claim key is (`request_id`, `claim_id`). |
 | `findings` | list of `CIFinding` | Exactly one is expected. |
-| `CIFinding.claim_id`, `outcome`, `explanation`, `evidence` | | `outcome` is `supported`, `contradicted` or `insufficient evidence` (their proposed values). `evidence` may be empty, as their CI-IN-03 says "when available". |
+| `CIFinding.claim_id`, `outcome`, `explanation`, `evidence` | | `outcome` is `supported`, `unsupported`, `partially supported` or `unable to assess` (R4.1). `evidence` may be empty, as their CI-IN-03 says "when available". |
 | `CIEvidence.type`, `reference`, `explanation` | string | Their proposed required information: type, reference (path or URL), short explanation. |
 | `limitation` | string or null | Why the claim could not be fully checked (their section 4.3). |
 
@@ -81,7 +81,7 @@ Per the CI draft: a result tied to its claim, an outcome, evidence, and the reas
 - Checks `request_id` and `claim_id` against the request. A result for another claim is a failure for this claim.
 - Checks that there is exactly one finding for the claim. Zero or several is a failure for this claim. Nothing is shown for it, and `could_not_check` says why.
 - Keeps the result, with its evidence, unchanged (INT-8, CI-IN-05).
-- Puts `insufficient evidence` outcomes and `limitation` text in `could_not_check` (CI-IN-06). It never turns them into a definite result.
+- Puts `partially supported` and `unable to assess` outcomes and `limitation` text in `could_not_check` (CI-IN-06). It never turns them into a definite result.
 - If `investigate` raises, `could_not_check` says "Claim '...' not investigated: <error>", and the other claims go on. The placeholder CI raises "not connected" and invents no outcome.
 - CI results accept extra fields: the CI schema is still open.
 
@@ -113,10 +113,10 @@ CI's CI-IN-01 to CI-IN-06. Integration's part is CI-IN-02 (claim id kept), CI-IN
 ## 8 Open items (for the CI team)
 
 1. Confirm the request fields in 4.1.
-2. Final outcome values and field names (their section 8). The prototype uses their proposed words.
-3. Will CI echo `request_id` as well as `claim_id`?
+2. Resolved: use the supplied output envelope and the four R4.1 outcomes.
+3. Resolved: every new response echoes request_id and claim_id.
 4. Exactly one finding per claim, as their requirements say (CI-SR-05)? Their agreement lists it as open.
-5. May a result with `insufficient evidence` have empty evidence? The prototype accepts it.
+5. May a result with `unable to assess` have empty evidence? The prototype accepts it.
 6. Does CI read the repository itself, and at which version when the report names none?
 7. Feedback from Integration when a result cannot be connected (their section 5.3): the prototype records it in `could_not_check` and sends nothing back. Is that enough?
 8. Transport and timeout. No timeout is defined; a call that does not return is not handled.

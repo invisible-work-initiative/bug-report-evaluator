@@ -52,7 +52,7 @@ class CapturingEvaluator:
 
 class RecordingCIDouble:
     """DECLARED TEST DOUBLE for Claim Investigation. Records each CIRequest Integration constructs. It never reports a
-    supported/contradicted/insufficient outcome: zero findings plus an explicit not-checked limitation, or a raise."""
+    supported/unsupported/insufficient outcome: zero findings plus an explicit not-checked limitation, or a raise."""
     PLACEHOLDER = True
 
     def __init__(self, fail=None):

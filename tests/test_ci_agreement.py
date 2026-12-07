@@ -20,7 +20,7 @@ def evidence_for(request):
 
 
 class FakeCI:
-    """Answers each claim; claims listed in `insufficient` get insufficient evidence with a reason."""
+    """Answers each claim; claims listed in `insufficient` get unable to assess with a reason."""
     def __init__(self, insufficient=(), extra=None):
         self.insufficient, self.extra, self.seen = set(insufficient), extra or {}, []
 
@@ -28,7 +28,7 @@ class FakeCI:
         self.seen.append(request)
         if request.claim_id in self.insufficient:
             return CIResult(request_id=request.request_id, claim_id=request.claim_id, limitation="repository mirror unavailable",
-                            findings=[CIFinding(claim_id=request.claim_id, outcome="insufficient evidence",
+                            findings=[CIFinding(claim_id=request.claim_id, outcome="unable to assess",
                                                 explanation="could not read the file")])
         return CIResult(request_id=request.request_id, claim_id=request.claim_id, **self.extra,
                         findings=[CIFinding(claim_id=request.claim_id, outcome="supported", explanation="found it",
@@ -101,9 +101,9 @@ def test_CI_IN_06_insufficient_evidence_is_preserved_in_the_final_output(monkeyp
     first = run(FakeCI()).ci_results[0].claim_id
     out = run(FakeCI(insufficient=[first]))
     r = next(r for r in out.ci_results if r.claim_id == first)
-    assert r.findings[0].outcome == "insufficient evidence" and r.findings[0].evidence == []
-    assert any("insufficient evidence" in line for line in out.could_not_check)
-    assert "Insufficient evidence" in page(FakeCI(insufficient=[first]), monkeypatch)
+    assert r.findings[0].outcome == "unable to assess" and r.findings[0].evidence == []
+    assert any("unable to assess" in line for line in out.could_not_check)
+    assert "Unable to assess" in page(FakeCI(insufficient=[first]), monkeypatch)
 
 
 def test_5_3_feedback_when_a_result_cannot_be_connected_to_its_claim():

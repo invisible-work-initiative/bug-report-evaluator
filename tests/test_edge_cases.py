@@ -104,12 +104,13 @@ def test_ci_answer_is_validated_inside_the_try():
     assert any("not investigated: ValidationError" in c for c in out.could_not_check)
 
 
-def test_ci_request_id_is_optional_but_checked_when_present():
+def test_ci_response_without_request_id_is_not_attached():
     class NoId:
         def investigate(self, request):
             return ci_result(request).model_copy(update=dict(request_id=None))
     out = run(lambda r: r, NoId())
-    assert [r.request_id for r in out.ci_results] == [None] and out.record.request_id
+    assert out.ci_results == []
+    assert any("omitted request_id" in note for note in out.could_not_check)
 
 
 def test_zero_findings_keeps_the_limitation_text():

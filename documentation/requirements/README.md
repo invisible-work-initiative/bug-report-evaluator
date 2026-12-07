@@ -13,3 +13,8 @@ For a new requirement, use [integration.md](integration.md) as the template: giv
 
 Detailed historical test-design and increment records live under `input-evaluation-test-design/` and
 `input-evaluation-verification/`. They remain drafts and do not imply interface-owner approval.
+
+## Claim Investigation
+
+- [Subsystem requirements, verification and tests](claim-investigation.md) — from the `claim-investigation` branch.
+- [CI interface agreement](../interfaces/claim-investigation-agreement.md) — the CI team's side of the Integration interface.
