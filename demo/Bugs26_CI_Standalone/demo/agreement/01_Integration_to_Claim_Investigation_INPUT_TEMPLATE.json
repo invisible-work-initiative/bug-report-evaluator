@@ -1,0 +1,23 @@
+{
+  "request_id": null,
+  "snapshot_id": null,
+  "claim_id": null,
+  "claim_text": null,
+  "source": {
+    "basis": null,
+    "source": null,
+    "section_id": null,
+    "lines": {
+      "start": null,
+      "end": null
+    },
+    "quote": null,
+    "explanation": null
+  },
+  "relevant_context": null,
+  "named_project_versions": [],
+  "repository": null,
+  "issue_url": null,
+  "title": null,
+  "raw_body": null
+}

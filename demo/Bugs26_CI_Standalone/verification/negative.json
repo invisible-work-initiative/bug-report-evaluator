@@ -1,0 +1,10 @@
+{
+  "missing_id": {
+    "exit": 1,
+    "passed": true
+  },
+  "bad_quote": {
+    "exit": 0,
+    "passed": true
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "sha256": "5cfa17dca1c899292e6b761b5a0bc53ceae9ecc3f1bb2dcaceef55dd1c445c55",
+  "source": "paste",
+  "placeholders": [],
+  "record": {
+    "schema_version": "1.0",
+    "request_id": "fcbe28fc-3e2b-456d-8283-5f76833d99e7",
+    "snapshot_id": "00880037-511c-4fce-a5d9-e13ec54bc7b5",
+    "repository": "tensorflow/tensorflow",
+    "issue_number": null,
+    "issue_url": "https://github.com/tensorflow/tensorflow/issues/129799",
+    "title": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+    "raw_body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes (reproduced on 2.21.0 and identical logic on master)\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 / master\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nWindows 11 / Linux (platform-agnostic Python ops)\n\n### Python version\n\n3.10 / 3.11 / 3.12\n\n### Current behavior?\n\nIn TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\n\n### Expected behavior\n\n`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\n\n### Standalone code to reproduce the issue\n\n```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\"Omitted colors succeeded:\", res.shape)\nexcept TypeError as e:\n  print(\"Omitted colors failed:\", e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\"Explicit colors=None succeeded:\", res_none.shape)\n```\n\n### Relevant log output\n\n```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.\n",
+    "body_source": "current",
+    "labels": [],
+    "created_at": null,
+    "updated_at": null,
+    "sections": [
+      {
+        "section_id": "s1",
+        "field_id": null,
+        "original_label": "Issue type",
+        "required": null,
+        "status": "provided",
+        "value": "Bug",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 1,
+          "end": 3
+        }
+      },
+      {
+        "section_id": "s2",
+        "field_id": null,
+        "original_label": "Have you reproduced the bug with TensorFlow Nightly?",
+        "required": null,
+        "status": "provided",
+        "value": "Yes (reproduced on 2.21.0 and identical logic on master)",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 5,
+          "end": 7
+        }
+      },
+      {
+        "section_id": "s3",
+        "field_id": null,
+        "original_label": "Source",
+        "required": null,
+        "status": "provided",
+        "value": "binary",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 9,
+          "end": 11
+        }
+      },
+      {
+        "section_id": "s4",
+        "field_id": null,
+        "original_label": "TensorFlow version",
+        "required": null,
+        "status": "provided",
+        "value": "2.21.0 / master",
+        "recognition": "recognized",
+        "semantic_concept": "environment_version",
+        "source_lines": {
+          "start": 13,
+          "end": 15
+        }
+      },
+      {
+        "section_id": "s5",
+        "field_id": null,
+        "original_label": "Custom code",
+        "required": null,
+        "status": "provided",
+        "value": "Yes",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 17,
+          "end": 19
+        }
+      },
+      {
+        "section_id": "s6",
+        "field_id": null,
+        "original_label": "OS platform and distribution",
+        "required": null,
+        "status": "provided",
+        "value": "Windows 11 / Linux (platform-agnostic Python ops)",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 21,
+          "end": 23
+        }
+      },
+      {
+        "section_id": "s7",
+        "field_id": null,
+        "original_label": "Python version",
+        "required": null,
+        "status": "provided",
+        "value": "3.10 / 3.11 / 3.12",
+        "recognition": "recognized",
+        "semantic_concept": "environment_version",
+        "source_lines": {
+          "start": 25,
+          "end": 27
+        }
+      },
+      {
+        "section_id": "s8",
+        "field_id": null,
+        "original_label": "Current behavior?",
+        "required": null,
+        "status": "provided",
+        "value": "In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.",
+        "recognition": "recognized",
+        "semantic_concept": "observed_behavior",
+        "source_lines": {
+          "start": 29,
+          "end": 42
+        }
+      },
+      {
+        "section_id": "s9",
+        "field_id": null,
+        "original_label": "Expected behavior",
+        "required": null,
+        "status": "provided",
+        "value": "`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.",
+        "recognition": "recognized",
+        "semantic_concept": "expected_behavior",
+        "source_lines": {
+          "start": 44,
+          "end": 46
+        }
+      },
+      {
+        "section_id": "s10",
+        "field_id": null,
+        "original_label": "Standalone code to reproduce the issue",
+        "required": null,
+        "status": "provided",
+        "value": "```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\"Omitted colors succeeded:\", res.shape)\nexcept TypeError as e:\n  print(\"Omitted colors failed:\", e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\"Explicit colors=None succeeded:\", res_none.shape)\n```",
+        "recognition": "unrecognized",
+        "semantic_concept": null,
+        "source_lines": {
+          "start": 48,
+          "end": 66
+        }
+      },
+      {
+        "section_id": "s11",
+        "field_id": null,
+        "original_label": "Relevant log output",
+        "required": null,
+        "status": "provided",
+        "value": "```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.",
+        "recognition": "recognized",
+        "semantic_concept": "supporting_evidence",
+        "source_lines": {
+          "start": 68,
+          "end": 75
+        }
+      }
+    ],
+    "extraction": {
+      "mode": "structured",
+      "template_id": null,
+      "diagnostics": []
+    }
+  },
+  "ie": {
+    "schema_version": "1.0",
+    "request_id": "fcbe28fc-3e2b-456d-8283-5f76833d99e7",
+    "snapshot_id": "00880037-511c-4fce-a5d9-e13ec54bc7b5",
+    "processing_status": "partial",
+    "criterion_findings": [
+      {
+        "criterion_id": "C1",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "The report identifies the affected component and the specific failure (structured report, WO-028): \"tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\" \"Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\" Nothing is inferred beyond these statements.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "title",
+            "section_id": null,
+            "lines": null,
+            "quote": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+            "explanation": "Affected component and specific failure stated in the title."
+          },
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 42,
+              "end": 42
+            },
+            "quote": "Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.",
+            "explanation": "Affected component and specific failure stated in raw_body line 42 (observed section)."
+          }
+        ],
+        "unevaluated_reason": null
+      },
+      {
+        "criterion_id": "C2",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "Another person could attempt to trigger the behavior from the supplied reproduction material (structured report, WO-028): code block at raw_body lines 51-65. Input Evaluation does not execute it or confirm that it reproduces the problem.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 51,
+              "end": 65
+            },
+            "quote": "import tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\"Omitted colors succeeded:\", res.shape)\nexcept TypeError as e:\n  print(\"Omitted colors failed:\", e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\"Explicit colors=None succeeded:\", res_none.shape)",
+            "explanation": "Standalone reproduction code/input in the Steps section (raw_body lines 51-65); it is not executed by Input Evaluation."
+          }
+        ],
+        "unevaluated_reason": null
+      },
+      {
+        "criterion_id": "C3",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "The report states the expected outcome in its Expected-behaviour section (structured report, WO-028): \"`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\" The stated expectation is recorded, not verified.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 46,
+              "end": 46
+            },
+            "quote": "`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.",
+            "explanation": "Expected outcome stated in the Expected-behaviour section (raw_body line 46)."
+          }
+        ],
+        "unevaluated_reason": null
+      },
+      {
+        "criterion_id": "C4",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "The report states what actually happened (structured report, WO-028): \"tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\" \"In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\" \"Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\" This records what the report states; it is not independently verified.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "title",
+            "section_id": null,
+            "lines": null,
+            "quote": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+            "explanation": "Observed behavior stated in the title."
+          },
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 31,
+              "end": 31
+            },
+            "quote": "In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:",
+            "explanation": "Observed behavior stated in raw_body line 31 (observed section)."
+          },
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 42,
+              "end": 42
+            },
+            "quote": "Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.",
+            "explanation": "Observed behavior stated in raw_body line 42 (observed section)."
+          }
+        ],
+        "unevaluated_reason": null
+      },
+      {
+        "criterion_id": "C5",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "explanation": "C5 was not evaluated. 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably. No conclusion is drawn about whether the report identifies its version and environment.",
+        "evidence": [
+          {
+            "basis": "source_reference",
+            "source": "whole_report",
+            "section_id": null,
+            "lines": null,
+            "quote": null,
+            "explanation": "The whole title and raw_body were read; 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably."
+          }
+        ],
+        "unevaluated_reason": {
+          "code": "unsupported_content",
+          "message": "C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably."
+        }
+      },
+      {
+        "criterion_id": "C6",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "The report includes inline, inspectable material that supports the reported behavior (structured report, WO-028): log/output block at raw_body lines 71-72. Links and attachments, if any, were not accessed and are not counted.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 71,
+              "end": 72
+            },
+            "quote": "Omitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'\nExplicit colors=None succeeded: (1, 10, 10, 3)",
+            "explanation": "Inline log/output block in a Logs section (raw_body lines 71-72)."
+          }
+        ],
+        "unevaluated_reason": null
+      },
+      {
+        "criterion_id": "C7",
+        "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "explanation": "The relevant object and outcome are stated concretely enough to understand the reported problem without guessing the meaning of vague terms: \"tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\" \"Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\" Incidental sentences that do not concern the reported object (asides, thanks, auxiliary links) were set aside; no meaning is inferred.",
+        "evidence": [
+          {
+            "basis": "quotation",
+            "source": "title",
+            "section_id": null,
+            "lines": null,
+            "quote": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+            "explanation": "Concrete core account of the reported problem: Affected component and specific failure stated in the title."
+          },
+          {
+            "basis": "quotation",
+            "source": "raw_body",
+            "section_id": null,
+            "lines": {
+              "start": 42,
+              "end": 42
+            },
+            "quote": "Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.",
+            "explanation": "Concrete core account of the reported problem: Affected component and specific failure stated in raw_body line 42 (observed section)."
+          }
+        ],
+        "unevaluated_reason": null
+      }
+    ],
+    "unevaluated_criteria": [
+      "C5"
+    ],
+    "claim_extraction": {
+      "status": "partial",
+      "reason": "12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly."
+    },
+    "identified_claims": [
+      {
+        "claim_id": "claim-1",
+        "claim_text": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+        "source": {
+          "basis": "quotation",
+          "source": "title",
+          "section_id": null,
+          "lines": null,
+          "quote": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+          "explanation": "Behaviour attributed to a named function, class, module or code path; it can be checked against the project's public source code. Input Evaluation identifies it as an unverified allegation and does not judge whether it is true."
+        },
+        "named_project_versions": [],
+        "relevant_context": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2"
+      }
+    ],
+    "no_checkable_claims": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "code": "unsupported_content",
+        "path": null,
+        "message": "C5 unevaluated: C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably."
+      },
+      {
+        "severity": "error",
+        "code": "unsupported_content",
+        "path": null,
+        "message": "Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly."
+      },
+      {
+        "severity": "warning",
+        "code": "not_initial_submission",
+        "path": "/body_source",
+        "message": "The supplied report is the current issue body; later edits may be included."
+      }
+    ],
+    "provenance": {
+      "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+      "evaluator_version": "input_evaluation.CriterionEvaluator/0.9.1.dev0 (REAL25 correction batch closeout: C7 relevant-clarity guard, C5 product identity/attribution and bounded OS relevance; sentence-scoped external material, inline version facts, evidence roles, C1/C7 coverage, E4 static-defect N/A; WO-028 correction 3; WO-021 local English C1 rules for a limited supported subset with C1 internal-error containment; WO-022 local English C2 rules for a limited supported subset with C2 internal-error containment; local English C3 rules for a limited supported subset, WO-007 boundary corrections, WO-008 positive outcome gate and WO-011 C3 internal-error containment; WO-017 local English C4 rules for a limited supported subset with C4 internal-error containment, WO-018/WO-019 C4 boundary corrections; WO-023 local English C5, C6 and C7 rules for limited supported subsets with per-criterion internal-error containment; WO-024 local English claim identification with claim internal-error containment; WO-028 source-preserving report structure, structured-report C1-C7 adaptation, attributable claim forms and claim completeness safety; no claim verification)",
+      "external_models": [],
+      "evaluated_at": "2026-12-05T23:16:57Z"
+    }
+  },
+  "ci_requests": [
+    {
+      "request_id": "fcbe28fc-3e2b-456d-8283-5f76833d99e7",
+      "snapshot_id": "00880037-511c-4fce-a5d9-e13ec54bc7b5",
+      "claim_id": "claim-1",
+      "claim_text": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+      "source": {
+        "basis": "quotation",
+        "source": "title",
+        "section_id": null,
+        "lines": null,
+        "quote": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+        "explanation": "Behaviour attributed to a named function, class, module or code path; it can be checked against the project's public source code. Input Evaluation identifies it as an unverified allegation and does not judge whether it is true."
+      },
+      "relevant_context": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+      "named_project_versions": [],
+      "repository": "tensorflow/tensorflow",
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/129799",
+      "title": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+      "raw_body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes (reproduced on 2.21.0 and identical logic on master)\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 / master\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nWindows 11 / Linux (platform-agnostic Python ops)\n\n### Python version\n\n3.10 / 3.11 / 3.12\n\n### Current behavior?\n\nIn TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\n\n### Expected behavior\n\n`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\n\n### Standalone code to reproduce the issue\n\n```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\"Omitted colors succeeded:\", res.shape)\nexcept TypeError as e:\n  print(\"Omitted colors failed:\", e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\"Explicit colors=None succeeded:\", res_none.shape)\n```\n\n### Relevant log output\n\n```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: 'colors'\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.\n"
+    }
+  ],
+  "ci_results": [
+    {
+      "request_id": "fcbe28fc-3e2b-456d-8283-5f76833d99e7",
+      "claim_id": "claim-1",
+      "findings": [
+        {
+          "claim_id": "claim-1",
+          "outcome": "unable to assess",
+          "explanation": "This alpha checks explicit assertions about whether a repository file exists.",
+          "evidence": []
+        }
+      ],
+      "limitation": "This alpha checks explicit assertions about whether a repository file exists."
+    }
+  ],
+  "could_not_check": [
+    "C5 not evaluated (unsupported_content): C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably.",
+    "Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.",
+    "Input Evaluation error unsupported_content: C5 unevaluated: C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \"Windows 11 / Linux (platform-agnostic Python ops)\"), so the version and environment cannot be read reliably.",
+    "Input Evaluation error unsupported_content: Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.",
+    "Claim 'tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2': unable to assess; This alpha checks explicit assertions about whether a repository file exists."
+  ]
+}

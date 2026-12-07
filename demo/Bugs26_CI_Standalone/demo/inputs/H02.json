@@ -1,0 +1,25 @@
+{
+  "request_id": "demo-request-H02",
+  "snapshot_id": "demo-snapshot-H02",
+  "claim_id": "claim-1",
+  "claim_text": "With no environment overrides, v1.8.0 sends an initially queued reminder at most twice, counting the initial attempt.",
+  "source": {
+    "source": "raw_body",
+    "lines": {
+      "end": 1,
+      "start": 1
+    },
+    "section_id": null,
+    "quote": "With no environment overrides, v1.8.0 sends an initially queued reminder at most twice, counting the initial attempt.",
+    "explanation": "Claim on line 1 of the prepared report.",
+    "basis": "quotation"
+  },
+  "relevant_context": "With no environment overrides, v1.8.0 sends an initially queued reminder at most twice, counting the initial attempt.",
+  "named_project_versions": [
+    "demo-reminder-v1.8.0"
+  ],
+  "repository": null,
+  "issue_url": null,
+  "title": "Claim Investigation demo H02",
+  "raw_body": "With no environment overrides, v1.8.0 sends an initially queued reminder at most twice, counting the initial attempt."
+}

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Report check</title>
+<style>
+html{color-scheme:light}
+body{font:16px/1.5 system-ui,sans-serif;max-width:76rem;margin:1.25rem auto 3rem;padding:0 1.25rem;color:#1c1c1c;background:#f7f6f3}
+a{color:#1a4f8b}
+h2{font-size:1.15rem;margin:1.4rem 0 .4rem}
+h3{font-size:1rem;margin:.8rem 0 .3rem}
+.back{margin:0 0 .8rem}
+.layout{display:flex;gap:1.25rem;align-items:flex-start}
+.findings{flex:1 1 auto;min-width:0}
+.source{flex:0 0 18rem;width:18rem}
+.card{background:#fff;border:1px solid #e6e2d8;border-radius:10px;padding:1rem 1.1rem}
+.source{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding:.75rem .7rem}
+.source h2{margin-top:0;font-size:1rem}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #eee;padding:.55rem .4rem;vertical-align:top;text-align:left}
+th{font-size:.85rem;color:#555;font-weight:600}
+pre{white-space:pre-wrap;margin:.35rem 0;background:#f6f5f2;padding:.45rem .55rem;border-radius:6px;font:13px/1.4 ui-monospace,monospace}
+.P,.supported{color:#176b2c}.M,.unsupported{color:#a12020}.U,.partially,.unable,.NE{color:#8a6100}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-radius:8px;padding:.7rem .9rem}
+.banner{padding:.7rem .9rem;border-radius:8px;background:#f3f1ec;margin:.8rem 0}
+.completed{background:#eef6ef}.partial{background:#fff8e8}.invalid_input,.failed{background:#fdecec}
+.orig td{border:0;padding:.05rem .45rem;font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap}
+.orig td:first-child{color:#999;text-align:right;width:2.4rem}
+.orig tr:target td{background:#fff3c4}
+.muted{color:#5c5c5c;font-size:.92rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.8rem 0}
+.box{background:#f7f6f3;border-radius:8px;padding:.7rem .85rem}
+.box h3{margin:0 0 .35rem}
+.strip{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .2rem}
+.chip{background:#f3f1ec;border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
+.chip a{color:inherit;text-decoration:none}
+.chip.unrecognized{background:#fff;border:1px dashed #ccc}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.more{margin-top:1.5rem}
+.more summary{cursor:pointer;color:#444}
+.handoffs{display:grid;gap:.75rem}
+.handoff{background:#fff;border:1px solid #e6e2d8;border-radius:10px;padding:.85rem 1rem}
+.handoff h3{margin:0}
+.kv{display:grid;grid-template-columns:7.5rem 1fr;gap:.15rem .75rem;margin:.55rem 0 .2rem}
+.kv dt{color:#5c5c5c;font-size:.85rem}
+.kv dd{margin:0}
+.sec-list{list-style:none;padding:0;margin:.35rem 0 .2rem}
+.sec-list li{padding:.4rem 0;border-top:1px solid #eee}
+.sec-list p{margin:.15rem 0 0;white-space:pre-wrap}
+.ask{padding:.55rem 0;border-top:1px solid #eee}
+.ask p{margin:.2rem 0}
+.json{margin-top:.35rem}
+.json summary{font-size:.85rem;color:#555}
+.json pre{max-height:14rem;overflow:auto}
+@media (max-width:900px){
+.layout{flex-direction:column}.source{position:static;width:auto;flex:none;max-height:14rem;order:-1}.pair,.kv{grid-template-columns:1fr}
+}
+</style></head>
+<body>
+
+
+
+
+
+
+
+<p class="back"><a href="/">Check another report</a></p>
+<div class="layout">
+<div class="findings card">
+<h2>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</h2>
+<p><a href="https://github.com/tensorflow/tensorflow/issues/129799">Open the GitHub issue</a></p>
+<p class="muted">2.21.0 / master · 3.10 / 3.11 / 3.12</p>
+
+<p class="muted">Pasted text<span class="sr">outside the current IE agreement, decision 0006</span></p>
+<div class="banner partial">Partial evaluation: some parts could not be done (see Could not check)</div>
+<div class="note"><p><strong>Still needed</strong></p><ul><li>No steps to reproduce.</li></ul></div>
+<div class="pair">
+<div class="box"><h3>Expected</h3><p>`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.</p><p><a href="#L44">line 44</a></p></div>
+<div class="box"><h3>What happened</h3><p>In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:
+`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;c...</p><p><a href="#L29">line 29</a></p><p class="sr">Observed</p></div>
+</div>
+
+<p class="muted">Jump to a part of the report</p><p class="strip"><span class="chip unrecognized"><a href="#L1">Issue type</a> · Kept</span><span class="chip unrecognized"><a href="#L5">Have you reproduced the bug with TensorFlow Nightly?</a> · Kept</span><span class="chip unrecognized"><a href="#L9">Source</a> · Kept</span><span class="chip recognized"><a href="#L13">TensorFlow version</a></span><span class="chip unrecognized"><a href="#L17">Custom code</a> · Kept</span><span class="chip unrecognized"><a href="#L21">OS platform and distribution</a> · Kept</span><span class="chip recognized"><a href="#L25">Python version</a></span><span class="chip recognized"><a href="#L29">Current behavior?</a></span><span class="chip recognized"><a href="#L44">Expected behavior</a></span><span class="chip unrecognized"><a href="#L48">Standalone code to reproduce the issue</a> · Kept</span><span class="chip recognized"><a href="#L68">Relevant log output</a></span></p>
+<details>
+<summary>Counts</summary>
+<ul>
+<li>Criteria: Present 6, Missing or insufficient 0, Not applicable 0, Unclear 0, not evaluated 1</li>
+<li>Claims: 1 identified, 1 investigated</li>
+</ul>
+</details>
+<h2>Input Evaluation</h2>
+<p class="muted">Which usual parts of a bug report are present.</p>
+
+<table><tr><th>Criterion</th><th>Rating</th><th>Explanation</th><th>Evidence</th></tr>
+<tr><td>C1 Bug description</td>
+<td class="P">Present (P)</td><td>The report identifies the affected component and the specific failure (structured report, WO-028): &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; Nothing is inferred beyond these statements.</td>
+<td><div>quotation, title<pre>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</pre><div class="muted">Affected component and specific failure stated in the title.</div></div><div>quotation, <a href="#L42">line 42</a><pre>Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes...</pre><div class="muted">Affected component and specific failure stated in raw_body line 42 (observed section).</div></div></td></tr>
+<tr><td>C2 Steps to reproduce</td>
+<td class="P">Present (P)</td><td>Another person could attempt to trigger the behavior from the supplied reproduction material (structured report, WO-028): code block at raw_body lines 51-65. Input Evaluation does not execute it or confirm that it reproduces the problem.</td>
+<td><div>quotation, <a href="#L51">lines 51&ndash;65</a><pre>import tensorflow as tf
+
+images = tf.zeros([1, 10, 10, 3], dtype=tf.float32)
+...</pre><div class="muted">Standalone reproduction code/input in the Steps section (raw_body lines 51-65); it is not executed by Input Evaluation.</div></div></td></tr>
+<tr><td>C3 Expected behavior</td>
+<td class="P">Present (P)</td><td>The report states the expected outcome in its Expected-behaviour section (structured report, WO-028): &#34;`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.&#34; The stated expectation is recorded, not verified.</td>
+<td><div>quotation, <a href="#L46">line 46</a><pre>`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.</pre><div class="muted">Expected outcome stated in the Expected-behaviour section (raw_body line 46).</div></div></td></tr>
+<tr><td>C4 Observed behavior</td>
+<td class="P">Present (P)</td><td>The report states what actually happened (structured report, WO-028): &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; This records what the report states; it is not independently verified.</td>
+<td><div>quotation, title<pre>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</pre><div class="muted">Observed behavior stated in the title.</div></div><div>quotation, <a href="#L31">line 31</a><pre>In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:</pre><div class="muted">Observed behavior stated in raw_body line 31 (observed section).</div></div><div>quotation, <a href="#L42">line 42</a><pre>Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes...</pre><div class="muted">Observed behavior stated in raw_body line 42 (observed section).</div></div></td></tr>
+<tr><td>C6 Supporting evidence</td>
+<td class="P">Present (P)</td><td>The report includes inline, inspectable material that supports the reported behavior (structured report, WO-028): log/output block at raw_body lines 71-72. Links and attachments, if any, were not accessed and are not counted.</td>
+<td><div>quotation, <a href="#L71">lines 71&ndash;72</a><pre>Omitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;
+Explicit colors=None succeeded: (1, 10, 10, 3)</pre><div class="muted">Inline log/output block in a Logs section (raw_body lines 71-72).</div></div></td></tr>
+<tr><td>C7 Clarity and specificity</td>
+<td class="P">Present (P)</td><td>The relevant object and outcome are stated concretely enough to understand the reported problem without guessing the meaning of vague terms: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; Incidental sentences that do not concern the reported object (asides, thanks, auxiliary links) were set aside; no meaning is inferred.</td>
+<td><div>quotation, title<pre>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</pre><div class="muted">Concrete core account of the reported problem: Affected component and specific failure stated in the title.</div></div><div>quotation, <a href="#L42">line 42</a><pre>Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes...</pre><div class="muted">Concrete core account of the reported problem: Affected component and specific failure stated in raw_body line 42 (observed section).</div></div></td></tr>
+</table>
+
+<details><summary>Not evaluated (1)</summary>
+<table><tr><th>Criterion</th><th>Rating</th><th>Explanation</th><th>Evidence</th></tr>
+<tr><td>C5 Environment and version</td>
+<td class="NE">Not evaluated (unsupported_content)</td><td>C5 was not evaluated. 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably. No conclusion is drawn about whether the report identifies its version and environment.</td>
+<td><div>source_reference, whole report<div class="muted">The whole title and raw_body were read; 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably.</div></div></td></tr>
+</table></details>
+
+<p>Input Evaluation diagnostics:</p><ul><li>error: unsupported_content: C5 unevaluated: C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably.</li><li>error: unsupported_content: Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.</li><li>warning: not_initial_submission: The supplied report is the current issue body; later edits may be included.</li></ul>
+<h2>Claims</h2>
+<p class="muted">Names and files mentioned in the report. Each row stays with its own Claim Investigation result.</p>
+
+
+<table><tr><th>Claim</th><th>Kind</th><th>Where</th><th>Claim Investigation</th><th>Explanation</th><th>Evidence</th></tr>
+<tr>
+<td><code>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</code></td><td>Other reference</td><td>title</td>
+<td class="unable">Unable to assess<div class="muted">This alpha checks explicit assertions about whether a repository file exists.</div></td><td>This alpha checks explicit assertions about whether a repository file exists.</td>
+<td></td>
+</tr>
+</table>
+
+<h2>Could not check</h2>
+<h3>In this report</h3><div class="note"><ul><li>C5 not evaluated (unsupported_content): C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably.</li><li>Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.</li><li>Input Evaluation error unsupported_content: C5 unevaluated: C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably.</li><li>Input Evaluation error unsupported_content: Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.</li><li>Claim &#39;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#39;: unable to assess; This alpha checks explicit assertions about whether a repository file exists.</li></ul></div>
+
+
+</div>
+<div class="source card">
+<h2>Original report</h2>
+<p class="muted">Line numbers match the links.</p>
+<table class="orig"><tr id="L1"><td>1</td><td>### Issue type</td></tr><tr id="L2"><td>2</td><td></td></tr><tr id="L3"><td>3</td><td>Bug</td></tr><tr id="L4"><td>4</td><td></td></tr><tr id="L5"><td>5</td><td>### Have you reproduced the bug with TensorFlow Nightly?</td></tr><tr id="L6"><td>6</td><td></td></tr><tr id="L7"><td>7</td><td>Yes (reproduced on 2.21.0 and identical logic on master)</td></tr><tr id="L8"><td>8</td><td></td></tr><tr id="L9"><td>9</td><td>### Source</td></tr><tr id="L10"><td>10</td><td></td></tr><tr id="L11"><td>11</td><td>binary</td></tr><tr id="L12"><td>12</td><td></td></tr><tr id="L13"><td>13</td><td>### TensorFlow version</td></tr><tr id="L14"><td>14</td><td></td></tr><tr id="L15"><td>15</td><td>2.21.0 / master</td></tr><tr id="L16"><td>16</td><td></td></tr><tr id="L17"><td>17</td><td>### Custom code</td></tr><tr id="L18"><td>18</td><td></td></tr><tr id="L19"><td>19</td><td>Yes</td></tr><tr id="L20"><td>20</td><td></td></tr><tr id="L21"><td>21</td><td>### OS platform and distribution</td></tr><tr id="L22"><td>22</td><td></td></tr><tr id="L23"><td>23</td><td>Windows 11 / Linux (platform-agnostic Python ops)</td></tr><tr id="L24"><td>24</td><td></td></tr><tr id="L25"><td>25</td><td>### Python version</td></tr><tr id="L26"><td>26</td><td></td></tr><tr id="L27"><td>27</td><td>3.10 / 3.11 / 3.12</td></tr><tr id="L28"><td>28</td><td></td></tr><tr id="L29"><td>29</td><td>### Current behavior?</td></tr><tr id="L30"><td>30</td><td></td></tr><tr id="L31"><td>31</td><td>In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:</td></tr><tr id="L32"><td>32</td><td>`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;`</td></tr><tr id="L33"><td>33</td><td></td></tr><tr id="L34"><td>34</td><td>However, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:</td></tr><tr id="L35"><td>35</td><td>```python</td></tr><tr id="L36"><td>36</td><td>  if colors is None:</td></tr><tr id="L37"><td>37</td><td>    return gen_image_ops.draw_bounding_boxes(images, boxes, name)</td></tr><tr id="L38"><td>38</td><td>  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)</td></tr><tr id="L39"><td>39</td><td>```</td></tr><tr id="L40"><td>40</td><td>The v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).</td></tr><tr id="L41"><td>41</td><td></td></tr><tr id="L42"><td>42</td><td>Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.</td></tr><tr id="L43"><td>43</td><td></td></tr><tr id="L44"><td>44</td><td>### Expected behavior</td></tr><tr id="L45"><td>45</td><td></td></tr><tr id="L46"><td>46</td><td>`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.</td></tr><tr id="L47"><td>47</td><td></td></tr><tr id="L48"><td>48</td><td>### Standalone code to reproduce the issue</td></tr><tr id="L49"><td>49</td><td></td></tr><tr id="L50"><td>50</td><td>```python</td></tr><tr id="L51"><td>51</td><td>import tensorflow as tf</td></tr><tr id="L52"><td>52</td><td></td></tr><tr id="L53"><td>53</td><td>images = tf.zeros([1, 10, 10, 3], dtype=tf.float32)</td></tr><tr id="L54"><td>54</td><td>boxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)</td></tr><tr id="L55"><td>55</td><td></td></tr><tr id="L56"><td>56</td><td># Case 1: Calling without colors (fails with TypeError)</td></tr><tr id="L57"><td>57</td><td>try:</td></tr><tr id="L58"><td>58</td><td>  res = tf.image.draw_bounding_boxes(images, boxes)</td></tr><tr id="L59"><td>59</td><td>  print(&#34;Omitted colors succeeded:&#34;, res.shape)</td></tr><tr id="L60"><td>60</td><td>except TypeError as e:</td></tr><tr id="L61"><td>61</td><td>  print(&#34;Omitted colors failed:&#34;, e)</td></tr><tr id="L62"><td>62</td><td></td></tr><tr id="L63"><td>63</td><td># Case 2: Calling with colors=None works</td></tr><tr id="L64"><td>64</td><td>res_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)</td></tr><tr id="L65"><td>65</td><td>print(&#34;Explicit colors=None succeeded:&#34;, res_none.shape)</td></tr><tr id="L66"><td>66</td><td>```</td></tr><tr id="L67"><td>67</td><td></td></tr><tr id="L68"><td>68</td><td>### Relevant log output</td></tr><tr id="L69"><td>69</td><td></td></tr><tr id="L70"><td>70</td><td>```shell</td></tr><tr id="L71"><td>71</td><td>Omitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;</td></tr><tr id="L72"><td>72</td><td>Explicit colors=None succeeded: (1, 10, 10, 3)</td></tr><tr id="L73"><td>73</td><td>```</td></tr><tr id="L74"><td>74</td><td></td></tr><tr id="L75"><td>75</td><td>I have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.</td></tr><tr id="L76"><td>76</td><td></td></tr></table>
+</div>
+</div>
+<div class="more">
+<p><a href="data:application/json;charset=utf-8,%7B%0A%20%20%22sha256%22%3A%20%225cfa17dca1c899292e6b761b5a0bc53ceae9ecc3f1bb2dcaceef55dd1c445c55%22%2C%0A%20%20%22source%22%3A%20%22paste%22%2C%0A%20%20%22placeholders%22%3A%20%5B%5D%2C%0A%20%20%22record%22%3A%20%7B%0A%20%20%20%20%22schema_version%22%3A%20%221.0%22%2C%0A%20%20%20%20%22request_id%22%3A%20%22fcbe28fc-3e2b-456d-8283-5f76833d99e7%22%2C%0A%20%20%20%20%22snapshot_id%22%3A%20%2200880037-511c-4fce-a5d9-e13ec54bc7b5%22%2C%0A%20%20%20%20%22repository%22%3A%20%22tensorflow/tensorflow%22%2C%0A%20%20%20%20%22issue_number%22%3A%20null%2C%0A%20%20%20%20%22issue_url%22%3A%20%22https%3A//github.com/tensorflow/tensorflow/issues/129799%22%2C%0A%20%20%20%20%22title%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%22raw_body%22%3A%20%22%23%23%23%20Issue%20type%5Cn%5CnBug%5Cn%5Cn%23%23%23%20Have%20you%20reproduced%20the%20bug%20with%20TensorFlow%20Nightly%3F%5Cn%5CnYes%20%28reproduced%20on%202.21.0%20and%20identical%20logic%20on%20master%29%5Cn%5Cn%23%23%23%20Source%5Cn%5Cnbinary%5Cn%5Cn%23%23%23%20TensorFlow%20version%5Cn%5Cn2.21.0%20/%20master%5Cn%5Cn%23%23%23%20Custom%20code%5Cn%5CnYes%5Cn%5Cn%23%23%23%20OS%20platform%20and%20distribution%5Cn%5CnWindows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5Cn%5Cn%23%23%23%20Python%20version%5Cn%5Cn3.10%20/%203.11%20/%203.12%5Cn%5Cn%23%23%23%20Current%20behavior%3F%5Cn%5CnIn%20TensorFlow%202%2C%20calling%20%60tf.image.draw_bounding_boxes%28images%2C%20boxes%29%60%20without%20specifying%20%60colors%60%20raises%20a%20%60TypeError%60%3A%5Cn%60TypeError%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%60%5Cn%5CnHowever%2C%20the%20internal%20implementation%20in%20%60tensorflow/python/ops/image_ops_impl.py%3A5968%60%20was%20explicitly%20designed%20to%20handle%20%60colors%20is%20None%60%20by%20delegating%20to%20the%20v1%20C%2B%2B%20kernel%20%60gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%60%3A%5Cn%60%60%60python%5Cn%20%20if%20colors%20is%20None%3A%5Cn%20%20%20%20return%20gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%5Cn%20%20return%20gen_image_ops.draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%29%5Cn%60%60%60%5CnThe%20v1%20op%20in%20C%2B%2B%20has%20a%20built-in%20default%20color%20table%20that%20cycles%20through%20standard%20colors%20%28red%2C%20green%2C%20blue%2C%20yellow%2C%20etc.%29%20when%20%60colors%60%20is%20not%20provided.%20Furthermore%2C%20in%20TensorFlow%201.x%2C%20%60colors%60%20was%20optional%20%28%60def%20draw_bounding_boxes%28images%2C%20boxes%2C%20name%3DNone%2C%20colors%3DNone%29%3A%60%29.%5Cn%5CnBecause%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%5Cn%5Cn%23%23%23%20Expected%20behavior%5Cn%5Cn%60colors%60%20should%20be%20optional%20in%20%60tf.image.draw_bounding_boxes%60%2C%20defaulting%20to%20%60None%60%20so%20that%20the%20default%20color%20cycling%20table%20is%20used%20when%20omitted%20without%20throwing%20%60TypeError%60.%5Cn%5Cn%23%23%23%20Standalone%20code%20to%20reproduce%20the%20issue%5Cn%5Cn%60%60%60python%5Cnimport%20tensorflow%20as%20tf%5Cn%5Cnimages%20%3D%20tf.zeros%28%5B1%2C%2010%2C%2010%2C%203%5D%2C%20dtype%3Dtf.float32%29%5Cnboxes%20%3D%20tf.constant%28%5B%5B%5B0.1%2C%200.1%2C%200.9%2C%200.9%5D%5D%5D%2C%20dtype%3Dtf.float32%29%5Cn%5Cn%23%20Case%201%3A%20Calling%20without%20colors%20%28fails%20with%20TypeError%29%5Cntry%3A%5Cn%20%20res%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%29%5Cn%20%20print%28%5C%22Omitted%20colors%20succeeded%3A%5C%22%2C%20res.shape%29%5Cnexcept%20TypeError%20as%20e%3A%5Cn%20%20print%28%5C%22Omitted%20colors%20failed%3A%5C%22%2C%20e%29%5Cn%5Cn%23%20Case%202%3A%20Calling%20with%20colors%3DNone%20works%5Cnres_none%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%2C%20colors%3DNone%29%5Cnprint%28%5C%22Explicit%20colors%3DNone%20succeeded%3A%5C%22%2C%20res_none.shape%29%5Cn%60%60%60%5Cn%5Cn%23%23%23%20Relevant%20log%20output%5Cn%5Cn%60%60%60shell%5CnOmitted%20colors%20failed%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%5CnExplicit%20colors%3DNone%20succeeded%3A%20%281%2C%2010%2C%2010%2C%203%29%5Cn%60%60%60%5Cn%5CnI%20have%20a%20fix%20ready%20with%20unit%20tests%20in%20%60draw_bounding_box_op_test.py%60%20and%20will%20open%20a%20PR.%5Cn%22%2C%0A%20%20%20%20%22body_source%22%3A%20%22current%22%2C%0A%20%20%20%20%22labels%22%3A%20%5B%5D%2C%0A%20%20%20%20%22created_at%22%3A%20null%2C%0A%20%20%20%20%22updated_at%22%3A%20null%2C%0A%20%20%20%20%22sections%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s1%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Issue%20type%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22Bug%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%201%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%203%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s2%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Have%20you%20reproduced%20the%20bug%20with%20TensorFlow%20Nightly%3F%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22Yes%20%28reproduced%20on%202.21.0%20and%20identical%20logic%20on%20master%29%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%205%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%207%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s3%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Source%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22binary%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%209%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2011%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s4%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22TensorFlow%20version%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%222.21.0%20/%20master%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22recognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20%22environment_version%22%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2013%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2015%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s5%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Custom%20code%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22Yes%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2017%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2019%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s6%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22OS%20platform%20and%20distribution%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2021%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2023%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s7%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Python%20version%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%223.10%20/%203.11%20/%203.12%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22recognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20%22environment_version%22%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2025%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2027%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s8%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Current%20behavior%3F%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22In%20TensorFlow%202%2C%20calling%20%60tf.image.draw_bounding_boxes%28images%2C%20boxes%29%60%20without%20specifying%20%60colors%60%20raises%20a%20%60TypeError%60%3A%5Cn%60TypeError%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%60%5Cn%5CnHowever%2C%20the%20internal%20implementation%20in%20%60tensorflow/python/ops/image_ops_impl.py%3A5968%60%20was%20explicitly%20designed%20to%20handle%20%60colors%20is%20None%60%20by%20delegating%20to%20the%20v1%20C%2B%2B%20kernel%20%60gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%60%3A%5Cn%60%60%60python%5Cn%20%20if%20colors%20is%20None%3A%5Cn%20%20%20%20return%20gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%5Cn%20%20return%20gen_image_ops.draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%29%5Cn%60%60%60%5CnThe%20v1%20op%20in%20C%2B%2B%20has%20a%20built-in%20default%20color%20table%20that%20cycles%20through%20standard%20colors%20%28red%2C%20green%2C%20blue%2C%20yellow%2C%20etc.%29%20when%20%60colors%60%20is%20not%20provided.%20Furthermore%2C%20in%20TensorFlow%201.x%2C%20%60colors%60%20was%20optional%20%28%60def%20draw_bounding_boxes%28images%2C%20boxes%2C%20name%3DNone%2C%20colors%3DNone%29%3A%60%29.%5Cn%5CnBecause%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22recognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20%22observed_behavior%22%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2029%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2042%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s9%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Expected%20behavior%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22%60colors%60%20should%20be%20optional%20in%20%60tf.image.draw_bounding_boxes%60%2C%20defaulting%20to%20%60None%60%20so%20that%20the%20default%20color%20cycling%20table%20is%20used%20when%20omitted%20without%20throwing%20%60TypeError%60.%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22recognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20%22expected_behavior%22%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2044%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2046%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s10%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Standalone%20code%20to%20reproduce%20the%20issue%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22%60%60%60python%5Cnimport%20tensorflow%20as%20tf%5Cn%5Cnimages%20%3D%20tf.zeros%28%5B1%2C%2010%2C%2010%2C%203%5D%2C%20dtype%3Dtf.float32%29%5Cnboxes%20%3D%20tf.constant%28%5B%5B%5B0.1%2C%200.1%2C%200.9%2C%200.9%5D%5D%5D%2C%20dtype%3Dtf.float32%29%5Cn%5Cn%23%20Case%201%3A%20Calling%20without%20colors%20%28fails%20with%20TypeError%29%5Cntry%3A%5Cn%20%20res%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%29%5Cn%20%20print%28%5C%22Omitted%20colors%20succeeded%3A%5C%22%2C%20res.shape%29%5Cnexcept%20TypeError%20as%20e%3A%5Cn%20%20print%28%5C%22Omitted%20colors%20failed%3A%5C%22%2C%20e%29%5Cn%5Cn%23%20Case%202%3A%20Calling%20with%20colors%3DNone%20works%5Cnres_none%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%2C%20colors%3DNone%29%5Cnprint%28%5C%22Explicit%20colors%3DNone%20succeeded%3A%5C%22%2C%20res_none.shape%29%5Cn%60%60%60%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22unrecognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2048%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2066%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20%22s11%22%2C%0A%20%20%20%20%20%20%20%20%22field_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22original_label%22%3A%20%22Relevant%20log%20output%22%2C%0A%20%20%20%20%20%20%20%20%22required%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22status%22%3A%20%22provided%22%2C%0A%20%20%20%20%20%20%20%20%22value%22%3A%20%22%60%60%60shell%5CnOmitted%20colors%20failed%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%5CnExplicit%20colors%3DNone%20succeeded%3A%20%281%2C%2010%2C%2010%2C%203%29%5Cn%60%60%60%5Cn%5CnI%20have%20a%20fix%20ready%20with%20unit%20tests%20in%20%60draw_bounding_box_op_test.py%60%20and%20will%20open%20a%20PR.%22%2C%0A%20%20%20%20%20%20%20%20%22recognition%22%3A%20%22recognized%22%2C%0A%20%20%20%20%20%20%20%20%22semantic_concept%22%3A%20%22supporting_evidence%22%2C%0A%20%20%20%20%20%20%20%20%22source_lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2068%2C%0A%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2075%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22extraction%22%3A%20%7B%0A%20%20%20%20%20%20%22mode%22%3A%20%22structured%22%2C%0A%20%20%20%20%20%20%22template_id%22%3A%20null%2C%0A%20%20%20%20%20%20%22diagnostics%22%3A%20%5B%5D%0A%20%20%20%20%7D%0A%20%20%7D%2C%0A%20%20%22ie%22%3A%20%7B%0A%20%20%20%20%22schema_version%22%3A%20%221.0%22%2C%0A%20%20%20%20%22request_id%22%3A%20%22fcbe28fc-3e2b-456d-8283-5f76833d99e7%22%2C%0A%20%20%20%20%22snapshot_id%22%3A%20%2200880037-511c-4fce-a5d9-e13ec54bc7b5%22%2C%0A%20%20%20%20%22processing_status%22%3A%20%22partial%22%2C%0A%20%20%20%20%22criterion_findings%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C1%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20report%20identifies%20the%20affected%20component%20and%20the%20specific%20failure%20%28structured%20report%2C%20WO-028%29%3A%20%5C%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%5C%22%20%5C%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%5C%22%20Nothing%20is%20inferred%20beyond%20these%20statements.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22title%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Affected%20component%20and%20specific%20failure%20stated%20in%20the%20title.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2042%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2042%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Affected%20component%20and%20specific%20failure%20stated%20in%20raw_body%20line%2042%20%28observed%20section%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C2%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Another%20person%20could%20attempt%20to%20trigger%20the%20behavior%20from%20the%20supplied%20reproduction%20material%20%28structured%20report%2C%20WO-028%29%3A%20code%20block%20at%20raw_body%20lines%2051-65.%20Input%20Evaluation%20does%20not%20execute%20it%20or%20confirm%20that%20it%20reproduces%20the%20problem.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2051%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2065%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22import%20tensorflow%20as%20tf%5Cn%5Cnimages%20%3D%20tf.zeros%28%5B1%2C%2010%2C%2010%2C%203%5D%2C%20dtype%3Dtf.float32%29%5Cnboxes%20%3D%20tf.constant%28%5B%5B%5B0.1%2C%200.1%2C%200.9%2C%200.9%5D%5D%5D%2C%20dtype%3Dtf.float32%29%5Cn%5Cn%23%20Case%201%3A%20Calling%20without%20colors%20%28fails%20with%20TypeError%29%5Cntry%3A%5Cn%20%20res%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%29%5Cn%20%20print%28%5C%22Omitted%20colors%20succeeded%3A%5C%22%2C%20res.shape%29%5Cnexcept%20TypeError%20as%20e%3A%5Cn%20%20print%28%5C%22Omitted%20colors%20failed%3A%5C%22%2C%20e%29%5Cn%5Cn%23%20Case%202%3A%20Calling%20with%20colors%3DNone%20works%5Cnres_none%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%2C%20colors%3DNone%29%5Cnprint%28%5C%22Explicit%20colors%3DNone%20succeeded%3A%5C%22%2C%20res_none.shape%29%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Standalone%20reproduction%20code/input%20in%20the%20Steps%20section%20%28raw_body%20lines%2051-65%29%3B%20it%20is%20not%20executed%20by%20Input%20Evaluation.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C3%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20report%20states%20the%20expected%20outcome%20in%20its%20Expected-behaviour%20section%20%28structured%20report%2C%20WO-028%29%3A%20%5C%22%60colors%60%20should%20be%20optional%20in%20%60tf.image.draw_bounding_boxes%60%2C%20defaulting%20to%20%60None%60%20so%20that%20the%20default%20color%20cycling%20table%20is%20used%20when%20omitted%20without%20throwing%20%60TypeError%60.%5C%22%20The%20stated%20expectation%20is%20recorded%2C%20not%20verified.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2046%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2046%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22%60colors%60%20should%20be%20optional%20in%20%60tf.image.draw_bounding_boxes%60%2C%20defaulting%20to%20%60None%60%20so%20that%20the%20default%20color%20cycling%20table%20is%20used%20when%20omitted%20without%20throwing%20%60TypeError%60.%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Expected%20outcome%20stated%20in%20the%20Expected-behaviour%20section%20%28raw_body%20line%2046%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C4%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20report%20states%20what%20actually%20happened%20%28structured%20report%2C%20WO-028%29%3A%20%5C%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%5C%22%20%5C%22In%20TensorFlow%202%2C%20calling%20%60tf.image.draw_bounding_boxes%28images%2C%20boxes%29%60%20without%20specifying%20%60colors%60%20raises%20a%20%60TypeError%60%3A%5C%22%20%5C%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%5C%22%20This%20records%20what%20the%20report%20states%3B%20it%20is%20not%20independently%20verified.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22title%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Observed%20behavior%20stated%20in%20the%20title.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2031%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2031%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22In%20TensorFlow%202%2C%20calling%20%60tf.image.draw_bounding_boxes%28images%2C%20boxes%29%60%20without%20specifying%20%60colors%60%20raises%20a%20%60TypeError%60%3A%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Observed%20behavior%20stated%20in%20raw_body%20line%2031%20%28observed%20section%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2042%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2042%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Observed%20behavior%20stated%20in%20raw_body%20line%2042%20%28observed%20section%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C5%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22unevaluated%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22C5%20was%20not%20evaluated.%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%20No%20conclusion%20is%20drawn%20about%20whether%20the%20report%20identifies%20its%20version%20and%20environment.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22source_reference%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22whole_report%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20whole%20title%20and%20raw_body%20were%20read%3B%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22code%22%3A%20%22unsupported_content%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22message%22%3A%20%22C5%20could%20not%20be%20assessed%20by%20the%20local%20English%20C5%20rules%20%28WO-023%20supported%20subset%29%3A%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C6%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20report%20includes%20inline%2C%20inspectable%20material%20that%20supports%20the%20reported%20behavior%20%28structured%20report%2C%20WO-028%29%3A%20log/output%20block%20at%20raw_body%20lines%2071-72.%20Links%20and%20attachments%2C%20if%20any%2C%20were%20not%20accessed%20and%20are%20not%20counted.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2071%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2072%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22Omitted%20colors%20failed%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%5CnExplicit%20colors%3DNone%20succeeded%3A%20%281%2C%2010%2C%2010%2C%203%29%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Inline%20log/output%20block%20in%20a%20Logs%20section%20%28raw_body%20lines%2071-72%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22criterion_id%22%3A%20%22C7%22%2C%0A%20%20%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%20%20%22evaluation_status%22%3A%20%22concluded%22%2C%0A%20%20%20%20%20%20%20%20%22rating%22%3A%20%22P%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22The%20relevant%20object%20and%20outcome%20are%20stated%20concretely%20enough%20to%20understand%20the%20reported%20problem%20without%20guessing%20the%20meaning%20of%20vague%20terms%3A%20%5C%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%5C%22%20%5C%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%5C%22%20Incidental%20sentences%20that%20do%20not%20concern%20the%20reported%20object%20%28asides%2C%20thanks%2C%20auxiliary%20links%29%20were%20set%20aside%3B%20no%20meaning%20is%20inferred.%22%2C%0A%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22title%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Concrete%20core%20account%20of%20the%20reported%20problem%3A%20Affected%20component%20and%20specific%20failure%20stated%20in%20the%20title.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22raw_body%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22start%22%3A%2042%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22end%22%3A%2042%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22Because%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Concrete%20core%20account%20of%20the%20reported%20problem%3A%20Affected%20component%20and%20specific%20failure%20stated%20in%20raw_body%20line%2042%20%28observed%20section%29.%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22unevaluated_reason%22%3A%20null%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22unevaluated_criteria%22%3A%20%5B%0A%20%20%20%20%20%20%22C5%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22claim_extraction%22%3A%20%7B%0A%20%20%20%20%20%20%22status%22%3A%20%22partial%22%2C%0A%20%20%20%20%20%20%22reason%22%3A%20%2212%20statement%28s%29%20could%20not%20be%20classified%20by%20the%20bounded%20local%20English%20claim%20rules%20%28at%20raw_body%20line%207%3B%20raw_body%20line%2015%3B%20raw_body%20line%2023%3B%20raw_body%20line%2027%3B%20raw_body%20line%2031%3B%20raw_body%20line%2032%3B%20raw_body%20line%2034%3B%20raw_body%20line%2040%3B%20raw_body%20line%2042%3B%20raw_body%20line%2046%3B%20raw_body%20line%2075%29%2C%20so%20further%20checkable%20claims%20cannot%20be%20ruled%20out%3B%201%20supported%20claim%28s%29%20were%20identified%20exactly.%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%22identified_claims%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22claim_id%22%3A%20%22claim-1%22%2C%0A%20%20%20%20%20%20%20%20%22claim_text%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%22source%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22source%22%3A%20%22title%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%20%20%22quote%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Behaviour%20attributed%20to%20a%20named%20function%2C%20class%2C%20module%20or%20code%20path%3B%20it%20can%20be%20checked%20against%20the%20project%27s%20public%20source%20code.%20Input%20Evaluation%20identifies%20it%20as%20an%20unverified%20allegation%20and%20does%20not%20judge%20whether%20it%20is%20true.%22%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%22named_project_versions%22%3A%20%5B%5D%2C%0A%20%20%20%20%20%20%20%20%22relevant_context%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22no_checkable_claims%22%3A%20false%2C%0A%20%20%20%20%22diagnostics%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22severity%22%3A%20%22error%22%2C%0A%20%20%20%20%20%20%20%20%22code%22%3A%20%22unsupported_content%22%2C%0A%20%20%20%20%20%20%20%20%22path%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22message%22%3A%20%22C5%20unevaluated%3A%20C5%20could%20not%20be%20assessed%20by%20the%20local%20English%20C5%20rules%20%28WO-023%20supported%20subset%29%3A%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%22%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22severity%22%3A%20%22error%22%2C%0A%20%20%20%20%20%20%20%20%22code%22%3A%20%22unsupported_content%22%2C%0A%20%20%20%20%20%20%20%20%22path%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22message%22%3A%20%22Claim%20extraction%20partial%3A%2012%20statement%28s%29%20could%20not%20be%20classified%20by%20the%20bounded%20local%20English%20claim%20rules%20%28at%20raw_body%20line%207%3B%20raw_body%20line%2015%3B%20raw_body%20line%2023%3B%20raw_body%20line%2027%3B%20raw_body%20line%2031%3B%20raw_body%20line%2032%3B%20raw_body%20line%2034%3B%20raw_body%20line%2040%3B%20raw_body%20line%2042%3B%20raw_body%20line%2046%3B%20raw_body%20line%2075%29%2C%20so%20further%20checkable%20claims%20cannot%20be%20ruled%20out%3B%201%20supported%20claim%28s%29%20were%20identified%20exactly.%22%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22severity%22%3A%20%22warning%22%2C%0A%20%20%20%20%20%20%20%20%22code%22%3A%20%22not_initial_submission%22%2C%0A%20%20%20%20%20%20%20%20%22path%22%3A%20%22/body_source%22%2C%0A%20%20%20%20%20%20%20%20%22message%22%3A%20%22The%20supplied%20report%20is%20the%20current%20issue%20body%3B%20later%20edits%20may%20be%20included.%22%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22provenance%22%3A%20%7B%0A%20%20%20%20%20%20%22criteria_version%22%3A%20%22git%3Ab1820e55e2f5e3a03a8888fad1a4805b3356832b%3Adocumentation/bug-report-quality-criteria.md%22%2C%0A%20%20%20%20%20%20%22evaluator_version%22%3A%20%22input_evaluation.CriterionEvaluator/0.9.1.dev0%20%28REAL25%20correction%20batch%20closeout%3A%20C7%20relevant-clarity%20guard%2C%20C5%20product%20identity/attribution%20and%20bounded%20OS%20relevance%3B%20sentence-scoped%20external%20material%2C%20inline%20version%20facts%2C%20evidence%20roles%2C%20C1/C7%20coverage%2C%20E4%20static-defect%20N/A%3B%20WO-028%20correction%203%3B%20WO-021%20local%20English%20C1%20rules%20for%20a%20limited%20supported%20subset%20with%20C1%20internal-error%20containment%3B%20WO-022%20local%20English%20C2%20rules%20for%20a%20limited%20supported%20subset%20with%20C2%20internal-error%20containment%3B%20local%20English%20C3%20rules%20for%20a%20limited%20supported%20subset%2C%20WO-007%20boundary%20corrections%2C%20WO-008%20positive%20outcome%20gate%20and%20WO-011%20C3%20internal-error%20containment%3B%20WO-017%20local%20English%20C4%20rules%20for%20a%20limited%20supported%20subset%20with%20C4%20internal-error%20containment%2C%20WO-018/WO-019%20C4%20boundary%20corrections%3B%20WO-023%20local%20English%20C5%2C%20C6%20and%20C7%20rules%20for%20limited%20supported%20subsets%20with%20per-criterion%20internal-error%20containment%3B%20WO-024%20local%20English%20claim%20identification%20with%20claim%20internal-error%20containment%3B%20WO-028%20source-preserving%20report%20structure%2C%20structured-report%20C1-C7%20adaptation%2C%20attributable%20claim%20forms%20and%20claim%20completeness%20safety%3B%20no%20claim%20verification%29%22%2C%0A%20%20%20%20%20%20%22external_models%22%3A%20%5B%5D%2C%0A%20%20%20%20%20%20%22evaluated_at%22%3A%20%222026-12-05T23%3A16%3A57Z%22%0A%20%20%20%20%7D%0A%20%20%7D%2C%0A%20%20%22ci_requests%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22request_id%22%3A%20%22fcbe28fc-3e2b-456d-8283-5f76833d99e7%22%2C%0A%20%20%20%20%20%20%22snapshot_id%22%3A%20%2200880037-511c-4fce-a5d9-e13ec54bc7b5%22%2C%0A%20%20%20%20%20%20%22claim_id%22%3A%20%22claim-1%22%2C%0A%20%20%20%20%20%20%22claim_text%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%22basis%22%3A%20%22quotation%22%2C%0A%20%20%20%20%20%20%20%20%22source%22%3A%20%22title%22%2C%0A%20%20%20%20%20%20%20%20%22section_id%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22lines%22%3A%20null%2C%0A%20%20%20%20%20%20%20%20%22quote%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22Behaviour%20attributed%20to%20a%20named%20function%2C%20class%2C%20module%20or%20code%20path%3B%20it%20can%20be%20checked%20against%20the%20project%27s%20public%20source%20code.%20Input%20Evaluation%20identifies%20it%20as%20an%20unverified%20allegation%20and%20does%20not%20judge%20whether%20it%20is%20true.%22%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%22relevant_context%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%22named_project_versions%22%3A%20%5B%5D%2C%0A%20%20%20%20%20%20%22repository%22%3A%20%22tensorflow/tensorflow%22%2C%0A%20%20%20%20%20%20%22issue_url%22%3A%20%22https%3A//github.com/tensorflow/tensorflow/issues/129799%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%22%2C%0A%20%20%20%20%20%20%22raw_body%22%3A%20%22%23%23%23%20Issue%20type%5Cn%5CnBug%5Cn%5Cn%23%23%23%20Have%20you%20reproduced%20the%20bug%20with%20TensorFlow%20Nightly%3F%5Cn%5CnYes%20%28reproduced%20on%202.21.0%20and%20identical%20logic%20on%20master%29%5Cn%5Cn%23%23%23%20Source%5Cn%5Cnbinary%5Cn%5Cn%23%23%23%20TensorFlow%20version%5Cn%5Cn2.21.0%20/%20master%5Cn%5Cn%23%23%23%20Custom%20code%5Cn%5CnYes%5Cn%5Cn%23%23%23%20OS%20platform%20and%20distribution%5Cn%5CnWindows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5Cn%5Cn%23%23%23%20Python%20version%5Cn%5Cn3.10%20/%203.11%20/%203.12%5Cn%5Cn%23%23%23%20Current%20behavior%3F%5Cn%5CnIn%20TensorFlow%202%2C%20calling%20%60tf.image.draw_bounding_boxes%28images%2C%20boxes%29%60%20without%20specifying%20%60colors%60%20raises%20a%20%60TypeError%60%3A%5Cn%60TypeError%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%60%5Cn%5CnHowever%2C%20the%20internal%20implementation%20in%20%60tensorflow/python/ops/image_ops_impl.py%3A5968%60%20was%20explicitly%20designed%20to%20handle%20%60colors%20is%20None%60%20by%20delegating%20to%20the%20v1%20C%2B%2B%20kernel%20%60gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%60%3A%5Cn%60%60%60python%5Cn%20%20if%20colors%20is%20None%3A%5Cn%20%20%20%20return%20gen_image_ops.draw_bounding_boxes%28images%2C%20boxes%2C%20name%29%5Cn%20%20return%20gen_image_ops.draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%29%5Cn%60%60%60%5CnThe%20v1%20op%20in%20C%2B%2B%20has%20a%20built-in%20default%20color%20table%20that%20cycles%20through%20standard%20colors%20%28red%2C%20green%2C%20blue%2C%20yellow%2C%20etc.%29%20when%20%60colors%60%20is%20not%20provided.%20Furthermore%2C%20in%20TensorFlow%201.x%2C%20%60colors%60%20was%20optional%20%28%60def%20draw_bounding_boxes%28images%2C%20boxes%2C%20name%3DNone%2C%20colors%3DNone%29%3A%60%29.%5Cn%5CnBecause%20%60draw_bounding_boxes_v2%60%20declares%20%60def%20draw_bounding_boxes_v2%28images%2C%20boxes%2C%20colors%2C%20name%3DNone%29%3A%60%20without%20a%20default%20value%20%60%3DNone%60%20for%20%60colors%60%2C%20calling%20%60tf.image.draw_bounding_boxes%28img%2C%20boxes%29%60%20fails%20unless%20the%20user%20explicitly%20passes%20%60colors%3DNone%60.%5Cn%5Cn%23%23%23%20Expected%20behavior%5Cn%5Cn%60colors%60%20should%20be%20optional%20in%20%60tf.image.draw_bounding_boxes%60%2C%20defaulting%20to%20%60None%60%20so%20that%20the%20default%20color%20cycling%20table%20is%20used%20when%20omitted%20without%20throwing%20%60TypeError%60.%5Cn%5Cn%23%23%23%20Standalone%20code%20to%20reproduce%20the%20issue%5Cn%5Cn%60%60%60python%5Cnimport%20tensorflow%20as%20tf%5Cn%5Cnimages%20%3D%20tf.zeros%28%5B1%2C%2010%2C%2010%2C%203%5D%2C%20dtype%3Dtf.float32%29%5Cnboxes%20%3D%20tf.constant%28%5B%5B%5B0.1%2C%200.1%2C%200.9%2C%200.9%5D%5D%5D%2C%20dtype%3Dtf.float32%29%5Cn%5Cn%23%20Case%201%3A%20Calling%20without%20colors%20%28fails%20with%20TypeError%29%5Cntry%3A%5Cn%20%20res%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%29%5Cn%20%20print%28%5C%22Omitted%20colors%20succeeded%3A%5C%22%2C%20res.shape%29%5Cnexcept%20TypeError%20as%20e%3A%5Cn%20%20print%28%5C%22Omitted%20colors%20failed%3A%5C%22%2C%20e%29%5Cn%5Cn%23%20Case%202%3A%20Calling%20with%20colors%3DNone%20works%5Cnres_none%20%3D%20tf.image.draw_bounding_boxes%28images%2C%20boxes%2C%20colors%3DNone%29%5Cnprint%28%5C%22Explicit%20colors%3DNone%20succeeded%3A%5C%22%2C%20res_none.shape%29%5Cn%60%60%60%5Cn%5Cn%23%23%23%20Relevant%20log%20output%5Cn%5Cn%60%60%60shell%5CnOmitted%20colors%20failed%3A%20draw_bounding_boxes_v2%28%29%20missing%201%20required%20positional%20argument%3A%20%27colors%27%5CnExplicit%20colors%3DNone%20succeeded%3A%20%281%2C%2010%2C%2010%2C%203%29%5Cn%60%60%60%5Cn%5CnI%20have%20a%20fix%20ready%20with%20unit%20tests%20in%20%60draw_bounding_box_op_test.py%60%20and%20will%20open%20a%20PR.%5Cn%22%0A%20%20%20%20%7D%0A%20%20%5D%2C%0A%20%20%22ci_results%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22request_id%22%3A%20%22fcbe28fc-3e2b-456d-8283-5f76833d99e7%22%2C%0A%20%20%20%20%20%20%22claim_id%22%3A%20%22claim-1%22%2C%0A%20%20%20%20%20%20%22findings%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22claim_id%22%3A%20%22claim-1%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22outcome%22%3A%20%22unable%20to%20assess%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22explanation%22%3A%20%22This%20alpha%20checks%20explicit%20assertions%20about%20whether%20a%20repository%20file%20exists.%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22evidence%22%3A%20%5B%5D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%22limitation%22%3A%20%22This%20alpha%20checks%20explicit%20assertions%20about%20whether%20a%20repository%20file%20exists.%22%0A%20%20%20%20%7D%0A%20%20%5D%2C%0A%20%20%22could_not_check%22%3A%20%5B%0A%20%20%20%20%22C5%20not%20evaluated%20%28unsupported_content%29%3A%20C5%20could%20not%20be%20assessed%20by%20the%20local%20English%20C5%20rules%20%28WO-023%20supported%20subset%29%3A%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%22%2C%0A%20%20%20%20%22Claim%20extraction%20partial%3A%2012%20statement%28s%29%20could%20not%20be%20classified%20by%20the%20bounded%20local%20English%20claim%20rules%20%28at%20raw_body%20line%207%3B%20raw_body%20line%2015%3B%20raw_body%20line%2023%3B%20raw_body%20line%2027%3B%20raw_body%20line%2031%3B%20raw_body%20line%2032%3B%20raw_body%20line%2034%3B%20raw_body%20line%2040%3B%20raw_body%20line%2042%3B%20raw_body%20line%2046%3B%20raw_body%20line%2075%29%2C%20so%20further%20checkable%20claims%20cannot%20be%20ruled%20out%3B%201%20supported%20claim%28s%29%20were%20identified%20exactly.%22%2C%0A%20%20%20%20%22Input%20Evaluation%20error%20unsupported_content%3A%20C5%20unevaluated%3A%20C5%20could%20not%20be%20assessed%20by%20the%20local%20English%20C5%20rules%20%28WO-023%20supported%20subset%29%3A%203%20statement%28s%29%20mention%20environment%20details%20outside%20the%20supported%20phrases%20or%20address%20the%20evaluator%20%28raw_body%20lines%2023%2C%2027%2C%2034%3A%20%5C%22Windows%2011%20/%20Linux%20%28platform-agnostic%20Python%20ops%29%5C%22%29%2C%20so%20the%20version%20and%20environment%20cannot%20be%20read%20reliably.%22%2C%0A%20%20%20%20%22Input%20Evaluation%20error%20unsupported_content%3A%20Claim%20extraction%20partial%3A%2012%20statement%28s%29%20could%20not%20be%20classified%20by%20the%20bounded%20local%20English%20claim%20rules%20%28at%20raw_body%20line%207%3B%20raw_body%20line%2015%3B%20raw_body%20line%2023%3B%20raw_body%20line%2027%3B%20raw_body%20line%2031%3B%20raw_body%20line%2032%3B%20raw_body%20line%2034%3B%20raw_body%20line%2040%3B%20raw_body%20line%2042%3B%20raw_body%20line%2046%3B%20raw_body%20line%2075%29%2C%20so%20further%20checkable%20claims%20cannot%20be%20ruled%20out%3B%201%20supported%20claim%28s%29%20were%20identified%20exactly.%22%2C%0A%20%20%20%20%22Claim%20%27tf.image.draw_bounding_boxes%20raises%20TypeError%20when%20colors%20argument%20is%20omitted%20in%20TF%202%27%3A%20unable%20to%20assess%3B%20This%20alpha%20checks%20explicit%20assertions%20about%20whether%20a%20repository%20file%20exists.%22%0A%20%20%5D%0A%7D" download="evaluation-fcbe28fc-3e2b-456d-8283-5f76833d99e7.json"><button type="button">Download JSON</button></a></p>
+<h2>Subsystem handoffs</h2>
+<p class="muted">What each subsystem sent and got back. The report text is not repeated here.</p>
+<div class="handoffs">
+<article class="handoff">
+<h3>Integration → Input Evaluation</h3>
+<p class="muted">The report that was sent in.</p>
+<dl class="kv">
+<dt>Title</dt><dd>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</dd>
+<dt>Repository</dt><dd>tensorflow/tensorflow</dd>
+<dt>Reading</dt><dd>structured, 11 sections</dd>
+
+</dl>
+<ul class="sec-list"><li><strong>Issue type</strong> <span class="muted">provided · kept</span><p>Bug</p></li><li><strong>Have you reproduced the bug with TensorFlow Nightly?</strong> <span class="muted">provided · kept</span><p>Yes (reproduced on 2.21.0 and identical logic on master)</p></li><li><strong>Source</strong> <span class="muted">provided · kept</span><p>binary</p></li><li><strong>TensorFlow version</strong> <span class="muted">provided · environment version</span><p>2.21.0 / master</p></li><li><strong>Custom code</strong> <span class="muted">provided · kept</span><p>Yes</p></li><li><strong>OS platform and distribution</strong> <span class="muted">provided · kept</span><p>Windows 11 / Linux (platform-agnostic Python ops)</p></li><li><strong>Python version</strong> <span class="muted">provided · environment version</span><p>3.10 / 3.11 / 3.12</p></li><li><strong>Current behavior?</strong> <span class="muted">provided · observed behavior</span><p>In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:
+`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;c...</p></li><li><strong>Expected behavior</strong> <span class="muted">provided · expected behavior</span><p>`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.</p></li><li><strong>Standalone code to reproduce the issue</strong> <span class="muted">provided · kept</span><p>```python
+import tensorflow as tf
+
+...</p></li><li><strong>Relevant log output</strong> <span class="muted">provided · supporting evidence</span><p>```shell
+Omitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;
+Explicit colors=None succeeded: (1, 10, 10, 3)
+...</p></li></ul>
+
+<details class="json"><summary>Exact input JSON</summary><pre>{
+  &#34;schema_version&#34;: &#34;1.0&#34;,
+  &#34;request_id&#34;: &#34;fcbe28fc-3e2b-456d-8283-5f76833d99e7&#34;,
+  &#34;snapshot_id&#34;: &#34;00880037-511c-4fce-a5d9-e13ec54bc7b5&#34;,
+  &#34;repository&#34;: &#34;tensorflow/tensorflow&#34;,
+  &#34;issue_number&#34;: null,
+  &#34;issue_url&#34;: &#34;https://github.com/tensorflow/tensorflow/issues/129799&#34;,
+  &#34;title&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+  &#34;raw_body&#34;: &#34;### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes (reproduced on 2.21.0 and identical logic on master)\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 / master\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nWindows 11 / Linux (platform-agnostic Python ops)\n\n### Python version\n\n3.10 / 3.11 / 3.12\n\n### Current behavior?\n\nIn TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\n\n### Expected behavior\n\n`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\n\n### Standalone code to reproduce the issue\n\n```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\&#34;Omitted colors succeeded:\&#34;, res.shape)\nexcept TypeError as e:\n  print(\&#34;Omitted colors failed:\&#34;, e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\&#34;Explicit colors=None succeeded:\&#34;, res_none.shape)\n```\n\n### Relevant log output\n\n```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.\n&#34;,
+  &#34;body_source&#34;: &#34;current&#34;,
+  &#34;labels&#34;: [],
+  &#34;created_at&#34;: null,
+  &#34;updated_at&#34;: null,
+  &#34;sections&#34;: [
+    {
+      &#34;section_id&#34;: &#34;s1&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Issue type&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;Bug&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 1,
+        &#34;end&#34;: 3
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s2&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Have you reproduced the bug with TensorFlow Nightly?&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;Yes (reproduced on 2.21.0 and identical logic on master)&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 5,
+        &#34;end&#34;: 7
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s3&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Source&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;binary&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 9,
+        &#34;end&#34;: 11
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s4&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;TensorFlow version&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;2.21.0 / master&#34;,
+      &#34;recognition&#34;: &#34;recognized&#34;,
+      &#34;semantic_concept&#34;: &#34;environment_version&#34;,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 13,
+        &#34;end&#34;: 15
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s5&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Custom code&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;Yes&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 17,
+        &#34;end&#34;: 19
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s6&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;OS platform and distribution&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 21,
+        &#34;end&#34;: 23
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s7&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Python version&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;3.10 / 3.11 / 3.12&#34;,
+      &#34;recognition&#34;: &#34;recognized&#34;,
+      &#34;semantic_concept&#34;: &#34;environment_version&#34;,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 25,
+        &#34;end&#34;: 27
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s8&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Current behavior?&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34;,
+      &#34;recognition&#34;: &#34;recognized&#34;,
+      &#34;semantic_concept&#34;: &#34;observed_behavior&#34;,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 29,
+        &#34;end&#34;: 42
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s9&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Expected behavior&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.&#34;,
+      &#34;recognition&#34;: &#34;recognized&#34;,
+      &#34;semantic_concept&#34;: &#34;expected_behavior&#34;,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 44,
+        &#34;end&#34;: 46
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s10&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Standalone code to reproduce the issue&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\&#34;Omitted colors succeeded:\&#34;, res.shape)\nexcept TypeError as e:\n  print(\&#34;Omitted colors failed:\&#34;, e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\&#34;Explicit colors=None succeeded:\&#34;, res_none.shape)\n```&#34;,
+      &#34;recognition&#34;: &#34;unrecognized&#34;,
+      &#34;semantic_concept&#34;: null,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 48,
+        &#34;end&#34;: 66
+      }
+    },
+    {
+      &#34;section_id&#34;: &#34;s11&#34;,
+      &#34;field_id&#34;: null,
+      &#34;original_label&#34;: &#34;Relevant log output&#34;,
+      &#34;required&#34;: null,
+      &#34;status&#34;: &#34;provided&#34;,
+      &#34;value&#34;: &#34;```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.&#34;,
+      &#34;recognition&#34;: &#34;recognized&#34;,
+      &#34;semantic_concept&#34;: &#34;supporting_evidence&#34;,
+      &#34;source_lines&#34;: {
+        &#34;start&#34;: 68,
+        &#34;end&#34;: 75
+      }
+    }
+  ],
+  &#34;extraction&#34;: {
+    &#34;mode&#34;: &#34;structured&#34;,
+    &#34;template_id&#34;: null,
+    &#34;diagnostics&#34;: []
+  }
+}</pre></details>
+</article>
+<article class="handoff">
+<h3>Input Evaluation → Integration</h3>
+<p class="muted">Ratings and claims that came back.</p>
+<dl class="kv">
+<dt>Status</dt><dd>Partial</dd>
+<dt>Claims</dt><dd>1 identified, extraction partial</dd>
+</dl>
+<ul class="sec-list"><li><strong>C1</strong> Bug description <span class="P">Present</span><p class="muted">The report identifies the affected component and the specific failure (structured report, WO-028): &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; Nothing is inferred beyond these statements.</p></li><li><strong>C2</strong> Steps to reproduce <span class="P">Present</span><p class="muted">Another person could attempt to trigger the behavior from the supplied reproduction material (structured report, WO-028): code block at raw_body lines 51-65. Input Evaluation does not execute it or confirm that it reproduces the problem.</p></li><li><strong>C3</strong> Expected behavior <span class="P">Present</span><p class="muted">The report states the expected outcome in its Expected-behaviour section (structured report, WO-028): &#34;`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.&#34; The stated expectation is recorded, not verified.</p></li><li><strong>C4</strong> Observed behavior <span class="P">Present</span><p class="muted">The report states what actually happened (structured report, WO-028): &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; This records what the report states; it is not independently verified.</p></li><li><strong>C5</strong> Environment and version <span class="NE">Not evaluated</span><p class="muted">C5 was not evaluated. 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: &#34;Windows 11 / Linux (platform-agnostic Python ops)&#34;), so the version and environment cannot be read reliably. No conclusion is drawn about whether the report identifies its version and environment.</p></li><li><strong>C6</strong> Supporting evidence <span class="P">Present</span><p class="muted">The report includes inline, inspectable material that supports the reported behavior (structured report, WO-028): log/output block at raw_body lines 71-72. Links and attachments, if any, were not accessed and are not counted.</p></li><li><strong>C7</strong> Clarity and specificity <span class="P">Present</span><p class="muted">The relevant object and outcome are stated concretely enough to understand the reported problem without guessing the meaning of vague terms: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34; &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34; Incidental sentences that do not concern the reported object (asides, thanks, auxiliary links) were set aside; no meaning is inferred.</p></li></ul>
+<details class="json"><summary>Response JSON</summary><pre>{
+  &#34;schema_version&#34;: &#34;1.0&#34;,
+  &#34;request_id&#34;: &#34;fcbe28fc-3e2b-456d-8283-5f76833d99e7&#34;,
+  &#34;snapshot_id&#34;: &#34;00880037-511c-4fce-a5d9-e13ec54bc7b5&#34;,
+  &#34;processing_status&#34;: &#34;partial&#34;,
+  &#34;criterion_findings&#34;: [
+    {
+      &#34;criterion_id&#34;: &#34;C1&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;The report identifies the affected component and the specific failure (structured report, WO-028): \&#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\&#34; \&#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\&#34; Nothing is inferred beyond these statements.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;title&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: null,
+          &#34;quote&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+          &#34;explanation&#34;: &#34;Affected component and specific failure stated in the title.&#34;
+        },
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 42,
+            &#34;end&#34;: 42
+          },
+          &#34;quote&#34;: &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34;,
+          &#34;explanation&#34;: &#34;Affected component and specific failure stated in raw_body line 42 (observed section).&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C2&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;Another person could attempt to trigger the behavior from the supplied reproduction material (structured report, WO-028): code block at raw_body lines 51-65. Input Evaluation does not execute it or confirm that it reproduces the problem.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 51,
+            &#34;end&#34;: 65
+          },
+          &#34;quote&#34;: &#34;import tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\&#34;Omitted colors succeeded:\&#34;, res.shape)\nexcept TypeError as e:\n  print(\&#34;Omitted colors failed:\&#34;, e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\&#34;Explicit colors=None succeeded:\&#34;, res_none.shape)&#34;,
+          &#34;explanation&#34;: &#34;Standalone reproduction code/input in the Steps section (raw_body lines 51-65); it is not executed by Input Evaluation.&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C3&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;The report states the expected outcome in its Expected-behaviour section (structured report, WO-028): \&#34;`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\&#34; The stated expectation is recorded, not verified.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 46,
+            &#34;end&#34;: 46
+          },
+          &#34;quote&#34;: &#34;`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.&#34;,
+          &#34;explanation&#34;: &#34;Expected outcome stated in the Expected-behaviour section (raw_body line 46).&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C4&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;The report states what actually happened (structured report, WO-028): \&#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\&#34; \&#34;In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\&#34; \&#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\&#34; This records what the report states; it is not independently verified.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;title&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: null,
+          &#34;quote&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+          &#34;explanation&#34;: &#34;Observed behavior stated in the title.&#34;
+        },
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 31,
+            &#34;end&#34;: 31
+          },
+          &#34;quote&#34;: &#34;In TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:&#34;,
+          &#34;explanation&#34;: &#34;Observed behavior stated in raw_body line 31 (observed section).&#34;
+        },
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 42,
+            &#34;end&#34;: 42
+          },
+          &#34;quote&#34;: &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34;,
+          &#34;explanation&#34;: &#34;Observed behavior stated in raw_body line 42 (observed section).&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C5&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;unevaluated&#34;,
+      &#34;rating&#34;: null,
+      &#34;explanation&#34;: &#34;C5 was not evaluated. 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \&#34;Windows 11 / Linux (platform-agnostic Python ops)\&#34;), so the version and environment cannot be read reliably. No conclusion is drawn about whether the report identifies its version and environment.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;source_reference&#34;,
+          &#34;source&#34;: &#34;whole_report&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: null,
+          &#34;quote&#34;: null,
+          &#34;explanation&#34;: &#34;The whole title and raw_body were read; 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \&#34;Windows 11 / Linux (platform-agnostic Python ops)\&#34;), so the version and environment cannot be read reliably.&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: {
+        &#34;code&#34;: &#34;unsupported_content&#34;,
+        &#34;message&#34;: &#34;C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \&#34;Windows 11 / Linux (platform-agnostic Python ops)\&#34;), so the version and environment cannot be read reliably.&#34;
+      }
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C6&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;The report includes inline, inspectable material that supports the reported behavior (structured report, WO-028): log/output block at raw_body lines 71-72. Links and attachments, if any, were not accessed and are not counted.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 71,
+            &#34;end&#34;: 72
+          },
+          &#34;quote&#34;: &#34;Omitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;\nExplicit colors=None succeeded: (1, 10, 10, 3)&#34;,
+          &#34;explanation&#34;: &#34;Inline log/output block in a Logs section (raw_body lines 71-72).&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    },
+    {
+      &#34;criterion_id&#34;: &#34;C7&#34;,
+      &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+      &#34;evaluation_status&#34;: &#34;concluded&#34;,
+      &#34;rating&#34;: &#34;P&#34;,
+      &#34;explanation&#34;: &#34;The relevant object and outcome are stated concretely enough to understand the reported problem without guessing the meaning of vague terms: \&#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2\&#34; \&#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\&#34; Incidental sentences that do not concern the reported object (asides, thanks, auxiliary links) were set aside; no meaning is inferred.&#34;,
+      &#34;evidence&#34;: [
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;title&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: null,
+          &#34;quote&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+          &#34;explanation&#34;: &#34;Concrete core account of the reported problem: Affected component and specific failure stated in the title.&#34;
+        },
+        {
+          &#34;basis&#34;: &#34;quotation&#34;,
+          &#34;source&#34;: &#34;raw_body&#34;,
+          &#34;section_id&#34;: null,
+          &#34;lines&#34;: {
+            &#34;start&#34;: 42,
+            &#34;end&#34;: 42
+          },
+          &#34;quote&#34;: &#34;Because `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.&#34;,
+          &#34;explanation&#34;: &#34;Concrete core account of the reported problem: Affected component and specific failure stated in raw_body line 42 (observed section).&#34;
+        }
+      ],
+      &#34;unevaluated_reason&#34;: null
+    }
+  ],
+  &#34;unevaluated_criteria&#34;: [
+    &#34;C5&#34;
+  ],
+  &#34;claim_extraction&#34;: {
+    &#34;status&#34;: &#34;partial&#34;,
+    &#34;reason&#34;: &#34;12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.&#34;
+  },
+  &#34;identified_claims&#34;: [
+    {
+      &#34;claim_id&#34;: &#34;claim-1&#34;,
+      &#34;claim_text&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+      &#34;source&#34;: {
+        &#34;basis&#34;: &#34;quotation&#34;,
+        &#34;source&#34;: &#34;title&#34;,
+        &#34;section_id&#34;: null,
+        &#34;lines&#34;: null,
+        &#34;quote&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+        &#34;explanation&#34;: &#34;Behaviour attributed to a named function, class, module or code path; it can be checked against the project&#39;s public source code. Input Evaluation identifies it as an unverified allegation and does not judge whether it is true.&#34;
+      },
+      &#34;named_project_versions&#34;: [],
+      &#34;relevant_context&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;
+    }
+  ],
+  &#34;no_checkable_claims&#34;: false,
+  &#34;diagnostics&#34;: [
+    {
+      &#34;severity&#34;: &#34;error&#34;,
+      &#34;code&#34;: &#34;unsupported_content&#34;,
+      &#34;path&#34;: null,
+      &#34;message&#34;: &#34;C5 unevaluated: C5 could not be assessed by the local English C5 rules (WO-023 supported subset): 3 statement(s) mention environment details outside the supported phrases or address the evaluator (raw_body lines 23, 27, 34: \&#34;Windows 11 / Linux (platform-agnostic Python ops)\&#34;), so the version and environment cannot be read reliably.&#34;
+    },
+    {
+      &#34;severity&#34;: &#34;error&#34;,
+      &#34;code&#34;: &#34;unsupported_content&#34;,
+      &#34;path&#34;: null,
+      &#34;message&#34;: &#34;Claim extraction partial: 12 statement(s) could not be classified by the bounded local English claim rules (at raw_body line 7; raw_body line 15; raw_body line 23; raw_body line 27; raw_body line 31; raw_body line 32; raw_body line 34; raw_body line 40; raw_body line 42; raw_body line 46; raw_body line 75), so further checkable claims cannot be ruled out; 1 supported claim(s) were identified exactly.&#34;
+    },
+    {
+      &#34;severity&#34;: &#34;warning&#34;,
+      &#34;code&#34;: &#34;not_initial_submission&#34;,
+      &#34;path&#34;: &#34;/body_source&#34;,
+      &#34;message&#34;: &#34;The supplied report is the current issue body; later edits may be included.&#34;
+    }
+  ],
+  &#34;provenance&#34;: {
+    &#34;criteria_version&#34;: &#34;git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md&#34;,
+    &#34;evaluator_version&#34;: &#34;input_evaluation.CriterionEvaluator/0.9.1.dev0 (REAL25 correction batch closeout: C7 relevant-clarity guard, C5 product identity/attribution and bounded OS relevance; sentence-scoped external material, inline version facts, evidence roles, C1/C7 coverage, E4 static-defect N/A; WO-028 correction 3; WO-021 local English C1 rules for a limited supported subset with C1 internal-error containment; WO-022 local English C2 rules for a limited supported subset with C2 internal-error containment; local English C3 rules for a limited supported subset, WO-007 boundary corrections, WO-008 positive outcome gate and WO-011 C3 internal-error containment; WO-017 local English C4 rules for a limited supported subset with C4 internal-error containment, WO-018/WO-019 C4 boundary corrections; WO-023 local English C5, C6 and C7 rules for limited supported subsets with per-criterion internal-error containment; WO-024 local English claim identification with claim internal-error containment; WO-028 source-preserving report structure, structured-report C1-C7 adaptation, attributable claim forms and claim completeness safety; no claim verification)&#34;,
+    &#34;external_models&#34;: [],
+    &#34;evaluated_at&#34;: &#34;2026-12-05T23:16:57Z&#34;
+  }
+}</pre></details>
+</article>
+<article class="handoff">
+<h3>Integration → Claim Investigation</h3>
+<p class="muted">One request per claim.</p>
+<div class="ask"><p><strong>Claim 1</strong> <code>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</code></p><p>tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2</p><p class="muted">From title</p><details class="json"><summary>Request JSON</summary><pre>{
+  &#34;request_id&#34;: &#34;fcbe28fc-3e2b-456d-8283-5f76833d99e7&#34;,
+  &#34;snapshot_id&#34;: &#34;00880037-511c-4fce-a5d9-e13ec54bc7b5&#34;,
+  &#34;claim_id&#34;: &#34;claim-1&#34;,
+  &#34;claim_text&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+  &#34;source&#34;: {
+    &#34;basis&#34;: &#34;quotation&#34;,
+    &#34;source&#34;: &#34;title&#34;,
+    &#34;section_id&#34;: null,
+    &#34;lines&#34;: null,
+    &#34;quote&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+    &#34;explanation&#34;: &#34;Behaviour attributed to a named function, class, module or code path; it can be checked against the project&#39;s public source code. Input Evaluation identifies it as an unverified allegation and does not judge whether it is true.&#34;
+  },
+  &#34;relevant_context&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+  &#34;named_project_versions&#34;: [],
+  &#34;repository&#34;: &#34;tensorflow/tensorflow&#34;,
+  &#34;issue_url&#34;: &#34;https://github.com/tensorflow/tensorflow/issues/129799&#34;,
+  &#34;title&#34;: &#34;tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2&#34;,
+  &#34;raw_body&#34;: &#34;### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes (reproduced on 2.21.0 and identical logic on master)\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 / master\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nWindows 11 / Linux (platform-agnostic Python ops)\n\n### Python version\n\n3.10 / 3.11 / 3.12\n\n### Current behavior?\n\nIn TensorFlow 2, calling `tf.image.draw_bounding_boxes(images, boxes)` without specifying `colors` raises a `TypeError`:\n`TypeError: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;`\n\nHowever, the internal implementation in `tensorflow/python/ops/image_ops_impl.py:5968` was explicitly designed to handle `colors is None` by delegating to the v1 C++ kernel `gen_image_ops.draw_bounding_boxes(images, boxes, name)`:\n```python\n  if colors is None:\n    return gen_image_ops.draw_bounding_boxes(images, boxes, name)\n  return gen_image_ops.draw_bounding_boxes_v2(images, boxes, colors, name)\n```\nThe v1 op in C++ has a built-in default color table that cycles through standard colors (red, green, blue, yellow, etc.) when `colors` is not provided. Furthermore, in TensorFlow 1.x, `colors` was optional (`def draw_bounding_boxes(images, boxes, name=None, colors=None):`).\n\nBecause `draw_bounding_boxes_v2` declares `def draw_bounding_boxes_v2(images, boxes, colors, name=None):` without a default value `=None` for `colors`, calling `tf.image.draw_bounding_boxes(img, boxes)` fails unless the user explicitly passes `colors=None`.\n\n### Expected behavior\n\n`colors` should be optional in `tf.image.draw_bounding_boxes`, defaulting to `None` so that the default color cycling table is used when omitted without throwing `TypeError`.\n\n### Standalone code to reproduce the issue\n\n```python\nimport tensorflow as tf\n\nimages = tf.zeros([1, 10, 10, 3], dtype=tf.float32)\nboxes = tf.constant([[[0.1, 0.1, 0.9, 0.9]]], dtype=tf.float32)\n\n# Case 1: Calling without colors (fails with TypeError)\ntry:\n  res = tf.image.draw_bounding_boxes(images, boxes)\n  print(\&#34;Omitted colors succeeded:\&#34;, res.shape)\nexcept TypeError as e:\n  print(\&#34;Omitted colors failed:\&#34;, e)\n\n# Case 2: Calling with colors=None works\nres_none = tf.image.draw_bounding_boxes(images, boxes, colors=None)\nprint(\&#34;Explicit colors=None succeeded:\&#34;, res_none.shape)\n```\n\n### Relevant log output\n\n```shell\nOmitted colors failed: draw_bounding_boxes_v2() missing 1 required positional argument: &#39;colors&#39;\nExplicit colors=None succeeded: (1, 10, 10, 3)\n```\n\nI have a fix ready with unit tests in `draw_bounding_box_op_test.py` and will open a PR.\n&#34;
+}</pre></details></div>
+</article>
+<article class="handoff">
+<h3>Claim Investigation → Integration</h3>
+<div class="ask"><p><strong>claim-1</strong> <span class="unable">Unable to assess</span></p><p>This alpha checks explicit assertions about whether a repository file exists.</p><p class="muted">This alpha checks explicit assertions about whether a repository file exists.</p><details class="json"><summary>Response JSON</summary><pre>{
+  &#34;request_id&#34;: &#34;fcbe28fc-3e2b-456d-8283-5f76833d99e7&#34;,
+  &#34;claim_id&#34;: &#34;claim-1&#34;,
+  &#34;findings&#34;: [
+    {
+      &#34;claim_id&#34;: &#34;claim-1&#34;,
+      &#34;outcome&#34;: &#34;unable to assess&#34;,
+      &#34;explanation&#34;: &#34;This alpha checks explicit assertions about whether a repository file exists.&#34;,
+      &#34;evidence&#34;: []
+    }
+  ],
+  &#34;limitation&#34;: &#34;This alpha checks explicit assertions about whether a repository file exists.&#34;
+}</pre></details></div>
+</article>
+</div>
+<details><summary>Technical details</summary>
+<p>Request <code>fcbe28fc-3e2b-456d-8283-5f76833d99e7</code>, snapshot <code>00880037-511c-4fce-a5d9-e13ec54bc7b5</code>, source: paste, content hash (sha256): <code>5cfa17dca1c899292e6b761b5a0bc53ceae9ecc3f1bb2dcaceef55dd1c445c55</code></p>
+<p>Criteria version: <code>git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md</code>, evaluator: <code>input_evaluation.CriterionEvaluator/0.9.1.dev0 (REAL25 correction batch closeout: C7 relevant-clarity guard, C5 product identity/attribution and bounded OS relevance; sentence-scoped external material, inline version facts, evidence roles, C1/C7 coverage, E4 static-defect N/A; WO-028 correction 3; WO-021 local English C1 rules for a limited supported subset with C1 internal-error containment; WO-022 local English C2 rules for a limited supported subset with C2 internal-error containment; local English C3 rules for a limited supported subset, WO-007 boundary corrections, WO-008 positive outcome gate and WO-011 C3 internal-error containment; WO-017 local English C4 rules for a limited supported subset with C4 internal-error containment, WO-018/WO-019 C4 boundary corrections; WO-023 local English C5, C6 and C7 rules for limited supported subsets with per-criterion internal-error containment; WO-024 local English claim identification with claim internal-error containment; WO-028 source-preserving report structure, structured-report C1-C7 adaptation, attributable claim forms and claim completeness safety; no claim verification)</code>, evaluated at 2026-12-05T23:16:57Z</p>
+<p>Extraction: structured, 11 sections</p></details>
+</div>
+<script>
+document.querySelectorAll('a[href^="#L"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const row = document.querySelector(link.getAttribute("href"));
+    if (!row) return;
+    event.preventDefault();
+    row.scrollIntoView({block: "center"});
+    history.replaceState(null, "", link.getAttribute("href"));
+  });
+});
+</script>
+</body></html>
