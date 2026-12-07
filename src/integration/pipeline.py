@@ -1,11 +1,9 @@
 """The whole Integration flow, in memory, for one report."""
 from typing import Optional
 
-from . import assemble, intake, route
+from . import assemble, intake, route, subsystems
 from .interfaces import ClaimInvestigator, InputEvaluator
 from .models import IEResult, MaintainerOutput
-from claim_investigation.placeholder import PlaceholderClaimInvestigator
-from input_evaluation.placeholder import PlaceholderInputEvaluator
 
 
 def run(text: str, source: str, repo_url: Optional[str] = None,
@@ -14,9 +12,10 @@ def run(text: str, source: str, repo_url: Optional[str] = None,
         investigator: Optional[ClaimInvestigator] = None, **meta) -> MaintainerOutput:
     """receive (INT-1) -> structure + check (INT-2) -> IE (INT-3) -> CI per claim (INT-4) -> output (INT-5..8).
     meta: issue_number, labels, created_at, updated_at (GitHub). Raises PreparationError or InputEvaluationError;
-    a Claim Investigation failure goes to could_not_check instead."""
-    evaluator = evaluator or PlaceholderInputEvaluator()
-    investigator = investigator or PlaceholderClaimInvestigator()
+    a Claim Investigation failure goes to could_not_check instead.
+    Without evaluator/investigator, integration.subsystems picks them (placeholders unless BUGS26_IE/BUGS26_CI=real)."""
+    evaluator = evaluator or subsystems.default_evaluator()
+    investigator = investigator or subsystems.default_investigator()
     raw = intake.receive(text, source, repo_url, title, issue_url, **meta)
     structured = intake.structure(raw)
     intake.verify_structured(raw, structured)

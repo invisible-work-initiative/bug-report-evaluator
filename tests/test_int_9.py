@@ -56,7 +56,7 @@ def test_two_submissions_share_no_identifier(good):
 def test_runner_turns_access_log_off(monkeypatch):
     seen = {}
     monkeypatch.setattr(runner.uvicorn, "run", lambda *a, **kw: seen.update(kw))
-    runner.main()
+    runner.main([])
     assert seen["access_log"] is False
 
 

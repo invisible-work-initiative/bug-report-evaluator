@@ -8,7 +8,7 @@ Run `python tests/int_requirements_table.py` for the results as a table.
 import pytest
 from fastapi.testclient import TestClient
 
-from integration import github, intake, pipeline
+from integration import github, intake, pipeline, subsystems
 from integration.models import (CIEvidence, CIFinding, CIResult, IEClaim, IEClaimExtraction, IEEvidence, IEFinding,
                                 IELines, IEProvenance, IEResult)
 from integration.web import app
@@ -75,8 +75,8 @@ class StandInCI:
 def system(monkeypatch):
     """The demo report as a GitHub issue, and the stand-ins plugged into the pipeline the web page uses."""
     ie, ci = StandInIE(), StandInCI()
-    monkeypatch.setattr(pipeline, "PlaceholderInputEvaluator", lambda: ie)
-    monkeypatch.setattr(pipeline, "PlaceholderClaimInvestigator", lambda: ci)
+    monkeypatch.setattr(subsystems, "default_evaluator", lambda: ie)
+    monkeypatch.setattr(subsystems, "default_investigator", lambda: ci)
     monkeypatch.setattr(github, "_http_get", lambda url: {
         "title": "vault_lookup returns an empty secret", "body": sample(DEMO), "html_url": ISSUE_URL,
         "number": 42, "labels": [{"name": "bug"}], "created_at": "2026-12-01T10:00:00Z",
