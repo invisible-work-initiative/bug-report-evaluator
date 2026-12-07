@@ -2,9 +2,9 @@
 
 A small, in-memory prototype of the **Integration** subsystem of the bug report evaluator. It takes a bug report (pasted, uploaded as `.md`/`.txt`, or fetched from a public GitHub issue URL), preserves and structures it, runs Input Evaluation, sends each identified claim to Claim Investigation, and returns the combined results to the maintainer as an HTML page or JSON.
 
-Input Evaluation (IE) and Claim Investigation (CI) belong to other teams. Here they are **placeholders** behind small interfaces so the real code can be dropped in. Their data formats are the other teams' drafts, not ours: the `IE...` classes in `integration/models.py` follow the IE draft v1, the `CI...` classes follow the CI draft 0.2 (provisional). Integration's own classes are `RawReport`, `StructuredReport`, `CIRequest` (proposed) and `MaintainerOutput`.
+Input Evaluation (IE) and Claim Investigation (CI) belong to other teams. Their real code is now in this repository (`CriterionEvaluator`, `Gate2ClaimInvestigator`), behind small interfaces; the **placeholders stay the default** and the real subsystems are switched on by configuration (see [Choosing the subsystems](#choosing-the-subsystems)). Their data formats are the other teams' drafts, not ours: the `IE...` classes in `integration/models.py` follow the IE draft v1, the `CI...` classes follow the CI draft 0.2 (provisional). Integration's own classes are `RawReport`, `StructuredReport`, `CIRequest` (proposed) and `MaintainerOutput`.
 
-No database, no LLM. The only network call is the optional GitHub issue fetch (stdlib `urllib`). Nothing is written to disk or logged.
+No database. With the default placeholders, the only network call is the optional GitHub issue fetch (stdlib `urllib`). The real Claim Investigation runs in replay mode (no model call); for an explicit versioned file claim it may read public GitHub metadata. Nothing is written to disk or logged.
 
 ## Layout
 
@@ -22,11 +22,16 @@ src/
     github.py           fetch one GitHub issue by URL
     web.py, templates/  the maintainer page and JSON API (INT-1, INT-6)
     __main__.py         `python -m integration` starts the server
+    subsystems.py       picks placeholder or real IE/CI (BUGS26_IE, BUGS26_CI)
   input_evaluation/
-    placeholder.py      stands in for Input Evaluation until that team's code arrives
+    evaluator.py        the real Input Evaluation (CriterionEvaluator), IE team
+    placeholder.py      Integration's stand-in, still the default
   claim_investigation/
-    placeholder.py      stands in for Claim Investigation; investigates nothing
+    gate2.py, alpha.py  the real Claim Investigation (Gate2ClaimInvestigator), CI team
+    placeholder.py      Integration's stand-in, still the default; investigates nothing
+  ie_demo/              the IE team's local demo app
 tests/                  test_int_N.py checks requirement INT-N; *_agreement.py check the interface agreements
+  system/               system tests: the real IE, Integration and real CI as one system, offline
 samples/                example bug reports to try by hand and used by the tests
 ```
 
@@ -41,6 +46,7 @@ source .venv/bin/activate           # macOS / Linux
 python -m pip install -e ".[dev]"
 python -m pytest
 python -m integration                # http://127.0.0.1:8000/  (access log is off, INT-9)
+python -m integration --ie real --ci real   # the whole system with the real subsystems
 ```
 
 Paste a report, upload one from `samples/`, or give a GitHub issue URL (exactly one source). `samples/issue-form-report.md` is a synthetic issue-form style report that works offline and shows the claims table with Claim Investigation rows. JSON is also available (on Windows use `curl.exe`, plain `curl` is a PowerShell alias):
@@ -79,12 +85,36 @@ paste / .md,.txt upload / GitHub issue URL                 integration/web.py (+
 
 **Transport:** in-process Python calls, provisional pending the IE transport decision (2026-11-24). No timeout is defined.
 
+## Choosing the subsystems
+
+The placeholders are the default. Each subsystem is chosen on its own, by environment variable or on the command line:
+
+| Setting | Values | Default |
+|---|---|---|
+| `BUGS26_IE` / `--ie` | `placeholder`, `real` (`CriterionEvaluator`) | `placeholder` |
+| `BUGS26_CI` / `--ci` | `placeholder`, `real` (`Gate2ClaimInvestigator`, replay mode) | `placeholder` |
+
+An unknown value stops the server at start. Passing `evaluator=` or `investigator=` to `pipeline.run` always wins. The result page says which subsystems are placeholders.
+
+**Known gap (gate 2):** the real IE identifies claims only as "Version X supports ..." and "The file at P says ...", while the real CI decides only "The file `P` exists." at one named version (plus two recorded cases). With both real subsystems every claim therefore ends as `unable to assess`, with CI's reason. `tests/system/test_known_gaps.py` records this as a strict expected failure; `tests/system/test_ci_outcomes.py` shows all four outcomes reaching the maintainer when the claim is in a form CI decides.
+
+## System tests
+
+`python -m pytest tests/system` runs the real IE, Integration and the real CI together, with outgoing network connections refused and recorded:
+
+| File | Checks |
+|---|---|
+| `test_selection.py` | placeholder default, per-subsystem choice by env/CLI, injection, page note |
+| `test_end_to_end.py` | every sample report end to end: complete result, IDs across both interfaces, no claim lost, claims passed verbatim, reproducible, JSON round trip, CI and IE failures contained, web API/page; TensorFlow #129799 matches the CI team's recorded run |
+| `test_ci_outcomes.py` | supported, unsupported, partially supported and unable to assess reach the maintainer (API and page) |
+| `test_known_gaps.py` | the IE/CI claim-form gap above, as strict expected failures |
+
 ## Plugging in your subsystem
 
 1. Implement `InputEvaluator` or `ClaimInvestigator` from `src/integration/interfaces.py` (one method each).
 2. Take and return the models from `integration/models.py` (the `IE...` or `CI...` classes; unknown fields are rejected).
 3. Try it: `pipeline.run(text, "paste", evaluator=MyIE(), investigator=MyCI())`.
-4. Make it the default by changing the two defaults in `integration/pipeline.py`.
+4. Make it selectable in `integration/subsystems.py` (as `real` is for IE and CI), and add it to `tests/system/`.
 5. Run `pytest`. The interface agreements in `documentation/interfaces/` list the tests to re-run against your code.
 
 **Could not check (R4):** IE `unevaluated_criteria` with reasons, `U` ratings, a non-`completed` processing status, an incomplete claim extraction with its reason, IE error diagnostics, CI `partially supported` and `unable to assess` and limitations, and Integration-level failures (skipped or failed CI calls). The maintainer page shows them in one list.
@@ -123,6 +153,7 @@ The IDs below come from the team's SYSEN 5100 design compendium (HW7), which is 
 
 ## Placeholders / not done
 
+- The placeholders below are the default until the team decides to switch (see [Choosing the subsystems](#choosing-the-subsystems)).
 - `src/input_evaluation/placeholder.py`: rates a criterion `P` (with a quotation) when a section for it has content, and otherwise leaves it unevaluated (`unsupported_content`): a missing heading does not mean missing information, so it never says `M`. C6 and C7 are always unevaluated (`dependency_unavailable`), so the status is `partial`. It finds claims by regex and pins the criteria version `git:b1820e5:documentation/bug-report-quality-criteria.md`. Its findings are labelled `[PLACEHOLDER ...]`, and the page says Input Evaluation is a placeholder.
 - `src/claim_investigation/placeholder.py`: raises "Claim Investigation not connected" and invents no outcome, so every claim is listed under Could not check as not investigated. The page says Claim Investigation is a placeholder.
 - `intake.structure` is rule-based and will miss unusual formats; unmatched headings stay visible as `unrecognized` sections, nothing is guessed.

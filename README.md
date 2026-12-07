@@ -4,6 +4,20 @@ An automated quality checker for incoming bug reports on open source projects, b
 
 Start with the [statement of work](https://invisible-work-initiative.github.io/projects/ai-and-open-source-bug-reports/) for what the system must do and how the course works. This page covers how our team works day to day.
 
+## Whole system: run it from source
+
+Input Evaluation, Integration and Claim Investigation run together in one process. Details: [PROTOTYPE.md](PROTOTYPE.md).
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m integration --ie real --ci real             # http://127.0.0.1:8000/ ; without the flags: placeholders
+python -m pytest                                      # all tests; python -m pytest tests/system for the system tests
+```
+
+The placeholders stay the default. With the real subsystems, every claim the real IE finds is currently shown as
+*unable to assess*: the IE and CI claim forms do not overlap yet ([known gap](PROTOTYPE.md#choosing-the-subsystems)).
+
 ## Input Evaluation local demo: run it from source
 
 A runnable Input Evaluation draft: the real evaluator, with Claim Investigation still a placeholder. It is an IE-only
@@ -47,6 +61,8 @@ Known limits:
 ## Documents
 
 - [Input Evaluation requirements and verification](documentation/requirements/README.md#input-evaluation)
+- [Claim Investigation requirements and interface agreement](documentation/requirements/README.md#claim-investigation)
+- [Integration prototype, system tests and subsystem selection](PROTOTYPE.md)
 
 Where a new document goes: [where to put documents](documentation/README.md).
 

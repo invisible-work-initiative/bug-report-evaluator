@@ -1,7 +1,7 @@
 # Claim Investigation
 
-Owners: Boyu and Qinyue. Inject `Gate2ClaimInvestigator()` into
-`integration.pipeline.run` to enable the standalone alpha. From the source
+Owners: Boyu and Qinyue. Select it with `BUGS26_CI=real` or `python -m integration --ci real`, or inject
+`Gate2ClaimInvestigator()` into `integration.pipeline.run`. From the source
 checkout run `python run_gate2_review.py output` for the bundled real issue
 snapshot and the rendered maintainer report. The original IE-only demo
 retains its explicitly labelled placeholder.
