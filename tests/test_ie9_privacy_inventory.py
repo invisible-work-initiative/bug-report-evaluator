@@ -192,14 +192,14 @@ def _static_inventory():
             elif isinstance(n, ast.Nonlocal):  # rebinding inside an enclosing function call only (listed, inspected)
                 inv["nonlocal_statements"].append([p.name, n.lineno, list(n.names)])
         inv["imports"][p.name] = sorted(imps)
-    inv["non_python_files"] = sorted(str(x.relative_to(IE_DIR)) for x in IE_DIR.rglob("*")
+    inv["non_python_files"] = sorted(x.relative_to(IE_DIR).as_posix() for x in IE_DIR.rglob("*")
                                      if x.is_file() and "__pycache__" not in x.parts and x.suffix not in (".py", ".pyc"))
     # runtime resources = what the package declares as package data (WO-026 harness correction 4); every other
     # non-Python file is documentation and the runtime observation must show it is never opened
     pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
     inv["packaged_resources"] = sorted(pyproject["tool"]["setuptools"]["package-data"]["input_evaluation"])
     inv["documentation_files"] = sorted(set(inv["non_python_files"]) - set(inv["packaged_resources"]))
-    other = sorted(str(x.relative_to(IE_DIR)) for x in IE_DIR.rglob("*.py") if x.parent != IE_DIR)
+    other = sorted(x.relative_to(IE_DIR).as_posix() for x in IE_DIR.rglob("*.py") if x.parent != IE_DIR)
     inv["nested_python"] = other
     return inv
 
