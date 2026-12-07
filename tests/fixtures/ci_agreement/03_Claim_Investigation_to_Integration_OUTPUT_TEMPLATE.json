@@ -1,0 +1,19 @@
+{
+  "request_id": null,
+  "claim_id": null,
+  "findings": [
+    {
+      "claim_id": null,
+      "outcome": null,
+      "explanation": null,
+      "evidence": [
+        {
+          "type": null,
+          "reference": null,
+          "explanation": null
+        }
+      ]
+    }
+  ],
+  "limitation": null
+}

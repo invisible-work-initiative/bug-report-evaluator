@@ -1,0 +1,140 @@
+{
+  "fixture_id": "F-04",
+  "status": "proposed_pending_Julian_approval",
+  "scope": "Synthetic immutable IE2 mechanical traceability inputs; no historical-report or fetched-source claim.",
+  "records": [
+    {
+      "case_id": "body_lf_unicode",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-f04-body_lf_unicode",
+        "snapshot_id": "snap-f04-body_lf_unicode",
+        "repository": "example/editor",
+        "issue_number": 404,
+        "issue_url": "https://github.com/example/editor/issues/404",
+        "title": "Application closes after Export is clicked",
+        "raw_body": "## Observed behavior\nThe dialog displayed: Error Ω42: café export failed.\n## Expected behavior\nAfter Export, the application should remain open.\nThe résumé should be saved.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [
+          {
+            "section_id": "s1",
+            "field_id": null,
+            "original_label": "Observed behavior",
+            "required": null,
+            "status": "provided",
+            "value": "The dialog displayed: Error Ω42: café export failed.",
+            "recognition": "recognized",
+            "semantic_concept": "observed_behavior",
+            "source_lines": {
+              "start": 1,
+              "end": 2
+            }
+          },
+          {
+            "section_id": "s2",
+            "field_id": null,
+            "original_label": "Expected behavior",
+            "required": null,
+            "status": "provided",
+            "value": "After Export, the application should remain open.\nThe résumé should be saved.",
+            "recognition": "recognized",
+            "semantic_concept": "expected_behavior",
+            "source_lines": {
+              "start": 3,
+              "end": 5
+            }
+          }
+        ],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      }
+    },
+    {
+      "case_id": "body_crlf_unicode",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-f04-body_crlf_unicode",
+        "snapshot_id": "snap-f04-body_crlf_unicode",
+        "repository": "example/editor",
+        "issue_number": 404,
+        "issue_url": "https://github.com/example/editor/issues/404",
+        "title": "Application closes after Export is clicked",
+        "raw_body": "## Observed behavior\r\nThe dialog displayed: Error Ω42: café export failed.\r\n## Expected behavior\r\nAfter Export, the application should remain open.\r\nThe résumé should be saved.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [
+          {
+            "section_id": "s1",
+            "field_id": null,
+            "original_label": "Observed behavior",
+            "required": null,
+            "status": "provided",
+            "value": "The dialog displayed: Error Ω42: café export failed.",
+            "recognition": "recognized",
+            "semantic_concept": "observed_behavior",
+            "source_lines": {
+              "start": 1,
+              "end": 2
+            }
+          },
+          {
+            "section_id": "s2",
+            "field_id": null,
+            "original_label": "Expected behavior",
+            "required": null,
+            "status": "provided",
+            "value": "After Export, the application should remain open.\r\nThe résumé should be saved.",
+            "recognition": "recognized",
+            "semantic_concept": "expected_behavior",
+            "source_lines": {
+              "start": 3,
+              "end": 5
+            }
+          }
+        ],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      }
+    },
+    {
+      "case_id": "title_unicode",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "req-f04-title_unicode",
+        "snapshot_id": "snap-f04-title_unicode",
+        "repository": "example/editor",
+        "issue_number": 405,
+        "issue_url": "https://github.com/example/editor/issues/405",
+        "title": "The résumé should be saved.",
+        "raw_body": "The dialog displayed: Error Ω73: naïve résumé export failed.\nThe application closed immediately after the click.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      }
+    }
+  ]
+}

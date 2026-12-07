@@ -4,7 +4,67 @@ An automated quality checker for incoming bug reports on open source projects, b
 
 Start with the [statement of work](https://invisible-work-initiative.github.io/projects/ai-and-open-source-bug-reports/) for what the system must do and how the course works. This page covers how our team works day to day.
 
+## Whole system: run it from source
+
+Input Evaluation, Integration and Claim Investigation run together in one process. Details: [PROTOTYPE.md](PROTOTYPE.md).
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m integration --ie real --ci real             # http://127.0.0.1:8000/ ; without the flags: placeholders
+python -m pytest                                      # all tests; python -m pytest tests/system for the system tests
+```
+
+The placeholders stay the default. With the real subsystems, every claim the real IE finds is currently shown as
+*unable to assess*: the IE and CI claim forms do not overlap yet ([known gap](PROTOTYPE.md#choosing-the-subsystems)).
+Integration's claim bridge ([decision 0008](documentation/decisions/0008-integration-claim-bridge.md)) gets a verdict
+for file claims stated in CI's form. Demo: the **Demo: real file claim** and **Demo: fabricated file claim** buttons.
+
+## Input Evaluation local demo: run it from source
+
+A runnable Input Evaluation draft: the real evaluator, with Claim Investigation still a placeholder. It is an IE-only
+draft and does not change the team milestones below. Details: [src/input_evaluation/README.md](src/input_evaluation/README.md).
+
+1. Get the source: clone this repository and check out the delivered branch, or unpack the source archive.
+2. Use Python 3.10 or newer; the reference is CPython 3.11.5 from [python.org](https://www.python.org/downloads/).
+   Check with `python3 --version`.
+3. In the source folder run:
+
+   ```bash
+   python3 run_ie_demo.py        # e.g. python3.11 run_ie_demo.py to pick a specific interpreter
+   ```
+
+   The first run creates `.venv-ie-demo/` from the hashed lock `requirements/ie-demo.lock.txt`. It needs internet
+   access to PyPI and takes about a minute. Later runs reuse it and start in seconds. The browser opens
+   http://127.0.0.1:8010/, or the next free port if 8010 is busy.
+4. Click an example, then **Evaluate**. Expected outcomes
+   ([full table](src/input_evaluation/README.md#examples-buttons-on-the-start-page-files-in-srcie_demosamples)):
+   - **Synthetic: complete template**: completed; C1–C7 Present with quoted, linked lines; one claim marked Not
+     checked.
+   - **Real: tensorflow#129799 snapshot**: partial; C5 not evaluated, the other criteria Present; claim extraction
+     partial; the title is shown as one unchecked claim.
+   - **Synthetic: no checkable claim**: completed; no checkable claim, which is a defined outcome; C2, C3 and C6
+     Missing.
+5. **Stop:** press Ctrl+C in the terminal window. Closing the browser tab does not stop the demo.
+
+Run the tests with `python3 run_ie_demo.py --test`. Other options: `--setup`, `--recreate`, `--port N`, `--no-browser`.
+The script always uses the Python inside `.venv-ie-demo/`; no activation, Conda or existing `.venv` is needed.
+
+Tested on 2026-11-30 from a clean source copy: macOS 14.6 on Apple Silicon with CPython 3.11.5 (reference), 3.10.22
+and 3.13.5. Windows and Linux have not been tested yet.
+
+Known limits:
+
+- Claim Investigation is a placeholder: claims are listed, never checked.
+- Partial and not-evaluated results are normal on real reports.
+- Evaluation is bounded English rule-based logic, with no formal quality verification yet.
+- `packaging/macos/` holds an optional, unsigned macOS app recipe. It is not the supported route.
+
 ## Documents
+
+- [Input Evaluation requirements and verification](documentation/requirements/README.md#input-evaluation)
+- [Claim Investigation requirements and interface agreement](documentation/requirements/README.md#claim-investigation)
+- [Integration prototype, system tests and subsystem selection](PROTOTYPE.md)
 
 Where a new document goes: [where to put documents](documentation/README.md).
 

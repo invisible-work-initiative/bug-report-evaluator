@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "request_id": "req-f03-c3-missing-001",
+  "snapshot_id": "snap-f03-c3-missing-001",
+  "repository": "example/editor",
+  "issue_number": 241,
+  "issue_url": "https://github.com/example/editor/issues/241",
+  "title": "Application closes after Export is clicked",
+  "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.",
+  "body_source": "initial",
+  "labels": [
+    "bug"
+  ],
+  "created_at": "2026-11-21T05:00:00Z",
+  "updated_at": "2026-11-21T05:00:00Z",
+  "sections": [],
+  "extraction": {
+    "mode": "free_form",
+    "template_id": null,
+    "diagnostics": []
+  }
+}

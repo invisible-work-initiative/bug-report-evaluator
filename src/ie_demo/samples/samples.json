@@ -1,0 +1,26 @@
+[
+ {
+  "name": "synthetic-supported.md",
+  "label": "Synthetic: complete template",
+  "kind": "synthetic",
+  "title": "Export to PDF",
+  "provenance": "Synthetic WO-028 control text (tests/test_wo028_structured_criteria.py, FULL). Not a real report.",
+  "expect": "Several criteria Present with quoted evidence lines; one claim identified; Claim Investigation not checked (placeholder)."
+ },
+ {
+  "name": "real-tensorflow-129799.md",
+  "label": "Real: tensorflow#129799 snapshot",
+  "kind": "real",
+  "title": "tf.image.draw_bounding_boxes raises TypeError when colors argument is omitted in TF 2",
+  "provenance": "Public issue https://github.com/tensorflow/tensorflow/issues/129799 body as retrieved 2026-11-29 (WO-029 snapshot TD2, current body, not the initial submission). Shown as one example only; it does not establish real-world coverage.",
+  "expect": "Partial evaluation: some criteria Present, others honestly not evaluated; claim extraction partial with one exact claim (the title); claims not checked."
+ },
+ {
+  "name": "synthetic-no-claim.md",
+  "label": "Synthetic: no checkable claim",
+  "kind": "synthetic",
+  "title": "Editor closes",
+  "provenance": "Synthetic WO-028 control text (SCAFFOLD_ONLY). Not a real report.",
+  "expect": "Claim extraction completed with no checkable claim (a defined outcome, not a failure); some criteria Missing with an absence check."
+ }
+]

@@ -1,0 +1,240 @@
+{
+ "fixture": "C5_C7_INTEGRATION_EXPECTATIONS_v1",
+ "scope": "WO-023 fixed existing-input C5/C6/C7 expectations",
+ "status": "frozen_before_first_RED_under_APR-WO023-2026-11-23-01",
+ "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+ "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+ "accepted_Git_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "interpretation": "Expected labels/anchors are predeclared from the fixed E4 matrix (WO-023 revision 1) and the literal text, not from product output. P/U/N/A quote every listed anchor exactly (extra quotations allowed); M uses an explained whole-report absence_check; unevaluated uses unsupported_content with a whole-report source_reference. Ratings concern supplied report content only, not truth of the report or real reproduction.",
+ "integration_cases": [
+  {
+   "case_id": "F06",
+   "input_ref": "tests/fixtures/F-06_C3_INTERNAL_ERROR_CONTROL.json",
+   "input_sha256": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+   "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+   "expected_C1_C4_ratings": {
+    "C1": "P",
+    "C2": "P",
+    "C3": "P",
+    "C4": "P"
+   },
+   "expected_C5": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Version 4.0.2 and Ubuntu 24.04 are supplied for the desktop application."
+   },
+   "expected_C6": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "quote": "The dialog displayed: Error Q17: export process terminated."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Exact inline Q17 error supports the closure."
+   },
+   "expected_C7": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "quote": "I opened an existing document and clicked Export."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "quote": "The application closed immediately after the click."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 5,
+       "end": 5
+      },
+      "quote": "After Export, the application should remain open."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Named action, component, observed and expected outcome are clear."
+   }
+  },
+  {
+   "case_id": "core",
+   "input_ref": "C4_INTEGRATION_EXPECTATIONS_v3_C1_C2.json#core_C4_P",
+   "report_text_sha256": "f31011028ab439915bc70e6662b39af9aedab1e72595ec1ae2faac5f12bb43a0",
+   "expected_C1_C4_ratings": {
+    "C1": "P",
+    "C2": "M",
+    "C3": "M",
+    "C4": "P"
+   },
+   "expected_C5": {
+    "evaluation_status": "concluded",
+    "rating": "M",
+    "unevaluated_reason": null,
+    "evidence_basis": "absence_check",
+    "scope": "whole_report",
+    "anchors": [],
+    "anchor_rule": "all",
+    "independent_rationale": "A version-like token alone lacks platform/runtime context for an app-crash report."
+   },
+   "expected_C6": {
+    "evaluation_status": "concluded",
+    "rating": "M",
+    "unevaluated_reason": null,
+    "evidence_basis": "absence_check",
+    "scope": "whole_report",
+    "anchors": [],
+    "anchor_rule": "all",
+    "independent_rationale": "No inspectable supporting artifact beyond the symptom narrative."
+   },
+   "expected_C7": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "The export button crashes the app."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "The symptom is clearly worded despite missing procedural/expected details."
+   }
+  },
+  {
+   "case_id": "allconcluded",
+   "input_ref": "tests/fixtures/F-ALLCONCLUDED-01_CONTROL.json",
+   "input_sha256": "7ab45f13bdd2357f22c36e33fd65457bdbd0289df901900cc3922738d391822a",
+   "report_text_sha256": "cec074d56f467078483abcd4ca63113c3749d9ac407c408d9aeec967c03ccbf2",
+   "expected_C1_C4_ratings": {
+    "C1": "P",
+    "C2": "P",
+    "C3": "P",
+    "C4": "P"
+   },
+   "expected_C5": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "quote": "I launched the desktop editor with its default configuration and no extensions enabled."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Version/OS, default configuration and no extensions are supplied."
+   },
+   "expected_C6": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 5,
+       "end": 5
+      },
+      "quote": "The desktop editor displayed: Error Q17: export process terminated."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Exact inline Error Q17 text concerns the export termination."
+   },
+   "expected_C7": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "quote": "I launched the desktop editor with its default configuration and no extensions enabled."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "quote": "I opened a new document, typed hello, and clicked Export."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "quote": "The desktop editor closed immediately after the click."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 6,
+       "end": 6
+      },
+      "quote": "After Export, the desktop editor should remain open."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Named input, action, observed and expected outcome are clear."
+   }
+  }
+ ]
+}

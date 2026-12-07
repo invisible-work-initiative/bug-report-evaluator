@@ -1,0 +1,224 @@
+{
+  "scope": "WO028 same-phase root metadata-classifier correction3; known supported triggers plus unknown-value preservation",
+  "cases": [
+    {
+      "case_id": "trigger_1",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-1",
+        "snapshot_id": "wo028-c3-1",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nChoose Export.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "ef14185199a6318c5e921e9eceef706fc032d36fc54e61b501a93b50398172a2"
+    },
+    {
+      "case_id": "trigger_2",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-2",
+        "snapshot_id": "wo028-c3-2",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Description\nChoose Export.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "edd6e8579e393a864ead474a4a653ada98870e965f2ebdfea926e5439d3b64c3"
+    },
+    {
+      "case_id": "trigger_3",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-3",
+        "snapshot_id": "wo028-c3-3",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nTap Submit.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "8c47509229fe12399b9f89b4b7646d34515906dae4e9e512e4ec58265c183ee6"
+    },
+    {
+      "case_id": "trigger_4",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-4",
+        "snapshot_id": "wo028-c3-4",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Description\nTap Submit.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "b0ea8996cf298672778319c73fbeeaaad8ecf510c054dd1581ec3c13194f9e1e"
+    },
+    {
+      "case_id": "trigger_5",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-5",
+        "snapshot_id": "wo028-c3-5",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nDrag file.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "4d3c7fb1c2c5824b8ce1a815c554c81554e1ff41ca67fc3b6e4c2d4bacd268f7"
+    },
+    {
+      "case_id": "trigger_6",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-6",
+        "snapshot_id": "wo028-c3-6",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Description\nDrag file.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "target": "C2",
+      "allowed_status_rating": [
+        [
+          "concluded",
+          "P"
+        ]
+      ],
+      "rationale": "A complete already-supported trigger with its operand is present. Moving it under an environment heading cannot make it absent. Same exact body semantics and source evidence apply.",
+      "report_text_sha256": "8ec034f5e3c16fc00d47ff6632e15b7fb3421a4b4a20a2bdaf90b2ae0887fa01"
+    },
+    {
+      "case_id": "unknown_is_not_metadata",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo028-c3-unknown",
+        "snapshot_id": "wo028-c3-unknown",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nGlorp Zibble.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "unit_text": "Glorp Zibble.",
+      "expected_role": "description",
+      "rationale": "An arbitrary unrecognized word sequence is not positively established metadata. Lack of blacklist words is insufficient; keep it visible without guessing its meaning.",
+      "report_text_sha256": "b0d20f9bc482acfc03d65ab01020042caecbe4ae91c1f0d55b277af680128435"
+    }
+  ]
+}

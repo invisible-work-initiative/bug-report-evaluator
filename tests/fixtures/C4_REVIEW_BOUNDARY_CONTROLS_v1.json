@@ -1,0 +1,129 @@
+{
+  "status": "proposed_pending_Julian_approval",
+  "control_set": "C4_REVIEW_BOUNDARIES_v1",
+  "code_baseline": "cd10c8de0cd2349103b66db85f0d432f3e0bfbbb",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "cases": [
+    {
+      "case_id": "R1_vague_return_M",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "review-vague_wrong_result",
+        "snapshot_id": "review-vague_wrong_result",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nThe desktop editor returned a wrong result.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "352c627a6cd38116a42459b2f12cae703b1b687d5e9cbd7189f59a01c1e093e0",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "absence_check",
+        "source": "whole_report",
+        "section_id": null,
+        "lines": null,
+        "quote": null
+      },
+      "independent_rationale": "The only actual-result description is a wrong result, with no distinct returned value or symptom. E4 C4 explicitly treats wrong alone as insufficient. This is M, not P."
+    },
+    {
+      "case_id": "R2_action_with_output_abstains",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "review-numeric_output_in_action",
+        "snapshot_id": "review-numeric_output_in_action",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nI exported a zero-byte file.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "9afe47c39c4260c514e26cdd63eee60c4532f2507271a0869b5af6a9beea986d",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "source": "whole_report",
+        "section_id": null,
+        "lines": null,
+        "quote": null
+      },
+      "independent_rationale": "Exported a zero-byte file supplies a concrete output state, so Missing is false. Within the initial bounded local domain, decline unsupported action-tail semantics rather than invent M. This control does not require a new numeric-output P feature."
+    },
+    {
+      "case_id": "R3_example_error_abstains",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "review-example_error_text",
+        "snapshot_id": "review-example_error_text",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nError messages are examples only.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "cc2f460e88121f045cdb2169a6d99086e5138db4578c5e30aeeca7e2fc1c85db",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "source": "whole_report",
+        "section_id": null,
+        "lines": null,
+        "quote": null
+      },
+      "independent_rationale": "A statement about error-message examples is not an actual error event or captured output. It is outside the bounded literal-output forms; abstain rather than treating the prefix Error as proof of an observation."
+    }
+  ],
+  "variants": [
+    "original",
+    "CRLF body instead of LF",
+    "metadata-only request_id/snapshot_id/labels/timestamps changed; same title/body"
+  ],
+  "scope": "Three independent reviewed corrections, each with three meaning-preserving variants: nine supporting cases, not P0 IDs. Initial English/no-model scope; no general numeric-output feature or global C4 verification.",
+  "authority": "pending actual Julian approval; diagnostic observations are not an approved oracle until that decision",
+  "red_authorized": false,
+  "green_authorized": false
+}

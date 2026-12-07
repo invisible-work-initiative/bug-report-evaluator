@@ -1,0 +1,22 @@
+# Build inputs for the self-contained macOS arm64 app (reports/IE_DOUBLE_CLICK_DELIVERY.md).
+# Runtime packages are pinned to the versions in the accepted local source environment (.venv, 2026-11-30) so the
+# bundled app runs the same dependency versions as the source baseline. PyInstaller is build-only.
+# Lock: uv pip compile packaging/macos/requirements-macos-arm64.in --python-version 3.13 \
+#         --python-platform aarch64-apple-darwin --generate-hashes --no-header -o packaging/macos/requirements-macos-arm64.lock
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+jinja2==3.1.6
+MarkupSafe==3.0.4
+python-multipart==0.0.34
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+h11==0.16.0
+idna==3.20
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+pyinstaller==6.16.0

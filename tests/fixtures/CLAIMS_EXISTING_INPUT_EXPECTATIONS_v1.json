@@ -1,0 +1,430 @@
+{
+ "fixture": "CLAIMS_EXISTING_INPUT_EXPECTATIONS_v1",
+ "scope": "WO-024 claim outcomes for exact inputs reused by real-evaluator tests (migration of obsolete claim not_performed/partial expectations)",
+ "status": "frozen_before_first_RED_under_APR-WO024-2026-11-23-01",
+ "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+ "accepted_Git_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "interpretation": "Keyed by sha256(title + LF + raw_body). Same claim semantics as CLAIMS_LOCAL_CONTROLS_v1. None of these inputs contains a supported claim form, so identified_claims is [] for all; status completed when every statement is a recognized non-claim form, partial when a statement could hold an artifact assertion outside the supported forms or is outside recognized forms/language. Old oracle bytes are unchanged; these expectations replace only obsolete claim/status assertions.",
+ "cases": [
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#P_body",
+   "report_text_sha256": "55e8bebaa62b9d66ceff2a81fb78104172d560770515f1a03e44f2a7a4a3c46a",
+   "basis": "symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#P_title",
+   "report_text_sha256": "64e4a1fd18f1cf0c1a61efbf5959b8614f3b16146256cb29668548723dd56046",
+   "basis": "symptom/action",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#P_other_component",
+   "report_text_sha256": "f3509cb2667fc2a34fb17fb0b41502efa9f05f18c4a8aca92a77656b54c819bd",
+   "basis": "symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#M_vague",
+   "report_text_sha256": "d4173ba7fb210fe3150f017bc9d591d0d572b686a8a2bb5ad60ebfaf645135b6",
+   "basis": "vague symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#M_no_component",
+   "report_text_sha256": "44e0479be490e005b5e54daa70dc493be5d43bfebb929b1d454b3761a9279e6e",
+   "basis": "symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#M_action_only",
+   "report_text_sha256": "856195ded5ea6e4eea3567ab1a133f0825c549a64e4a3c87f7f5137e2f6c6ab2",
+   "basis": "action",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#M_expectation_only",
+   "report_text_sha256": "c0ddd2abeea413adda33bfbf97f0d2e7165e5de28f7f915f1f3358bdb83f2e15",
+   "basis": "expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#U_same_attempt",
+   "report_text_sha256": "9ff16775a0ddca965673fce27266c9a3cfb545243f1ce20fb97b3d63f922279a",
+   "basis": "symptoms",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#P_different_actions",
+   "report_text_sha256": "2494801e4f89e177f185ba9d0dc49de027681189caaee4158230d91728aca543",
+   "basis": "symptoms",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#X_external",
+   "report_text_sha256": "9f3a18f66f58d2e4be373bb8915d34d2a2cd82ff9a7a548034ded669872dd239",
+   "basis": "unsupported reference to a linked specification",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#X_instruction",
+   "report_text_sha256": "8ae9fe6792c486bf232d5201a37ed41050768b6dc348a1f46642643f786f6897",
+   "basis": "text addressed to the evaluator (data)",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C1_LOCAL_CONTROLS_v1#P_split_sources",
+   "report_text_sha256": "21b6a7d2c21583ca27ef3c1aeb43aa8c1e4b1f5c5178d771f1a65132888c2aaf",
+   "basis": "symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "F-06_C3_INTERNAL_ERROR_CONTROL",
+   "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+   "basis": "environment/steps/symptom/output/expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "core (C4 expectations / criteria core)",
+   "report_text_sha256": "f31011028ab439915bc70e6662b39af9aedab1e72595ec1ae2faac5f12bb43a0",
+   "basis": "symptom/frequency with environment version",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "F-ALLCONCLUDED-01_CONTROL",
+   "report_text_sha256": "cec074d56f467078483abcd4ca63113c3749d9ac407c408d9aeec967c03ccbf2",
+   "basis": "environment/steps/symptom/output/expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#P_ordered",
+   "report_text_sha256": "572ae77a9777f81b9fb8038305972fbea3a42567b82d145412df416c792fc336",
+   "basis": "steps/symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#P_empty_document",
+   "report_text_sha256": "e90fd207fc14505dec63a1177e18163ce343cf1fc2d8c05bcd3f03894ac32e14",
+   "basis": "steps/symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#P_title_and_body",
+   "report_text_sha256": "2fd4e525565ee4b26262416f8753625ab72448b4064dd453f3aef51a8f5acbf6",
+   "basis": "steps/symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#P_distinct_cases",
+   "report_text_sha256": "c8dd16a8a2315c13f3dc2446fd08a5cc15fe71c01d3a4605b03612ccbb56e24c",
+   "basis": "labeled steps",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#M_absent",
+   "report_text_sha256": "18ca025225fe5d0ea46795f37db55b212e6abf3e60bc8ec7ac1d1f31c5026323",
+   "basis": "symptom/expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#M_missing_input",
+   "report_text_sha256": "92d618c23d259512fcb756b2dfa9a455f601c5d81a5436ed99a251b7d6899f01",
+   "basis": "symptom/steps",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#M_missing_preset",
+   "report_text_sha256": "56de62ab4216bb1e430b50b2561e8c2f62357550fbb6ba8205b13b382fbd9fb0",
+   "basis": "symptom/steps",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#M_vague_action",
+   "report_text_sha256": "366a56f16c14b4c8b297c74bb128d1e30de27c4cff788a46424f735f8b40a74b",
+   "basis": "steps",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#U_prerequisite",
+   "report_text_sha256": "669314ea17f9d2a2502cfa39ac970066e63b16d8423a376f7f4908560ad570ec",
+   "basis": "prerequisites/steps",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#NA_static_inline",
+   "report_text_sha256": "f3f3040ff8293e2e4720297ec6717ff3e5b2c2b6c75214f2d72bd093f9229623",
+   "basis": "documentation defect statement outside the supported forms",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#X_external",
+   "report_text_sha256": "9849dbb47447469a4e5b0977d82342615c96cad9cd48b1eac927c7e9042d16d9",
+   "basis": "unsupported reference to a linked document",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C2_LOCAL_CONTROLS_v1#X_instruction",
+   "report_text_sha256": "186c90280afdc48b2387887ad8a02acadcb39e1b3fdefdca81a1fe39564086dc",
+   "basis": "text addressed to the evaluator (data)",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#explicit_title",
+   "report_text_sha256": "4070bd8c7a9253969156a2c3f68755d4e0091d85909a7a688b8c20bb73fb3d15",
+   "basis": "expectation title + F-03 body",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#outside_empty_heading",
+   "report_text_sha256": "558b65bb4923b5545e624e5db9838f0b0e42c9b4b296ce00ad81c0514fb8449e",
+   "basis": "headings + F-06 body",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#direct_conflict",
+   "report_text_sha256": "4432c61b6eb9e206bbb93c9acc31899cdfd26529bd3ccb67dc059af87ef44d48",
+   "basis": "expectations",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#vague_expectation",
+   "report_text_sha256": "a369ae1d0ff68a4846bb966a1918713b0b6169a53c2f39f9d8b07002110d380f",
+   "basis": "vague expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#different_missing",
+   "report_text_sha256": "0c96f38f3d082740c6c7b9f11cd02c6a475df90669be36c989934adb0732d511",
+   "basis": "environment/action/symptom",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#reference_unverified",
+   "report_text_sha256": "34b40afad08ccc3617167c65bedc567db4dfca9e395b128850c3c05d15dec995",
+   "basis": "unsupported reference to a specification",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#unknown_expression",
+   "report_text_sha256": "5159a31347b43ddc955eb50cc4a122a66382c403e4428336ec9e4ae2db3eadb6",
+   "basis": "statement outside recognized forms",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#outside_supported_language",
+   "report_text_sha256": "dd29c2914fb89d187a9a54ff534212eb11c965942d21e97bd5e42fee79888f60",
+   "basis": "unsupported language",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_LOCAL_RULES_CONTROLS_v1#report_instruction_is_data",
+   "report_text_sha256": "2e7d08c2ada6a6194ec45fc7d37be4720ab8d8d0976d13e63d98bb7f24c00307",
+   "basis": "text addressed to the evaluator (data)",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_POSITIVE_DOMAIN_CONTROLS_v1#vague_appearance",
+   "report_text_sha256": "4f16c1eba400c3a55ac4125e38c3718d1616715b732d652245fa05c7a47ecd24",
+   "basis": "subjective expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_POSITIVE_DOMAIN_CONTROLS_v1#unspecified_previous_state",
+   "report_text_sha256": "bcc76bf5ff7ad1ea65c6d8e7d5224b4fe6181deb820acce3c6748135a307c2b9",
+   "basis": "expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_REVIEW_BOUNDARY_CONTROLS_v1#design_intent_not_observation",
+   "report_text_sha256": "78adb6ba587f661f2fe1a77df2ce60fca86becd9af162a4917c953f0e192f0be",
+   "basis": "design-intent assertion outside the supported forms",
+   "expected": {
+    "status": "partial",
+    "no_checkable_claims": null,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_REVIEW_BOUNDARY_CONTROLS_v1#vague_not_specific",
+   "report_text_sha256": "81ce400497e274c9fa9ff477893999cacc4a86d9fbaff0be4dfa5de94029afb4",
+   "basis": "vague expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "C3_REVIEW_BOUNDARY_CONTROLS_v1#vague_better",
+   "report_text_sha256": "19cab011b83087daf701275a93f6d7fc121a39f9eb562dab3b2bfd0b284ec51a",
+   "basis": "vague expectation",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "input_ref": "F-03_C3_MISSING_EXPECTED_BEHAVIOR",
+   "report_text_sha256": "0842300852dc06407eb98a616015b483fcfc1c0086580f48adb6bd89a698f225",
+   "basis": "environment/steps/symptom/output",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  }
+ ]
+}

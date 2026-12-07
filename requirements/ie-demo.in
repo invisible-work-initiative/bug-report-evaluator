@@ -1,0 +1,41 @@
+# Source-delivery dependency inputs: pyproject runtime + [dev] extras, with exact pins.
+# Python >= 3.11 (reference runtime CPython 3.11.5): the versions of the accepted local source environment (2026-11-30).
+# Python 3.10: several of those releases require >= 3.11, so 3.10 uses the newest compatible set that passed the full
+# suite on CPython 3.10.22 (2026-11-30). setuptools is pinned for the offline editable install of this project.
+# Regenerate the hashed lock with:
+#   uv pip compile requirements/ie-demo.in --universal --python-version 3.10 --generate-hashes --no-header \
+#     -o requirements/ie-demo.lock.txt
+fastapi==0.165.0; python_version >= "3.11"
+fastapi==0.162.5; python_version < "3.11"
+starlette==1.10.0; python_version >= "3.11"
+starlette==1.7.0; python_version < "3.11"
+python-multipart==0.0.34; python_version >= "3.11"
+python-multipart==0.0.32; python_version < "3.11"
+annotated-doc==0.0.7; python_version >= "3.11"
+annotated-doc==0.0.6; python_version < "3.11"
+uvicorn==0.54.0
+httpx==0.28.1; python_version >= "3.11"
+httpx==0.29.0; python_version < "3.11"
+packaging==26.3; python_version >= "3.11"
+packaging==26.4; python_version < "3.11"
+exceptiongroup==1.3.2; python_version < "3.11"
+tomli==2.5.0; python_version < "3.11"
+pydantic==2.14.4
+pydantic_core==2.50.5
+jinja2==3.1.6
+MarkupSafe==3.0.4
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+h11==0.16.0
+idna==3.20
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+opentelemetry-api==1.45.2
+pytest==9.2.0
+httpcore==1.0.9
+certifi==2026.11.20
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+setuptools==84.2.1

@@ -1,0 +1,293 @@
+{
+ "status": "WO-023 migration under APR-WO023-2026-11-23-01; v1-v3 preserved byte-exact",
+ "scope": "WO-023 C5/C6/C7 migration; old C1-C4 expectations fixed",
+ "code_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+ "cases": [
+  {
+   "case_id": "F06_C4_healthy_P",
+   "input_ref": "tests/fixtures/F-06_C3_INTERNAL_ERROR_CONTROL.json",
+   "input_sha256": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+   "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+   "expected_C4": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "quote": "The application closed immediately after the click."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "quote": "The dialog displayed: Error Q17: export process terminated."
+     }
+    ],
+    "anchor_rule": "at_least_one",
+    "independent_rationale": "Literal closure after the click and exact inline export error state a distinct actual outcome. C4 does not require expected behavior or verification of the claim truth."
+   },
+   "expected_C3": {
+    "evaluation_status": "concluded",
+    "rating": "P"
+   },
+   "expected_unavailable": [],
+   "expected_C1": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "title",
+      "lines": null,
+      "quote": "Application closes after Export is clicked"
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+   },
+   "expected_C2": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "quote": "I opened an existing document and clicked Export."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "An existing-document state and explicit click Export trigger permit an attempt at the reported immediate closure. No particular content/preset dependency is claimed, so do not invent one. This is not proof of real reproduction."
+   },
+   "expected_C5": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "I am running version 4.0.2 on Ubuntu 24.04."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Version 4.0.2 and Ubuntu 24.04 are supplied for the desktop application."
+   },
+   "expected_C6": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "quote": "The dialog displayed: Error Q17: export process terminated."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Exact inline Q17 error supports the closure."
+   },
+   "expected_C7": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "quote": "I opened an existing document and clicked Export."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "quote": "The application closed immediately after the click."
+     },
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 5,
+       "end": 5
+      },
+      "quote": "After Export, the application should remain open."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Named action, component, observed and expected outcome are clear."
+   }
+  },
+  {
+   "case_id": "core_C4_P",
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-core-7",
+    "snapshot_id": "snap-core-7",
+    "repository": null,
+    "issue_number": null,
+    "issue_url": null,
+    "title": "Export crash",
+    "raw_body": "The export button crashes the app.\nIt happens every time on 4.0.",
+    "body_source": "initial",
+    "labels": [],
+    "created_at": null,
+    "updated_at": null,
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "report_text_sha256": "f31011028ab439915bc70e6662b39af9aedab1e72595ec1ae2faac5f12bb43a0",
+   "expected_C4": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "The export button crashes the app."
+     }
+    ],
+    "anchor_rule": "at_least_one",
+    "independent_rationale": "The exact statement The export button crashes the app. is a concrete observed crash, satisfying C4. It happens every time is context, not a replacement for that actual-result quote. Expected behavior is absent, retaining the original C3 M."
+   },
+   "expected_C3": {
+    "evaluation_status": "concluded",
+    "rating": "M"
+   },
+   "expected_unavailable": [],
+   "expected_C1": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "The export button crashes the app."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "Affected component/feature and specific failure are explicit in this exact original source."
+   },
+   "expected_C2": {
+    "evaluation_status": "concluded",
+    "rating": "M",
+    "unevaluated_reason": null,
+    "evidence_basis": "absence_check",
+    "anchors": [],
+    "scope": "whole_report",
+    "independent_rationale": "The core record supplies a symptom and frequency but no attempted actions or starting/input state; C2M. C1P/C3M/C4P unchanged."
+   },
+   "expected_C5": {
+    "evaluation_status": "concluded",
+    "rating": "M",
+    "unevaluated_reason": null,
+    "evidence_basis": "absence_check",
+    "scope": "whole_report",
+    "anchors": [],
+    "anchor_rule": "all",
+    "independent_rationale": "A version-like token alone lacks platform/runtime context for an app-crash report."
+   },
+   "expected_C6": {
+    "evaluation_status": "concluded",
+    "rating": "M",
+    "unevaluated_reason": null,
+    "evidence_basis": "absence_check",
+    "scope": "whole_report",
+    "anchors": [],
+    "anchor_rule": "all",
+    "independent_rationale": "No inspectable supporting artifact beyond the symptom narrative."
+   },
+   "expected_C7": {
+    "evaluation_status": "concluded",
+    "rating": "P",
+    "unevaluated_reason": null,
+    "evidence_basis": "quotation",
+    "anchors": [
+     {
+      "source": "raw_body",
+      "lines": {
+       "start": 1,
+       "end": 1
+      },
+      "quote": "The export button crashes the app."
+     }
+    ],
+    "anchor_rule": "all",
+    "independent_rationale": "The symptom is clearly worded despite missing procedural/expected details."
+   }
+  }
+ ],
+ "C4_fault_expectation": {
+  "target": "input_evaluation.evaluator.c4.assess",
+  "baseline_unavailable": [],
+  "newly_affected": [
+   "C4"
+  ],
+  "fault_unavailable": [
+   "C4"
+  ],
+  "expected_status": "unevaluated",
+  "rating": null,
+  "reason": "internal_error",
+  "evidence": "whole_report source_reference, no quote/line/section",
+  "diagnostics": "Exactly one C4 error/internal_error; include exception type only, never raw exception message.",
+  "preservation": "Healthy C1,C2,C3,C5,C6,C7 and all non-C4 findings/diagnostics equal same-run control; C4 recovery and BaseException propagation unchanged."
+ },
+ "diagnostic_policy": "Concluded criteria have no own error; unsupported/internal error has one own diagnostic. Claims unchanged, total errors=unevaluated count+1.",
+ "evidence_count_policy": "C4 at least one inspectable evidence item; U quotes both conflict anchors. No exact-one constraint on C4. Other criteria existing counts/checks unchanged.",
+ "allconcluded_test_expectation": {
+  "test": "tests/test_ie3_t04.py",
+  "unchanged": true,
+  "expected_unavailable": [],
+  "expected_failure_count": 0,
+  "expected_violations": 0,
+  "arithmetic": "All seven criteria concluded with an explicit empty summary."
+ },
+ "bounded_support": "Existing 11 fixed C4 controls plus exact F06/core expectations. Unknown statements that may hide outcomes/conflicts cause honest unsupported_content rather than guessed P/M; report instructions remain data. No N/A or general-language claim.",
+ "authority": "ai-workspace/work-orders/WO-023_c5_c7_stage.md (APR-WO023-2026-11-23-01)",
+ "migration_from": {
+  "path": "tests/fixtures/C4_INTEGRATION_EXPECTATIONS_v3_C1_C2.json",
+  "sha256": "aa250ac5fb09d39f264d3d7ea940a898dc48c971937df19b816fd0924983f194",
+  "preserve_original_bytes": true
+ }
+}

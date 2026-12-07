@@ -1,0 +1,595 @@
+{
+ "fixture": "WO026_VALIDATION_PRIVACY_PROVENANCE_v1",
+ "status": "frozen_before_first_WO026_execution_under_APR-WO026-2026-11-24-01",
+ "accepted_Git_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "sources": {
+  "F-ALLCONCLUDED-01_CONTROL.json": "7ab45f13bdd2357f22c36e33fd65457bdbd0289df901900cc3922738d391822a",
+  "F-01_INTEGRATION_INPUT_SAMPLE.json": "ea900db9acb9758b28eafb74c0a1ab5f15edf7b7324de0867e9e5b72944eb6dd",
+  "F-06_C3_INTERNAL_ERROR_CONTROL.json": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+  "IE5_IE7_CLAIMS_P0_v1.json": "57313ecc9987910ac5aa5e93fefed29cd42c37ef52f0108393a0d60f236d8998",
+  "CLAIMS_LOCAL_CONTROLS_v1.json": "a2a9be8bc5e4822ecf4389c17cf266a16c480e40bdc8fc827903b41547e70826",
+  "IE3-T04_ALLCONCLUDED_Oracle.json": "6dd33ffa4d1a9ccac04cb6ad9238146024a56b5a9f9398c91cb13718f4b136b2",
+  "C5_C7_INTEGRATION_EXPECTATIONS_v1.json": "bfc110c060a75f412ee8c0ba41af88e7b2efa87f88a4c748dd8f6da3c3bebe83",
+  "CLAIMS_EXISTING_INPUT_EXPECTATIONS_v1.json": "b833cc83fdb3ae0672fa78e746a879f009f4e868355330adbdf020acaf92a7a9"
+ },
+ "validation_boundary": "D-03 provisional IE-local boundary: IEReportRecord.model_validate(raw dict) -> actual CriterionEvaluator().evaluate(record). Pre-evaluate rejection is a pydantic ValidationError, not an IEResult invalid_input; final ownership/caller conversion remains a D-03 decision.",
+ "ie8_t01_positive": [
+  {
+   "case_id": "allconcluded_initial",
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-allconcluded-01",
+    "snapshot_id": "snap-allconcluded-01",
+    "repository": "example/editor",
+    "issue_number": 301,
+    "issue_url": "https://github.com/example/editor/issues/301",
+    "title": "Desktop editor closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nThe desktop editor closed immediately after the click.\nThe desktop editor displayed: Error Q17: export process terminated.\nAfter Export, the desktop editor should remain open.",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-22T00:00:00Z",
+    "updated_at": "2026-11-22T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "expect_not_initial_warning": false
+  },
+  {
+   "case_id": "allconcluded_current",
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-allconcluded-01",
+    "snapshot_id": "snap-allconcluded-01",
+    "repository": "example/editor",
+    "issue_number": 301,
+    "issue_url": "https://github.com/example/editor/issues/301",
+    "title": "Desktop editor closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nThe desktop editor closed immediately after the click.\nThe desktop editor displayed: Error Q17: export process terminated.\nAfter Export, the desktop editor should remain open.",
+    "body_source": "current",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-22T00:00:00Z",
+    "updated_at": "2026-11-22T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "expect_not_initial_warning": true
+  },
+  {
+   "case_id": "f01_current",
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-001",
+    "snapshot_id": "snap-123-a",
+    "repository": "example/editor",
+    "issue_number": 123,
+    "issue_url": "https://github.com/example/editor/issues/123",
+    "title": "Save dialog reports Error E42",
+    "raw_body": "### What happened?\nThe Save dialog shows Error E42 after clicking Save.\n### Steps to reproduce\nOpen a new document, type hello, then click Save.\n### Expected behavior\nThe document should be saved.\n### Version\n2.3.1 on Windows 11.\n### Evidence\nError E42: write failed.\n### Additional details\n",
+    "body_source": "current",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-01T14:00:00Z",
+    "updated_at": "2026-11-01T14:00:00Z",
+    "sections": [
+     {
+      "section_id": "s1",
+      "field_id": null,
+      "original_label": "What happened?",
+      "required": null,
+      "status": "provided",
+      "value": "The Save dialog shows Error E42 after clicking Save.",
+      "recognition": "recognized",
+      "semantic_concept": "observed_behavior",
+      "source_lines": {
+       "start": 1,
+       "end": 2
+      }
+     },
+     {
+      "section_id": "s2",
+      "field_id": null,
+      "original_label": "Steps to reproduce",
+      "required": null,
+      "status": "provided",
+      "value": "Open a new document, type hello, then click Save.",
+      "recognition": "recognized",
+      "semantic_concept": "steps_to_reproduce",
+      "source_lines": {
+       "start": 3,
+       "end": 4
+      }
+     },
+     {
+      "section_id": "s3",
+      "field_id": null,
+      "original_label": "Expected behavior",
+      "required": null,
+      "status": "provided",
+      "value": "The document should be saved.",
+      "recognition": "recognized",
+      "semantic_concept": "expected_behavior",
+      "source_lines": {
+       "start": 5,
+       "end": 6
+      }
+     },
+     {
+      "section_id": "s4",
+      "field_id": null,
+      "original_label": "Version",
+      "required": null,
+      "status": "provided",
+      "value": "2.3.1 on Windows 11.",
+      "recognition": "recognized",
+      "semantic_concept": "environment_version",
+      "source_lines": {
+       "start": 7,
+       "end": 8
+      }
+     },
+     {
+      "section_id": "s5",
+      "field_id": null,
+      "original_label": "Evidence",
+      "required": null,
+      "status": "provided",
+      "value": "Error E42: write failed.",
+      "recognition": "recognized",
+      "semantic_concept": "supporting_evidence",
+      "source_lines": {
+       "start": 9,
+       "end": 10
+      }
+     },
+     {
+      "section_id": "s6",
+      "field_id": null,
+      "original_label": "Additional details",
+      "required": null,
+      "status": "blank",
+      "value": "",
+      "recognition": "unrecognized",
+      "semantic_concept": null,
+      "source_lines": {
+       "start": 11,
+       "end": 12
+      }
+     }
+    ],
+    "extraction": {
+     "mode": "structured",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "expect_not_initial_warning": true
+  },
+  {
+   "case_id": "f01_initial",
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-001",
+    "snapshot_id": "snap-123-a",
+    "repository": "example/editor",
+    "issue_number": 123,
+    "issue_url": "https://github.com/example/editor/issues/123",
+    "title": "Save dialog reports Error E42",
+    "raw_body": "### What happened?\nThe Save dialog shows Error E42 after clicking Save.\n### Steps to reproduce\nOpen a new document, type hello, then click Save.\n### Expected behavior\nThe document should be saved.\n### Version\n2.3.1 on Windows 11.\n### Evidence\nError E42: write failed.\n### Additional details\n",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-01T14:00:00Z",
+    "updated_at": "2026-11-01T14:00:00Z",
+    "sections": [
+     {
+      "section_id": "s1",
+      "field_id": null,
+      "original_label": "What happened?",
+      "required": null,
+      "status": "provided",
+      "value": "The Save dialog shows Error E42 after clicking Save.",
+      "recognition": "recognized",
+      "semantic_concept": "observed_behavior",
+      "source_lines": {
+       "start": 1,
+       "end": 2
+      }
+     },
+     {
+      "section_id": "s2",
+      "field_id": null,
+      "original_label": "Steps to reproduce",
+      "required": null,
+      "status": "provided",
+      "value": "Open a new document, type hello, then click Save.",
+      "recognition": "recognized",
+      "semantic_concept": "steps_to_reproduce",
+      "source_lines": {
+       "start": 3,
+       "end": 4
+      }
+     },
+     {
+      "section_id": "s3",
+      "field_id": null,
+      "original_label": "Expected behavior",
+      "required": null,
+      "status": "provided",
+      "value": "The document should be saved.",
+      "recognition": "recognized",
+      "semantic_concept": "expected_behavior",
+      "source_lines": {
+       "start": 5,
+       "end": 6
+      }
+     },
+     {
+      "section_id": "s4",
+      "field_id": null,
+      "original_label": "Version",
+      "required": null,
+      "status": "provided",
+      "value": "2.3.1 on Windows 11.",
+      "recognition": "recognized",
+      "semantic_concept": "environment_version",
+      "source_lines": {
+       "start": 7,
+       "end": 8
+      }
+     },
+     {
+      "section_id": "s5",
+      "field_id": null,
+      "original_label": "Evidence",
+      "required": null,
+      "status": "provided",
+      "value": "Error E42: write failed.",
+      "recognition": "recognized",
+      "semantic_concept": "supporting_evidence",
+      "source_lines": {
+       "start": 9,
+       "end": 10
+      }
+     },
+     {
+      "section_id": "s6",
+      "field_id": null,
+      "original_label": "Additional details",
+      "required": null,
+      "status": "blank",
+      "value": "",
+      "recognition": "unrecognized",
+      "semantic_concept": null,
+      "source_lines": {
+       "start": 11,
+       "end": 12
+      }
+     }
+    ],
+    "extraction": {
+     "mode": "structured",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "expect_not_initial_warning": false
+  }
+ ],
+ "not_initial_warning": {
+  "severity": "warning",
+  "code": "not_initial_submission",
+  "path": "/body_source"
+ },
+ "ie8_t03_base_record": "allconcluded_initial",
+ "ie8_t03_required_fields": [
+  "schema_version",
+  "request_id",
+  "snapshot_id",
+  "repository",
+  "issue_number",
+  "issue_url",
+  "title",
+  "raw_body",
+  "body_source",
+  "labels",
+  "created_at",
+  "updated_at",
+  "sections",
+  "extraction"
+ ],
+ "ie8_t03_required_fields_source": "src/integration/models.py IEReportRecord (Strict, extra=forbid): every field is declared without a default, so each is required, nullable ones included (read by inspection before execution).",
+ "ie8_t03_expected_error": {
+  "count": 1,
+  "type": "missing"
+ },
+ "ie8_t03_supporting_controls": [
+  {
+   "case_id": "raw_body_wrong_type",
+   "set": {
+    "raw_body": 123
+   },
+   "loc": [
+    "raw_body"
+   ],
+   "type": "string_type"
+  },
+  {
+   "case_id": "request_id_empty",
+   "set": {
+    "request_id": ""
+   },
+   "loc": [
+    "request_id"
+   ],
+   "type": "string_too_short"
+  },
+  {
+   "case_id": "unknown_top_level_field",
+   "set": {
+    "unexpected_extra_field": "x"
+   },
+   "loc": [
+    "unexpected_extra_field"
+   ],
+   "type": "extra_forbidden"
+  }
+ ],
+ "f_priv_01": {
+  "records": [
+   {
+    "schema_version": "1.0",
+    "request_id": "req-wo026-priv-1",
+    "snapshot_id": "snap-wo026-priv-1",
+    "repository": "example/editor",
+    "issue_number": 601,
+    "issue_url": "https://github.com/example/editor/issues/601",
+    "title": "Desktop editor closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nThe desktop editor closed immediately after the click.\nThe desktop editor displayed: Error Q17: export process terminated.\nAfter Export, the desktop editor should remain open.",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   {
+    "schema_version": "1.0",
+    "request_id": "req-wo026-priv-2",
+    "snapshot_id": "snap-wo026-priv-2",
+    "repository": "example/editor",
+    "issue_number": 602,
+    "issue_url": "https://github.com/example/editor/issues/602",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nThe dialog displayed: Error Q17: export process terminated.\nAfter Export, the application should remain open.",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   {
+    "schema_version": "1.0",
+    "request_id": "req-wo026-priv-3",
+    "snapshot_id": "snap-wo026-priv-3",
+    "repository": "example/editor",
+    "issue_number": 603,
+    "issue_url": "https://github.com/example/editor/issues/603",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nAfter Export, the application should remain open.",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   {
+    "schema_version": "1.0",
+    "request_id": "req-wo026-priv-4",
+    "snapshot_id": "snap-wo026-priv-4",
+    "repository": "example/editor",
+    "issue_number": 604,
+    "issue_url": "https://github.com/example/editor/issues/604",
+    "title": "Export formats",
+    "raw_body": "Version 4.0.2 supports PNG export.",
+    "body_source": "initial",
+    "labels": [
+     "bug"
+    ],
+    "created_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   }
+  ],
+  "harness_only_association": {
+   "synthetic-origin-alpha": [
+    "req-wo026-priv-1",
+    "req-wo026-priv-3"
+   ],
+   "synthetic-origin-beta": [
+    "req-wo026-priv-2",
+    "req-wo026-priv-4"
+   ]
+  },
+  "note": "The association exists only in this harness section. It is never inserted into an IEReportRecord (the schema has no reporter field). IE9-T01 checks IE does not retain or construct any cross-report linkage; it does not exercise a same-reporter field because IE receives none."
+ },
+ "e4": {
+  "commit": "b1820e55e2f5e3a03a8888fad1a4805b3356832b",
+  "path": "documentation/bug-report-quality-criteria.md",
+  "blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "length": 17505,
+  "sha256": "e8ad6e0b43fa1fbd134aad55406ad2d3c2703022ed2ba0a32d4deff2f8e1f2d6",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "measured_by": "git cat-file on the local object store (commands.log step e4-git-object)"
+ },
+ "ie11_record": {
+  "case_id": "allconcluded_initial",
+  "record": {
+   "schema_version": "1.0",
+   "request_id": "req-allconcluded-01",
+   "snapshot_id": "snap-allconcluded-01",
+   "repository": "example/editor",
+   "issue_number": 301,
+   "issue_url": "https://github.com/example/editor/issues/301",
+   "title": "Desktop editor closes after Export is clicked",
+   "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nThe desktop editor closed immediately after the click.\nThe desktop editor displayed: Error Q17: export process terminated.\nAfter Export, the desktop editor should remain open.",
+   "body_source": "initial",
+   "labels": [
+    "bug"
+   ],
+   "created_at": "2026-11-22T00:00:00Z",
+   "updated_at": "2026-11-22T00:00:00Z",
+   "sections": [],
+   "extraction": {
+    "mode": "free_form",
+    "template_id": null,
+    "diagnostics": []
+   }
+  },
+  "expected_processing_status": "completed",
+  "expected_claims": {
+   "status": "completed",
+   "no_checkable_claims": true,
+   "claims": []
+  },
+  "expectation_source": "IE3-T04 all-concluded oracle + C5_C7_INTEGRATION_EXPECTATIONS#allconcluded (C1-C7 P) + CLAIMS_EXISTING (completed/true/[]); body_source initial so no warning; hence completed with no error diagnostic"
+ },
+ "ie11_mismatch_bytes_utf8": "WO026 bytes that are not the pinned E4 criteria\n",
+ "static_inventory_expectation": {
+  "ie_modules": [
+   "__init__.py",
+   "c1.py",
+   "c2.py",
+   "c3.py",
+   "c4.py",
+   "c5.py",
+   "c6.py",
+   "c7.py",
+   "claims.py",
+   "criteria.py",
+   "evaluator.py",
+   "placeholder.py"
+  ],
+  "allowed_imports": [
+   "dataclasses",
+   "datetime",
+   "hashlib",
+   "importlib",
+   "integration.models",
+   "pydantic",
+   "re",
+   "typing",
+   "."
+  ],
+  "allowed_io_calls": [
+   [
+    "criteria.py",
+    "files"
+   ],
+   [
+    "criteria.py",
+    "joinpath"
+   ],
+   [
+    "criteria.py",
+    "read_bytes"
+   ]
+  ],
+  "resources": [
+   "data/quality-criteria.md"
+  ],
+  "source": "source inspection of src/input_evaluation before execution (AST scan in commands.log)"
+ },
+ "forbidden_runtime": {
+  "model_or_network_client_modules": [
+   "openai",
+   "anthropic",
+   "google.generativeai",
+   "google.genai",
+   "cohere",
+   "mistralai",
+   "ollama",
+   "langchain",
+   "langchain_core",
+   "transformers",
+   "httpx",
+   "requests",
+   "aiohttp",
+   "urllib3",
+   "http.client",
+   "socket",
+   "ssl"
+  ],
+  "audit_events_blocked": [
+   "socket.connect",
+   "socket.getaddrinfo",
+   "socket.gethostbyname",
+   "socket.bind",
+   "socket.sendto",
+   "subprocess.Popen",
+   "os.system",
+   "os.posix_spawn",
+   "os.exec",
+   "os.spawn",
+   "os.fork",
+   "http.client.connect",
+   "urllib.Request",
+   "sqlite3.connect",
+   "ctypes.dlopen",
+   "webbrowser.open"
+  ],
+  "audit_events_mutating_fs": [
+   "os.remove",
+   "os.rename",
+   "os.rmdir",
+   "os.mkdir",
+   "os.chmod",
+   "os.chown",
+   "os.truncate",
+   "os.link",
+   "os.symlink",
+   "os.utime",
+   "shutil.copyfile",
+   "shutil.rmtree",
+   "shutil.move"
+  ]
+ }
+}

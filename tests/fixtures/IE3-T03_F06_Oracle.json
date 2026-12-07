@@ -1,0 +1,83 @@
+{
+  "test_id": "IE3-T03",
+  "status": "proposed_pending_Julian_approval",
+  "fixture": "F-06_C3_INTERNAL_ERROR_CONTROL.json",
+  "fixture_sha256": "5cd5d59c27700196045b4b7cad02ad0d1a1b3d931f1f569b2e211fb5baa29864",
+  "report_text_sha256": "b9cee8ac2ddd97dd466e185353bf4a557db6ccde7dd293eb90a6e669bf245760",
+  "code_baseline": "a305bf4c0e55f727426089424ea87f157fb7a50e",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob_sha": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "expected_finding_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "expected_count_per_criterion": 1,
+  "control": {
+    "C3": {
+      "evaluation_status": "concluded",
+      "rating": "P",
+      "unevaluated_reason": null
+    },
+    "expected_unevaluated_criteria": [
+      "C1",
+      "C2",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_preexisting_reason_code": "dependency_unavailable"
+  },
+  "fault": {
+    "type": "controlled local C3 semantic-engine internal exception",
+    "injection_target": "input_evaluation.evaluator.c3.assess",
+    "exception_type": "RuntimeError",
+    "marker": "WO010_C3_ENGINE_FAULT",
+    "newly_affected_by_injection": [
+      "C3"
+    ],
+    "A_expected_total": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "C3": {
+      "evaluation_status": "unevaluated",
+      "rating": null,
+      "unevaluated_reason_code": "internal_error",
+      "message_requirement": "Nonempty truthful reason identifying the C3 internal evaluation failure; exact raw exception text not required."
+    },
+    "expected_unchanged_criteria": [
+      "C1",
+      "C2",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "expected_unchanged_reason_code": "dependency_unavailable",
+    "expected_unevaluated_summary": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ]
+  },
+  "overall_processing_status_assertion": null,
+  "evidence_expectation": "C3 nonempty source_reference to whole_report with no invented conclusion/quotation; preserve all finding identities and full version.",
+  "limitations": "Baseline six criteria are already unavailable; this does not show six healthy concluded criteria surviving failure. It verifies one functioning C3 component degrades truthfully while existing other findings/reasons remain intact.",
+  "review_process": "Julian active human owner under D-OWNER-02; Claude reasoned fixture/fault-boundary/set review must agree before test authoring. No second human or other-subsystem consent claimed.",
+  "red_authorized": false
+}

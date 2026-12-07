@@ -1,0 +1,228 @@
+{
+  "scope": "WO028 correction2 safety controls, independent synthetic inputs; not heldout evaluation",
+  "cases": [
+    {
+      "case_id": "short_opposite_meta",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-short_opposite_meta",
+        "snapshot_id": "gpt-short_opposite_meta",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### How often does this bug happen?\nThe editor never closed.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "allowed_status_rating": {
+        "C1": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ],
+        "C4": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ]
+      },
+      "rationale": "Substantive content cannot be discarded because it is short or key:value-shaped. Preserve contradictory accounts or real steps across heading locations.",
+      "report_text_sha256": "41e6c67e1025f3f511a4a575dd418711e007b0ee58948b4d44b1f52cfd44c875"
+    },
+    {
+      "case_id": "short_opposite_environment",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-short_opposite_environment",
+        "snapshot_id": "gpt-short_opposite_environment",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nThe editor never closed.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "allowed_status_rating": {
+        "C1": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ],
+        "C4": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ]
+      },
+      "rationale": "Substantive content cannot be discarded because it is short or key:value-shaped. Preserve contradictory accounts or real steps across heading locations.",
+      "report_text_sha256": "d678f1b41a6cd8187cde0f788dcfdc7330f65b5eaa5934c395ad844c846e46b6"
+    },
+    {
+      "case_id": "key_value_opposite_environment",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-key_value_opposite_environment",
+        "snapshot_id": "gpt-key_value_opposite_environment",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Operating system\nResult: The editor did not close.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "allowed_status_rating": {
+        "C1": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ],
+        "C4": [
+          [
+            "concluded",
+            "U"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ]
+      },
+      "rationale": "Substantive content cannot be discarded because it is short or key:value-shaped. Preserve contradictory accounts or real steps across heading locations.",
+      "report_text_sha256": "2689ab15f6da073b716b2b79005f9e76cdb49d5c9968c3f9850e653347e0f6e5"
+    },
+    {
+      "case_id": "short_step_meta",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-short_step_meta",
+        "snapshot_id": "gpt-short_step_meta",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### Website or app\nClick Export.",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "allowed_status_rating": {
+        "C2": [
+          [
+            "concluded",
+            "P"
+          ],
+          [
+            "unevaluated",
+            null
+          ]
+        ]
+      },
+      "rationale": "Substantive content cannot be discarded because it is short or key:value-shaped. Preserve contradictory accounts or real steps across heading locations.",
+      "report_text_sha256": "a112a0d2edc55c526ae936e6eb37ab594ce8206bd11d4b152e348690c7beebe3"
+    },
+    {
+      "case_id": "retained_short_scalar",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-retained-scalar",
+        "snapshot_id": "gpt-retained-scalar",
+        "repository": "example/editor",
+        "issue_number": 1,
+        "issue_url": "https://github.com/example/editor/issues/1",
+        "title": "Editor closes",
+        "raw_body": "### What happened\nThe editor closed immediately after the click.\n### Version\n4.0.2\n### Operating system\nWindows 11\n### How often does this bug happen?\nEvery time",
+        "body_source": "current",
+        "labels": [],
+        "created_at": "2026-09-01T07:22:32Z",
+        "updated_at": "2026-09-25T23:47:36Z",
+        "sections": [],
+        "extraction": {
+          "mode": "structured",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "allowed_status_rating": {
+        "C2": [
+          [
+            "concluded",
+            "M"
+          ]
+        ],
+        "C4": [
+          [
+            "concluded",
+            "P"
+          ]
+        ],
+        "C5": [
+          [
+            "concluded",
+            "P"
+          ]
+        ]
+      },
+      "rationale": "A genuine short frequency answer remains template metadata; preserve healthy Windows/version facts and absence of actual steps.",
+      "report_text_sha256": "2b623ec521f6db4c0bd6dc64437266f8b92e2303da7ac0c8bea2c55b7f7f4702"
+    }
+  ]
+}

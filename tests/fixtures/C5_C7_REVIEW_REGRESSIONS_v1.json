@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "purpose": "WO-023 independent in-scope review regressions; expected labels derived from pinned E4 and literal text, not actual output",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "cases": [
+    {
+      "case_id": "browser_version_conflict",
+      "criterion_id": "C5",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-browser_version_conflict",
+        "snapshot_id": "gpt-browser_version_conflict",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Submit click ignored in browser",
+        "raw_body": "Version: 17.0.2\nBrowser: Firefox 121\nOS: macOS 14.2\nThe page ignores the click event on the Submit button.\nBrowser: Firefox 122",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "84cf7da7dd140de9109ce383fae5fd44e9b0ec61d6b9b3e09b3c7ca69fb8002d",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "U",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "Browser: Firefox 121"
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 5,
+              "end": 5
+            },
+            "quote": "Browser: Firefox 122"
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Two incompatible Firefox versions describe the same unlabeled affected context; browser names alone cannot establish consistency."
+    },
+    {
+      "case_id": "runtime_version_conflict",
+      "criterion_id": "C5",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-runtime_version_conflict",
+        "snapshot_id": "gpt-runtime_version_conflict",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor closes after Export is clicked",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened a new document and clicked Export.\nThe editor closed immediately after the click.\nRuntime: Python 3.11.0\nRuntime: Python 3.12.0",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "cf4f17414fb9e7753b8934f9ae5e721fd54c40cf6f03ea04ff4a455507320326",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "U",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 4,
+              "end": 4
+            },
+            "quote": "Runtime: Python 3.11.0"
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 5,
+              "end": 5
+            },
+            "quote": "Runtime: Python 3.12.0"
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "The same runtime is assigned incompatible versions in the same context; this is an environment conflict, not P."
+    },
+    {
+      "case_id": "conflict_with_missing_os",
+      "criterion_id": "C5",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-conflict_with_missing_os",
+        "snapshot_id": "gpt-conflict_with_missing_os",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor closes on Export",
+        "raw_body": "I am running version 4.0.2.\nI am running version 3.9.0.\nThe editor closes when I click Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "0a1406d3c2881bcc1600d3aafdcc8c45687bd50320c4ef5a2d263b01d73436ad",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "U",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "I am running version 4.0.2."
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "I am running version 3.9.0."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Removing OS detail does not erase the explicit affected-version contradiction. Preserve U and cite both supplied conflicting versions."
+    },
+    {
+      "case_id": "error_metatext_messages",
+      "criterion_id": "C6",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-error_metatext_messages",
+        "snapshot_id": "gpt-error_metatext_messages",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor closes on Export",
+        "raw_body": "The editor closes when I click Export.\nError messages: examples only.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "4b40c9b9c4ca8f35aca21106f797caea12996d4f5fc855d4f2f89697433540e7",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Error-topic examples are not captured supporting material; safely abstain outside positively recognized artifact syntax rather than P."
+    },
+    {
+      "case_id": "error_metatext_handling",
+      "criterion_id": "C6",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-error_metatext_handling",
+        "snapshot_id": "gpt-error_metatext_handling",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor closes on Export",
+        "raw_body": "The editor closes when I click Export.\nError handling: examples only.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "dacfcc543b7761b6da5229aa09c38ff23271c3682013650da12b2c57fad41dc1",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Error-topic examples are not captured supporting material; safely abstain outside positively recognized artifact syntax rather than P."
+    },
+    {
+      "case_id": "unexplained_slow_later",
+      "criterion_id": "C7",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-unexplained_slow_later",
+        "snapshot_id": "gpt-unexplained_slow_later",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor problem",
+        "raw_body": "The editor is slow.\nThe editor closes when I click Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "73fd21eda8ce00ca6486bef4fda9954ae4b80f489f053bbab611fb0767ba40b0",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Closure does not explain latency. Sharing a component or adding a colon/another observation does not define slow."
+    },
+    {
+      "case_id": "unexplained_slow_inline",
+      "criterion_id": "C7",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-unexplained_slow_inline",
+        "snapshot_id": "gpt-unexplained_slow_inline",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Editor problem",
+        "raw_body": "The editor is slow: the editor closes when I click Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "6f4fcee15202c38d33d390f0b30946c706cc716eb5d31c2fa05ae3116dcee285",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Closure does not explain latency. Sharing a component or adding a colon/another observation does not define slow."
+    },
+    {
+      "case_id": "retained_C5",
+      "criterion_id": "C5",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-retained_C5",
+        "snapshot_id": "gpt-retained_C5",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Submit click ignored in browser",
+        "raw_body": "Version: 17.0.2\nBrowser: Firefox 121\nOS: macOS 14.2\nThe page ignores the click event on the Submit button.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "ed5fde18e7f1a1c5c10d2cd199860c87fdb190696ada67d03854d526ef5b98f3",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Version: 17.0.2"
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "Browser: Firefox 121"
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 3,
+              "end": 3
+            },
+            "quote": "OS: macOS 14.2"
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain the original independently declared positive control; no regression in supported behavior."
+    },
+    {
+      "case_id": "retained_C6",
+      "criterion_id": "C6",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-retained_C6",
+        "snapshot_id": "gpt-retained_C6",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Export terminates",
+        "raw_body": "I opened a new document and clicked Export.\nThe dialog displayed: Error Q17: export process terminated.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "752229e2690306809c22c1e632993ee139db00b5cc61eccc3533652b2926132e",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "The dialog displayed: Error Q17: export process terminated."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain the original independently declared positive control; no regression in supported behavior."
+    },
+    {
+      "case_id": "retained_C7",
+      "criterion_id": "C7",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-retained_C7",
+        "snapshot_id": "gpt-retained_C7",
+        "repository": "example/editor",
+        "issue_number": 523,
+        "issue_url": "https://github.com/example/editor/issues/523",
+        "title": "Export problem",
+        "raw_body": "Export is broken: the editor closes immediately after I click Export.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-23T05:00:00Z",
+        "updated_at": "2026-11-23T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "07fbaf76007b7bb1ac30c3d9bd085732d722f2609956b184b2d9455528246a30",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Export is broken: the editor closes immediately after I click Export."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain the original independently declared positive control; no regression in supported behavior."
+    }
+  ]
+}

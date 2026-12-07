@@ -1,0 +1,261 @@
+{
+  "fixture": "C2_CLAUSE_REGRESSIONS_v1",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "origin": {
+    "review": "ai-workspace/reports/WO-022_GPT_REVIEW.md",
+    "diagnostic_sha256": "271d64f1677ccefec5c23f32d8ae5d799566c63f06065445ffd3564dc35e2f21"
+  },
+  "cases": [
+    {
+      "case_id": "export_then_run",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-export_then_run",
+        "snapshot_id": "gpt-c2-export_then_run",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nClick Export then run.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "a525c63914b762fdff9f8ab2358269d47aa96428d481a91556f17a3c0c5d622d",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Each new action clause needs its own required operand; a target label that is also a verb must not hide the next incomplete action."
+    },
+    {
+      "case_id": "export_and_click",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-export_and_click",
+        "snapshot_id": "gpt-c2-export_and_click",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nClick Export and click.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "611eb2f0fea9c36bbf098d12fe5d57616614524989efbeda036d4b05273bcb82",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Each new action clause needs its own required operand; a target label that is also a verb must not hide the next incomplete action."
+    },
+    {
+      "case_id": "run_label_then_press",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-run_label_then_press",
+        "snapshot_id": "gpt-c2-run_label_then_press",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Select Run then press.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "841f396d69a3499965a816491eb30b010fd750b15c0c0b92624837fec3df7343",
+      "expected": {
+        "status": "concluded",
+        "rating": "M",
+        "reason_code": null,
+        "evidence_basis": "absence_check",
+        "scope": "whole_report",
+        "anchors": [],
+        "anchor_rule": "all"
+      },
+      "rationale": "Each new action clause needs its own required operand; a target label that is also a verb must not hide the next incomplete action."
+    },
+    {
+      "case_id": "drag_then_drop",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-drag_then_drop",
+        "snapshot_id": "gpt-c2-drag_then_drop",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Drag the image file onto the page and drop.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "d33eccab42be6616369c77233973b752874f5c3a7c65170bc05d4431568f3946",
+      "expected": {
+        "status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Drag the image file onto the page and drop."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain supported complete compound operations, including drag/drop shared operands and separately named actions."
+    },
+    {
+      "case_id": "drag_and_drop",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-drag_and_drop",
+        "snapshot_id": "gpt-c2-drag_and_drop",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Drag and drop the image file onto the page.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "5efc9867ff3a8ad3189ab1618b5dd7eada67a42d3c79ade69694a641ecbfefe4",
+      "expected": {
+        "status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Drag and drop the image file onto the page."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain supported complete compound operations, including drag/drop shared operands and separately named actions."
+    },
+    {
+      "case_id": "export_then_enter",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "gpt-c2-export_then_enter",
+        "snapshot_id": "gpt-c2-export_then_enter",
+        "repository": "example/editor",
+        "issue_number": 241,
+        "issue_url": "https://github.com/example/editor/issues/241",
+        "title": "Export crash",
+        "raw_body": "Open a new empty document.\nClick Export then press Enter.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-21T05:00:00Z",
+        "updated_at": "2026-11-21T05:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "3d5c702e0c42c34ccf486bc68065fc81d964251cf513cc991ae7df2bc5c7f270",
+      "expected": {
+        "status": "concluded",
+        "rating": "P",
+        "reason_code": null,
+        "evidence_basis": "quotation",
+        "scope": null,
+        "anchors": [
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 1,
+              "end": 1
+            },
+            "quote": "Open a new empty document."
+          },
+          {
+            "source": "raw_body",
+            "lines": {
+              "start": 2,
+              "end": 2
+            },
+            "quote": "Click Export then press Enter."
+          }
+        ],
+        "anchor_rule": "all"
+      },
+      "rationale": "Retain supported complete compound operations, including drag/drop shared operands and separately named actions."
+    }
+  ]
+}

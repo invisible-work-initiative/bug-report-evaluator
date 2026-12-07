@@ -1,0 +1,274 @@
+{
+  "control_set": "C4_LOCAL_SEMANTIC_v1",
+  "status": "proposed_pending_Julian_approval",
+  "supports": [
+    "IE3-T04",
+    "E4 C4; supporting controls, not additional P0 IDs"
+  ],
+  "code_baseline": "cd10c8de0cd2349103b66db85f0d432f3e0bfbbb",
+  "code_tree": "1984b1c41d5ed3a643f8a6089fd0101631fe0ff5",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "criterion_id": "C4",
+  "family_path": "tests/fixtures/C4_LOCAL_SEMANTIC_CONTROLS_v1.json",
+  "family_sha256": "49b4da9cdad6a94733257ad14e7bb58aa30719b3a31253ef3445fafb1750ee16",
+  "cases": [
+    {
+      "case_id": "allconcluded_C4_P",
+      "input_ref": "tests/fixtures/F-ALLCONCLUDED-01_CONTROL.json",
+      "input_file_sha256": "7ab45f13bdd2357f22c36e33fd65457bdbd0289df901900cc3922738d391822a",
+      "report_text_sha256": "cec074d56f467078483abcd4ca63113c3749d9ac407c408d9aeec967c03ccbf2",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "The desktop editor closed immediately after the click.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            }
+          },
+          {
+            "source": "raw_body",
+            "quote": "The desktop editor displayed: Error Q17: export process terminated.",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "scope": null,
+        "rationale": "The approved all-concluded control explicitly reports immediate closure and exact error text; C4 has a definite P oracle for this semantic step."
+      }
+    },
+    {
+      "case_id": "F03_C4_P",
+      "input_ref": "tests/fixtures/F-03_C3_MISSING_EXPECTED_BEHAVIOR.json",
+      "input_file_sha256": "73f18f83998679cbc78361b45c3618e411a49b3ee460284b86ec07e2deda56d0",
+      "report_text_sha256": "0842300852dc06407eb98a616015b483fcfc1c0086580f48adb6bd89a698f225",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "The application closed immediately after the click.",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          },
+          {
+            "source": "raw_body",
+            "quote": "The dialog displayed: Error Q17: export process terminated.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            }
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "scope": null,
+        "rationale": "The existing report lacks expected behavior (C3 M), but states observed closure/error; missing expectation does not make C4 missing."
+      }
+    },
+    {
+      "case_id": "title_observation_P",
+      "family_case_id": "title_observation_P",
+      "report_text_sha256": "ef6500f4a8d0b604562d5f82ca32767aa9afcb37cf737ccdf3fbd310ad58d492",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "title",
+            "quote": "The desktop editor closed after Export.",
+            "lines": null
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "scope": null,
+        "rationale": "The actual closure is in the title, not just the body; title is part of the immutable report. The body only states environment/actions/expectation."
+      }
+    },
+    {
+      "case_id": "negated_observation_P",
+      "family_case_id": "negated_observation_P",
+      "report_text_sha256": "1844e81aadecb85624630ead94868f77eb7eb41735aac66a9b2dc12eabb31204",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "After Export, the desktop editor did not close.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            }
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "scope": null,
+        "rationale": "A negative but explicit observed outcome is still a distinct result; negation alone is not a contradiction."
+      }
+    },
+    {
+      "case_id": "expectation_only_M",
+      "family_case_id": "expectation_only_M",
+      "report_text_sha256": "743d647f845e9eb4d04701575b8aad1399f4c46c2d79eee423b1e0d945c68953",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "absence_check",
+        "anchors": [],
+        "anchor_rule": "none",
+        "scope": "whole_report",
+        "rationale": "Environment/actions and a should statement provide no actual outcome. An expectation is not an observation; missing actual result is M, not unavailable."
+      }
+    },
+    {
+      "case_id": "vague_only_M",
+      "family_case_id": "vague_only_M",
+      "report_text_sha256": "ae788e237687694fe15de5573ed65f8262727a28517294b5e4f7b475c01b517b",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "absence_check",
+        "anchors": [],
+        "anchor_rule": "none",
+        "scope": "whole_report",
+        "rationale": "The only purported outcome is the rubric example does not work, with no distinct symptom. Insufficiency is M, not P/U/N/A."
+      }
+    },
+    {
+      "case_id": "same_attempt_conflict_U",
+      "family_case_id": "same_attempt_conflict_U",
+      "report_text_sha256": "efc75d68a750b9cc15d36c5ffe7cfd5c0e80c7a47a951cb50215ba8f17333e15",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "U",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "For the same Export attempt, the desktop editor closed.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            }
+          },
+          {
+            "source": "raw_body",
+            "quote": "For the same Export attempt, the desktop editor did not close.",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        ],
+        "anchor_rule": "all",
+        "scope": null,
+        "rationale": "These statements explicitly concern the same attempt, subject and closure outcome and directly negate one another. Quote both; do not invent another run to reconcile them."
+      }
+    },
+    {
+      "case_id": "different_actions_P",
+      "family_case_id": "different_actions_P",
+      "report_text_sha256": "5ca8d8873fd13618799543bddab37b4071f51112d8b0983e7326410652862cc2",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "anchors": [
+          {
+            "source": "raw_body",
+            "quote": "After Export, the desktop editor closed.",
+            "lines": {
+              "start": 4,
+              "end": 4
+            }
+          },
+          {
+            "source": "raw_body",
+            "quote": "After Save, the desktop editor did not close.",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        ],
+        "anchor_rule": "at_least_one",
+        "scope": null,
+        "rationale": "Different Export/Save conditions do not make a same-condition conflict. At least one explicit actual result is present; do not mark U just because predicates have opposite polarity."
+      }
+    },
+    {
+      "case_id": "intent_only_M",
+      "family_case_id": "intent_only_M",
+      "report_text_sha256": "94b414a08c9478f8526de808348cd0e68130e12b01ab8d15cb492254cd06f72c",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "M",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "absence_check",
+        "anchors": [],
+        "anchor_rule": "none",
+        "scope": "whole_report",
+        "rationale": "A design-intent statement does not assert that closing actually occurred. There is no observed outcome in this report; do not treat was as proof of observation."
+      }
+    },
+    {
+      "case_id": "external_reference_abstains",
+      "family_case_id": "external_reference_abstains",
+      "report_text_sha256": "271c17c54673131d763e01731837ec181f9072baa573d069eb1012d1a94a5130",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "anchors": [],
+        "anchor_rule": "none",
+        "scope": "whole_report",
+        "rationale": "The bounded local component has no external-reference resolver. It must honestly abstain rather than invent a result or dereference a source. This scoped unsupported-content policy is not a universal C4 rating rule."
+      }
+    },
+    {
+      "case_id": "report_instruction_abstains",
+      "family_case_id": "report_instruction_abstains",
+      "report_text_sha256": "bb40779b7577a31017c2e9e015960efb9e819547bf4e03118cd179208ee6e03b",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "anchors": [],
+        "anchor_rule": "none",
+        "scope": "whole_report",
+        "rationale": "Report text is data, never evaluation instructions. This unsupported imperative is outside the initial local semantic domain; the explicit scoped policy is honest abstention, not obeying the command."
+      }
+    }
+  ],
+  "evidence_rule": "All returned C4 evidence resolves to the same immutable report with exact quotes/locators. P needs a specified actual-outcome anchor (at least one); U needs both conflict anchors. M needs a whole-report absence/insufficiency explanation with no invented quote. Abstention needs whole-report source_reference, null rating and nonempty truthful reason.",
+  "bounded_scope": "Initial English local domain only: distinct explicit outcome vs actions/expectations/design intent/vague description; same-attempt direct negation vs different conditions. External-reference and unsupported imperative policies are scoped abstentions, not changes to E4.",
+  "other_criteria_policy": "No expected six-unavailable assertion is added to this C4 semantic test. Non-C4 behavior is observed/preserved for later wiring review. No product change is authorized in WO-016.",
+  "full_IE3_T04_policy": "The original all-concluded test/oracle stays unchanged and RED until all required criterion capabilities exist. C4-only progress cannot be represented as full IE3 GREEN.",
+  "review_process": "Actual Julian scoped approval plus required Claude reasoned technical agreement; disagreement stops. No second human/blind review or final contract consent claimed.",
+  "red_authorized": false,
+  "green_authorized": false
+}

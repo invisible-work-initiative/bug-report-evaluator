@@ -1,0 +1,38 @@
+{
+  "test_id": "IE3-T01",
+  "status": "proposed_pending_Julian_approval",
+  "fixture": "F-03_C3_MISSING_EXPECTED_BEHAVIOR.json",
+  "fixture_sha256": "73f18f83998679cbc78361b45c3618e411a49b3ee460284b86ec07e2deda56d0",
+  "report_text_sha256": "0842300852dc06407eb98a616015b483fcfc1c0086580f48adb6bd89a698f225",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob_sha": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "target_criterion_id": "C3",
+  "expected_target_count": 1,
+  "expected_evaluation_status": "concluded",
+  "expected_rating": "M",
+  "expected_unevaluated_reason": null,
+  "target_must_be_absent_from_unevaluated_criteria": true,
+  "evidence_expectation": {
+    "basis": "absence_check",
+    "source": "whole_report",
+    "section_id": null,
+    "lines": null,
+    "quote": null,
+    "explanation": "Nonempty explanation that expected behavior was sought in the complete title and raw_body and not found; wording not prescribed."
+  },
+  "other_criterion_ratings": null,
+  "rationale": {
+    "applicability": "A runtime export action has an intended outcome that the reporter must state; the feature name alone does not specify that outcome.",
+    "absence": "The title states the observed closure. Every raw_body sentence describes environment, actions, observed closure or error text; none states what should happen.",
+    "not_na": "No precise specification, requirement, documentation reference or link supplies the intended outcome. The synthetic issue URL is record metadata, not such a reference.",
+    "not_u": "No competing or uninterpretable expected outcomes are supplied; this is identifiable omission.",
+    "no_inference": "Do not invent that Export should produce a file or that the app should remain open. Those are not stated in the report."
+  },
+  "review_process": {
+    "GPT_static_review": "Completed; proposed M rationale in readiness review. Not a human signature.",
+    "Claude_independent_static_review": "Pending; must occur before test authoring; stop on disagreement.",
+    "Julian": "Pending substantive fixture/oracle/design/RED approval under D-OWNER-02",
+    "second_independent_human_review": "Not performed; scoped single-human process departure requires explicit acceptance."
+  },
+  "red_authorized": false
+}

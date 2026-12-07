@@ -1,0 +1,28 @@
+{
+  "test_id": "IE1-T01",
+  "status": "proposed_pending_human_approval",
+  "fixture": "F-01_INTEGRATION_INPUT_SAMPLE.json",
+  "fixture_sha256": "ea900db9acb9758b28eafb74c0a1ab5f15edf7b7324de0867e9e5b72944eb6dd",
+  "report_text_sha256": "909176277b689fd255dd339260c02c3112bbff125da871e9818bb2837fae6462",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob_sha": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "expected_criterion_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "expected_count_per_criterion": 1,
+  "allow_other_criterion_ids": false,
+  "rating_expectations": null,
+  "provisional_input_assumption": "body_source=current is processable under the draft fallback policy; formal owner confirmation pending",
+  "code_baseline": null,
+  "human_approvals": {
+    "Julian": "pending",
+    "Lurui": "pending"
+  },
+  "red_authorized": false
+}

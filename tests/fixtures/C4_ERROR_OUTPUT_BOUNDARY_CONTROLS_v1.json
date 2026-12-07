@@ -1,0 +1,170 @@
+{
+  "control_set": "C4_ERROR_OUTPUT_BOUNDARIES_v1",
+  "status": "PROPOSED_PENDING_JULIAN_APPROVAL",
+  "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+  "criteria_blob": "9872656b09211a66aa18a1bdfb227ff1bed71673",
+  "baseline": "cd10c8de0cd2349103b66db85f0d432f3e0bfbbb",
+  "cases": [
+    {
+      "case_id": "R1_error_messages_metatext",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo019-R1_error_messages_metatext",
+        "snapshot_id": "wo019-R1_error_messages_metatext",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nError messages: examples only.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "fdf7635b18cececefbf391f0072361745168c66d19fc77b9ccc757556dfb47de",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "source": "whole_report",
+        "section_id": null,
+        "lines": null,
+        "quote": null
+      },
+      "independent_rationale": "Error messages: examples only is explanatory metatext, not a report of an actual error. A word occupying an optional code slot does not establish a code or an observed occurrence. Safely abstain in this bounded local domain."
+    },
+    {
+      "case_id": "R2_error_handling_metatext",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo019-R2_error_handling_metatext",
+        "snapshot_id": "wo019-R2_error_handling_metatext",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nError handling: examples only.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "4c67d619bbad2b51cb018e10d30479b864b884871000a3bc7c46ebfdaa45b2c4",
+      "expected": {
+        "evaluation_status": "unevaluated",
+        "rating": null,
+        "unevaluated_reason_code": "unsupported_content",
+        "evidence_basis": "source_reference",
+        "source": "whole_report",
+        "section_id": null,
+        "lines": null,
+        "quote": null
+      },
+      "independent_rationale": "Error handling: examples only describes a topic; it does not report what occurred. Abstain rather than concluding P from an Error prefix plus colon."
+    },
+    {
+      "case_id": "P1_coded_error",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo019-P1_coded_error",
+        "snapshot_id": "wo019-P1_coded_error",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nError E42: disk full.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "86197177212b19ec29a9c0c9598b52cffd53075aca468e04f2cf80f45f342d0d",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "source": "raw_body",
+        "section_id": null,
+        "lines": {
+          "start": 4,
+          "end": 4
+        },
+        "quote": "Error E42: disk full."
+      },
+      "independent_rationale": "A literal Error E42: disk full line describes a distinct error output and should retain the supported P behavior; cite the exact line."
+    },
+    {
+      "case_id": "P2_typed_error",
+      "record": {
+        "schema_version": "1.0",
+        "request_id": "wo019-P2_typed_error",
+        "snapshot_id": "wo019-P2_typed_error",
+        "repository": "example/editor",
+        "issue_number": 301,
+        "issue_url": "https://github.com/example/editor/issues/301",
+        "title": "After Export, the desktop editor should remain open.",
+        "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI launched the desktop editor with its default configuration and no extensions enabled.\nI opened a new document, typed hello, and clicked Export.\nValueError: bad header.",
+        "body_source": "initial",
+        "labels": [
+          "bug"
+        ],
+        "created_at": "2026-11-22T00:00:00Z",
+        "updated_at": "2026-11-22T00:00:00Z",
+        "sections": [],
+        "extraction": {
+          "mode": "free_form",
+          "template_id": null,
+          "diagnostics": []
+        }
+      },
+      "report_text_sha256": "91461b4ee57d5e658a85218401e8bfc218b04494f49952a4d63f78cb9d503bc6",
+      "expected": {
+        "evaluation_status": "concluded",
+        "rating": "P",
+        "unevaluated_reason_code": null,
+        "evidence_basis": "quotation",
+        "source": "raw_body",
+        "section_id": null,
+        "lines": {
+          "start": 4,
+          "end": 4
+        },
+        "quote": "ValueError: bad header."
+      },
+      "independent_rationale": "A literal ValueError: bad header line describes a distinct typed error output and should retain P; cite the exact line."
+    }
+  ],
+  "variants": [
+    "original",
+    "LF to CRLF raw_body",
+    "metadata-only IDs/labels/timestamps; text unchanged"
+  ],
+  "scope": "Four seeds x three variants = twelve supporting cases. Two abstentions and two retained positive literal-error forms. Not a new P0 ID or full C4 verification.",
+  "authority": "No RED/GREEN or source/test edit authorization until actual Julian approval is recorded externally; internal proposal bytes remain fixed afterwards."
+}

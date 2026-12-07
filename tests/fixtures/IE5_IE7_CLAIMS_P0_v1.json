@@ -1,0 +1,214 @@
+{
+ "fixture": "IE5_IE7_CLAIMS_P0_v1",
+ "scope": "WO-024 IE5-T01/T02/T03 and IE-side IE7-T04 supporting control",
+ "status": "frozen_before_first_RED_under_APR-WO024-2026-11-23-01",
+ "criteria_version": "git:b1820e55e2f5e3a03a8888fad1a4805b3356832b:documentation/bug-report-quality-criteria.md",
+ "accepted_Git_baseline": "c58dc439dbbf08c314b8df40203121cca5753d1f",
+ "provisional_assumptions": "IE-local development assumptions under APR-WO024-2026-11-23-01, not OI-7/OI-8 resolution: claim IDs unique per response, full key (request_id, claim_id); source.quote == claim_text; title/body occurrence with LF/CRLF line mapping and exact Unicode; relevant_context an exact containing excerpt; report and project resolve through the immutable input/result pair (request_id, snapshot_id) -> record.repository.",
+ "fixtures": [
+  {
+   "fixture_id": "F-CLAIMS-08",
+   "used_by": [
+    "IE5-T01",
+    "IE5-T03"
+   ],
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-ie5-08",
+    "snapshot_id": "snap-ie5-08",
+    "repository": "example/editor",
+    "issue_number": 208,
+    "issue_url": "https://github.com/example/editor/issues/208",
+    "title": "Export formats",
+    "raw_body": "### What happened?\nVersion 4.0.2 supports PNG export.\nVersion 4.0.2 does not support PDF export.\n### Details\nThe documentation at docs/export.md says \"PDF export is available in every release\".\n",
+    "body_source": "initial",
+    "labels": [],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "report_text_sha256": "4fe7c70892ceed132f31f5465e8302f38ab48370f3b3b881aa017acc66a09ed2",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 supports PNG export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports PNG export."
+     },
+     {
+      "claim_text": "Version 4.0.2 does not support PDF export.",
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 does not support PDF export."
+     },
+     {
+      "claim_text": "The documentation at docs/export.md says \"PDF export is available in every release\".",
+      "source": "raw_body",
+      "lines": {
+       "start": 5,
+       "end": 5
+      },
+      "named_project_versions": [],
+      "relevant_context": "The documentation at docs/export.md says \"PDF export is available in every release\"."
+     }
+    ]
+   }
+  },
+  {
+   "fixture_id": "F-CLAIMS-T02",
+   "used_by": [
+    "IE5-T02"
+   ],
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-ie5-t02",
+    "snapshot_id": "snap-ie5-t02",
+    "repository": "example/editor",
+    "issue_number": 209,
+    "issue_url": "https://github.com/example/editor/issues/209",
+    "title": "Version 4.0.2 does not support PDF export",
+    "raw_body": "I opened the editor.\r\nVersion 4.0.2 supports Ünïcode filenames.\r\nThe documentation at docs/über.md says “Größe: 5 MB — café”.\r\nVersion 4.0.2 supports Ünïcode filenames.\r\n",
+    "body_source": "initial",
+    "labels": [],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "report_text_sha256": "16c80bd9b63c990602b0886b27d98dcad1ae405fca044321cda47cf5683414c8",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": false,
+    "claims": [
+     {
+      "claim_text": "Version 4.0.2 does not support PDF export",
+      "source": "title",
+      "lines": null,
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 does not support PDF export"
+     },
+     {
+      "claim_text": "Version 4.0.2 supports Ünïcode filenames.",
+      "source": "raw_body",
+      "lines": {
+       "start": 2,
+       "end": 2
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports Ünïcode filenames."
+     },
+     {
+      "claim_text": "The documentation at docs/über.md says “Größe: 5 MB — café”.",
+      "source": "raw_body",
+      "lines": {
+       "start": 3,
+       "end": 3
+      },
+      "named_project_versions": [],
+      "relevant_context": "The documentation at docs/über.md says “Größe: 5 MB — café”."
+     },
+     {
+      "claim_text": "Version 4.0.2 supports Ünïcode filenames.",
+      "source": "raw_body",
+      "lines": {
+       "start": 4,
+       "end": 4
+      },
+      "named_project_versions": [
+       "4.0.2"
+      ],
+      "relevant_context": "Version 4.0.2 supports Ünïcode filenames."
+     }
+    ]
+   }
+  },
+  {
+   "fixture_id": "F-NOCLAIM",
+   "used_by": [
+    "IE7-T04"
+   ],
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-ie7-t04",
+    "snapshot_id": "snap-ie7-t04",
+    "repository": "example/editor",
+    "issue_number": 210,
+    "issue_url": "https://github.com/example/editor/issues/210",
+    "title": "Application closes after Export is clicked",
+    "raw_body": "I am running version 4.0.2 on Ubuntu 24.04.\nI opened an existing document and clicked Export.\nThe application closed immediately after the click.\nAfter Export, the application should remain open.",
+    "body_source": "initial",
+    "labels": [],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "report_text_sha256": "c49eb7d6aca014f0cb4bbfa8ecc7e5a5cd65dbb786000ebb84cc87a6eab86204",
+   "expected": {
+    "status": "completed",
+    "no_checkable_claims": true,
+    "claims": []
+   }
+  },
+  {
+   "fixture_id": "F-CLAIMS-08-DECOY",
+   "used_by": [
+    "IE5-T03 snapshot store decoy (not evaluated)"
+   ],
+   "record": {
+    "schema_version": "1.0",
+    "request_id": "req-ie5-08",
+    "snapshot_id": "snap-ie5-08-other",
+    "repository": "other/project",
+    "issue_number": 9,
+    "issue_url": "https://github.com/other/project/issues/9",
+    "title": "Export formats",
+    "raw_body": "Version 4.0.2 supports PNG export.\n",
+    "body_source": "initial",
+    "labels": [],
+    "created_at": "2026-11-23T00:00:00Z",
+    "updated_at": "2026-11-23T00:00:00Z",
+    "sections": [],
+    "extraction": {
+     "mode": "free_form",
+     "template_id": null,
+     "diagnostics": []
+    }
+   },
+   "report_text_sha256": "5b539a6c3ba24eff1e745ebc91f80d47811a4b5d0edb844b9a9ddede6630039c",
+   "expected": null
+  }
+ ]
+}
