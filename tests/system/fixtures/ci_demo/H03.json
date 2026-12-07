@@ -1,0 +1,25 @@
+{
+  "request_id": "demo-request-H03",
+  "snapshot_id": "demo-snapshot-H03",
+  "claim_id": "claim-1",
+  "claim_text": "In v7.2.0 on macOS, exporting a project creates a ZIP named backup.zip and also preserves every nested directory timestamp.",
+  "source": {
+    "source": "raw_body",
+    "lines": {
+      "end": 1,
+      "start": 1
+    },
+    "section_id": null,
+    "quote": "In v7.2.0 on macOS, exporting a project creates a ZIP named backup.zip and also preserves every nested directory timestamp.",
+    "explanation": "Claim on line 1 of the prepared report.",
+    "basis": "quotation"
+  },
+  "relevant_context": "In v7.2.0 on macOS, exporting a project creates a ZIP named backup.zip and also preserves every nested directory timestamp.",
+  "named_project_versions": [
+    "demo-editor-v7.2.0"
+  ],
+  "repository": null,
+  "issue_url": null,
+  "title": "Claim Investigation demo H03",
+  "raw_body": "In v7.2.0 on macOS, exporting a project creates a ZIP named backup.zip and also preserves every nested directory timestamp."
+}

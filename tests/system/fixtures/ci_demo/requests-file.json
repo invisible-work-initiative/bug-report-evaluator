@@ -1,0 +1,20 @@
+{
+  "request_id": "req-requests-demo",
+  "snapshot_id": "snap-requests-demo",
+  "claim_id": "claim-1",
+  "claim_text": "The file `src/requests/__version__.py` exists.",
+  "source": {
+    "basis": "quotation",
+    "source": "raw_body",
+    "section_id": null,
+    "lines": {"start": 1, "end": 1},
+    "quote": "The file `src/requests/__version__.py` exists.",
+    "explanation": "The first line of the controlled demo report."
+  },
+  "relevant_context": "The file `src/requests/__version__.py` exists.",
+  "named_project_versions": ["v2.32.3"],
+  "repository": "psf/requests",
+  "issue_url": null,
+  "title": "Requests version file check",
+  "raw_body": "The file `src/requests/__version__.py` exists."
+}
